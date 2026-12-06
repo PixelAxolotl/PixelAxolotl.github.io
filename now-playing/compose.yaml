@@ -1,0 +1,14 @@
+name: now-playing
+services:
+  now-playing:
+    image: node:22-alpine
+    container_name: now-playing
+    restart: unless-stopped
+    working_dir: /app
+    command: node server.mjs
+    env_file:
+      - /DATA/AppData/now-playing/.env
+    volumes:
+      - /DATA/AppData/now-playing:/app:ro
+    ports:
+      - "127.0.0.1:89:8888"

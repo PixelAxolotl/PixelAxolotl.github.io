@@ -159,6 +159,32 @@ h1 {
 .action-btn:hover { background: #f0b0b0; transform: translateY(-1px); }
 .status { margin-top: 1.5rem; display: flex; justify-content: center; }
 .status img { max-width: 100%; border-radius: 12px; }
+/* ---- now playing (Spotify via self-hosted endpoint) ---- */
+.now-playing {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 209, 209, .45);
+  border-radius: 14px;
+  padding: .7rem .8rem;
+  transition: background .15s ease, transform .15s ease;
+}
+.now-playing:hover { background: rgba(253, 187, 187, .65); transform: translateY(-1px); }
+.now-playing[hidden] { display: none; }
+.np-art { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: #fff; flex: 0 0 auto; }
+.np-art[hidden] { display: none; }
+.np-body { flex: 1; min-width: 0; }
+.np-label { font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+.np-title { font-weight: 800; font-size: .98rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-artist { font-size: .82rem; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-bar { height: 4px; margin-top: .45rem; border-radius: 999px; background: #ffd1d1; overflow: hidden; }
+.np-fill { height: 100%; width: 0; border-radius: 999px; background: #e69e9e; }
+.np-idle { font-size: .9rem; font-style: italic; opacity: .6; }
+.np-idle[hidden] { display: none; }
 footer { margin-top: 1.25rem; font-size: .8rem; opacity: .6; }
 /* ---- github project cards (Projects.html) ---- */
 .repo-grid { display: grid; gap: .8rem; text-align: left; }
