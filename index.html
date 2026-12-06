@@ -31,7 +31,7 @@
           <div class="np-label" id="npLabel">Now playing</div>
           <div class="np-title" id="npTitle"></div>
           <div class="np-artist" id="npArtist"></div>
-          <div class="np-bar"><div class="np-fill" id="npFill"></div></div>
+          <div class="np-bar" id="npBar"><div class="np-fill" id="npFill"></div></div>
         </div>
       </a>
       <div class="np-idle" id="npIdle">Sleeping...</div>
@@ -52,6 +52,7 @@
       var title = document.getElementById("npTitle");
       var artist = document.getElementById("npArtist");
       var fill = document.getElementById("npFill");
+      var bar = document.getElementById("npBar");
       var idle = document.getElementById("npIdle");
 
       var state = null;
@@ -70,8 +71,20 @@
         fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
       }
 
+      function readLast() {
+        try { return JSON.parse(localStorage.getItem("np-last")); } catch (e) { return null; }
+      }
+
+      function saveLast(t) {
+        try { localStorage.setItem("np-last", JSON.stringify(t)); } catch (e) {}
+      }
+
       function render(s) {
         var t = s && s.track;
+        if (!(t && t.name)) {
+          t = readLast();
+          if (t) s = { stale: true, playing: false, track: t };
+        }
         var on = Boolean(t && t.name);
         link.hidden = !on;
         idle.hidden = on;
@@ -79,10 +92,12 @@
           state = null;
           return;
         }
+        if (!s.stale) saveLast(t);
 
         title.textContent = t.name;
         artist.textContent = (t.artists || []).join(", ");
-        label.textContent = s.playing ? "Now playing" : "Paused";
+        label.textContent = s.stale ? "Last played" : s.playing ? "Now playing" : "Paused";
+        bar.hidden = Boolean(s.stale);
         art.hidden = !t.image;
         if (t.image && art.getAttribute("src") !== t.image) art.src = t.image;
         art.alt = "Album art for " + t.name;

@@ -27,6 +27,13 @@ export function normalize(j) {
   };
 }
 
+// What to serve when Spotify says nothing is playing.
+export function idleSnapshot(last) {
+  return last
+    ? { playing: false, stale: true, fetchedAt: Date.now(), progressMs: last.track.durationMs ?? last.progressMs, track: last.track }
+    : { playing: false, fetchedAt: Date.now() };
+}
+
 function start() {
   const clientId = process.env.SPOTIFY_CLIENT_ID;
   const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
@@ -48,6 +55,7 @@ function start() {
   let accessExpiresAt = 0;
   let refreshToken = initialRefresh;
   let snapshot = { playing: false, fetchedAt: Date.now() };
+  let last = null;
   let lastError = null;
 
   async function accessTokenNow() {
@@ -75,11 +83,13 @@ function start() {
       const token = await accessTokenNow();
       const res = await fetch(NOW_URL, { headers: { authorization: `Bearer ${token}` } });
       if (res.status === 204) {
-        snapshot = { playing: false, fetchedAt: Date.now() };
+        snapshot = idleSnapshot(last);
       } else if (!res.ok) {
         throw new Error(`spotify now-playing: ${res.status} ${await res.text()}`);
       } else {
         snapshot = normalize(await res.json());
+        // shortcut: last track is in memory only, so a restart while idle shows nothing until the next play.
+        if (snapshot.track) last = snapshot;
       }
       lastError = null;
     } catch (e) {

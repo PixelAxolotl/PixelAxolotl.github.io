@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalize } from "./server.mjs";
+import { normalize, idleSnapshot } from "./server.mjs";
 
 test("nothing playing", () => {
   assert.equal(normalize(null).playing, false);
@@ -36,4 +36,18 @@ test("episode uses show and its own images", () => {
   assert.deepEqual(s.track.artists, ["Pod"]);
   assert.equal(s.track.album, "Pod");
   assert.equal(s.track.image, "https://i.scdn.co/image/pod");
+});
+
+test("idle keeps the last track", () => {
+  const last = normalize({
+    is_playing: true,
+    progress_ms: 1000,
+    item: { name: "Song", type: "track", duration_ms: 200000, artists: [{ name: "A" }] },
+  });
+  const idle = idleSnapshot(last);
+  assert.equal(idle.playing, false);
+  assert.equal(idle.stale, true);
+  assert.equal(idle.track.name, "Song");
+  assert.equal(idle.progressMs, 200000);
+  assert.equal(idleSnapshot(null).track, undefined);
 });
