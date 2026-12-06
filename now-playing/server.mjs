@@ -32,7 +32,7 @@ function start() {
   const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
   const initialRefresh = process.env.SPOTIFY_REFRESH_TOKEN;
   const port = Number(process.env.PORT ?? 8888);
-  const allowOrigin = process.env.ALLOW_ORIGIN ?? "https://pixelaxolotl.github.io";
+  const allowOrigin = process.env.ALLOW_ORIGIN ?? "https://pixel.runs-on.dev,http://pixel.runs-on.dev,https://pixelaxolotl.github.io";
 
   const missing = Object.entries({
     SPOTIFY_CLIENT_ID: clientId,

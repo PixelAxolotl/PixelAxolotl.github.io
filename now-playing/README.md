@@ -24,7 +24,7 @@ Then, from the repo root:
 node --env-file=now-playing/.env now-playing/token.mjs
 ```
 
-Open the printed URL, approve, and append the printed `SPOTIFY_REFRESH_TOKEN=...` to the same file. Add `PORT=8888` and `ALLOW_ORIGIN=https://pixelaxolotl.github.io`, so the file is exactly what the server needs.
+Open the printed URL, approve, and append the printed `SPOTIFY_REFRESH_TOKEN=...` to the same file. Add `PORT=8888` and `ALLOW_ORIGIN=https://pixel.runs-on.dev,http://pixel.runs-on.dev,https://pixelaxolotl.github.io`, so the file is exactly what the server needs.
 
 On PowerShell the same works. In cmd.exe, `$env:...` does not, so the env file is the portable route.
 
@@ -103,5 +103,5 @@ Replace the Discord `<img>` in `index.html` with a fetch of `https://<node>.<tai
 ## Notes
 
 - Spotify has no push. The server polls every 15 s, plus `Cache-Control: max-age=10`, so expect up to 25 s of lag.
-- `ALLOW_ORIGIN` must be the exact origin of the page that fetches it, or the browser blocks the response.
+- `ALLOW_ORIGIN` must be the exact origin of the page that fetches it, or the browser blocks the response. This repo's CNAME is `pixel.runs-on.dev`, so the list carries both schemes plus the github.io fallback.
 - Tests: `node --test now-playing/server.test.mjs`
