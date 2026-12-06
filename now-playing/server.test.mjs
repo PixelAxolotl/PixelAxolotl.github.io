@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalize, idleSnapshot, renderSvg } from "./server.mjs";
+import { normalize, idleSnapshot, renderSvg, renderGithubSvg, describeEvent, ago, latestEvent } from "./server.mjs";
 
 test("nothing playing", () => {
   assert.equal(normalize(null).playing, false);
@@ -64,7 +64,7 @@ test("idle keeps the last track", () => {
   assert.equal(idleSnapshot(null).track, undefined);
 });
 
-test("svg shows the playing track and time", () => {
+test("svg shows the playing track", () => {
   const svg = renderSvg({
     playing: true,
     progressMs: 42000,
@@ -74,9 +74,7 @@ test("svg shows the playing track and time", () => {
   assert.match(svg, /NOW PLAYING/);
   assert.match(svg, />Song</);
   assert.match(svg, />A, B</);
-  assert.match(svg, />0:42</);
-  assert.match(svg, />3:30</);
-  assert.match(svg, /width="88.0" height="4"/);
+  assert.doesNotMatch(svg, /y="90"/);
 });
 
 test("svg shows last played without a bar", () => {
@@ -124,7 +122,7 @@ test("svg inlines album art when provided", () => {
   }, art);
   assert.match(svg, /<image href="data:image\/jpeg;base64,AAAA"/);
   assert.match(svg, /clip-path="url\(#artClip\)"/);
-  assert.match(svg, /x="120" y="90" width="342"/);
+  assert.match(svg, /x="120" y="57"/);
 });
 
 test("svg without art keeps compact layout", () => {
@@ -135,5 +133,55 @@ test("svg without art keeps compact layout", () => {
     track: { name: "Song", artists: ["A"], durationMs: 210000, image: "https://i.scdn.co/image/x" },
   });
   assert.doesNotMatch(svg, /<image /);
-  assert.match(svg, /x="20" y="90" width="440"/);
+  assert.match(svg, /x="20" y="57"/);
+  assert.doesNotMatch(svg, /y="90"/);
+});
+
+test("github push event renders latest activity", () => {
+  const svg = renderGithubSvg({
+    type: "PushEvent",
+    repo: { name: "PixelAxolotl/PixelAxolotl.github.io" },
+    created_at: new Date(Date.now() - 125000).toISOString(),
+    payload: { size: 2, commits: [{ message: "Add album art\nbody line" }] },
+  });
+  assert.match(svg, /LATEST ACTIVITY/);
+  assert.match(svg, />PixelAxolotl.github.io</);
+  assert.match(svg, /Pushed 2 commits · Add album art/);
+  assert.match(svg, /2m ago/);
+  assert.match(svg, /github\.com\/PixelAxolotl/);
+});
+
+test("github push without commit details uses the branch", () => {
+  const e = { type: "PushEvent", repo: { name: "PixelAxolotl/ivLyrics" }, payload: { ref: "refs/heads/main" } };
+  assert.deepEqual(describeEvent(e), { title: "ivLyrics", detail: "Pushed to main" });
+});
+
+test("latest event sorts out-of-order events", () => {
+  const list = [
+    { type: "PushEvent", created_at: "2026-12-06T07:03:10Z", repo: { name: "PixelAxolotl/ivLyrics" } },
+    { type: "PushEvent", created_at: "2026-12-06T08:31:22Z", repo: { name: "PixelAxolotl/PixelAxolotl.github.io" } },
+  ];
+  assert.equal(latestEvent(list).repo.name, "PixelAxolotl/PixelAxolotl.github.io");
+  assert.equal(latestEvent([]), null);
+});
+
+test("github describes pull requests", () => {
+  const e = {
+    type: "PullRequestEvent",
+    repo: { name: "PixelAxolotl/site" },
+    payload: { action: "opened", pull_request: { number: 7, title: "Fix card" } },
+  };
+  assert.deepEqual(describeEvent(e), { title: "site", detail: "Opened PR #7 · Fix card" });
+});
+
+test("github empty state", () => {
+  const svg = renderGithubSvg(null);
+  assert.match(svg, /No public activity yet/);
+  assert.match(svg, /Check back later/);
+});
+
+test("ago handles minutes and days", () => {
+  const now = Date.parse("2026-12-06T12:00:00Z");
+  assert.equal(ago("2026-12-06T11:58:00Z", now), "2m ago");
+  assert.equal(ago("2026-12-04T12:00:00Z", now), "2d ago");
 });

@@ -108,7 +108,17 @@ Replace the Discord `<img>` in `index.html` with a fetch of `https://<node>.<tai
 [![Now playing](https://<node>.<tailnet>.ts.net/now-playing.svg)](https://pixel.runs-on.dev)
 ```
 
-GitHub fetches external images through its camo proxy, which caches them. Expect a few minutes of lag, not the site's 15 s.
+GitHub fetches external images through its camo proxy, which caches them. Expect a few minutes of lag, not the site's 15 s. The card is a still image, so it has no progress bar.
+
+## 8. Latest activity card
+
+`GET /github.svg` returns a 480x118 card with the latest public GitHub event. It polls every 5 minutes.
+
+```markdown
+[![Latest activity](https://<node>.<tailnet>.ts.net/github.svg)](https://github.com/<user>)
+```
+
+Set `GITHUB_USER` to change the account (default `PixelAxolotl`). `GITHUB_TOKEN` is optional and raises the API rate limit.
 
 ## Notes
 
