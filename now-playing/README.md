@@ -100,6 +100,16 @@ curl -s https://<node>.<tailnet>.ts.net/now-playing
 
 Replace the Discord `<img>` in `index.html` with a fetch of `https://<node>.<tailnet>.ts.net/now-playing`, then render `track.name`, `track.artists`, `track.image`, and a bar from `progressMs / track.durationMs`. When `playing` is false, show the sleeping state.
 
+## 7. README badge
+
+`GET /now-playing.svg` returns a 480x118 SVG card for a GitHub profile README:
+
+```markdown
+[![Now playing](https://<node>.<tailnet>.ts.net/now-playing.svg)](https://pixel.runs-on.dev)
+```
+
+GitHub fetches external images through its camo proxy, which caches them. Expect a few minutes of lag, not the site's 15 s.
+
 ## Notes
 
 - Spotify has no push. The server polls every 15 s, plus `Cache-Control: max-age=10`, so expect up to 25 s of lag.

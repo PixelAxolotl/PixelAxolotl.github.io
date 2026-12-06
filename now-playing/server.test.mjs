@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalize, idleSnapshot } from "./server.mjs";
+import { normalize, idleSnapshot, renderSvg } from "./server.mjs";
 
 test("nothing playing", () => {
   assert.equal(normalize(null).playing, false);
@@ -50,4 +50,54 @@ test("idle keeps the last track", () => {
   assert.equal(idle.track.name, "Song");
   assert.equal(idle.progressMs, 200000);
   assert.equal(idleSnapshot(null).track, undefined);
+});
+
+test("svg shows the playing track and time", () => {
+  const svg = renderSvg({
+    playing: true,
+    progressMs: 42000,
+    fetchedAt: Date.now(),
+    track: { name: "Song", artists: ["A", "B"], durationMs: 210000 },
+  });
+  assert.match(svg, /NOW PLAYING/);
+  assert.match(svg, />Song</);
+  assert.match(svg, />A, B</);
+  assert.match(svg, />0:42</);
+  assert.match(svg, />3:30</);
+  assert.match(svg, /width="88.0" height="4"/);
+});
+
+test("svg shows last played without a bar", () => {
+  const svg = renderSvg({
+    stale: true,
+    playing: false,
+    progressMs: 210000,
+    track: { name: "Song", artists: ["A"], durationMs: 210000 },
+  });
+  assert.match(svg, /LAST PLAYED/);
+  assert.match(svg, /Not playing right now/);
+  assert.doesNotMatch(svg, /y="90"/);
+});
+
+test("svg escapes and clips text", () => {
+  const svg = renderSvg({
+    playing: true,
+    progressMs: 0,
+    fetchedAt: Date.now(),
+    track: { name: '<Song & "x">', artists: ["A"], durationMs: 1000 },
+  });
+  assert.match(svg, /&lt;Song &amp; &quot;x&quot;&gt;/);
+  const long = renderSvg({
+    playing: false,
+    progressMs: 0,
+    track: { name: "x".repeat(50), artists: [], durationMs: 1000 },
+  });
+  assert.match(long, /…/);
+});
+
+test("svg idle shows sleeping", () => {
+  const svg = renderSvg({ playing: false, fetchedAt: Date.now() });
+  assert.match(svg, /IDLE/);
+  assert.match(svg, /Sleeping\.\.\./);
+  assert.match(svg, /Nothing playing right now/);
 });

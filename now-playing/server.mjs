@@ -34,6 +34,61 @@ export function idleSnapshot(last) {
     : { playing: false, fetchedAt: Date.now() };
 }
 
+function escapeXml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+}
+
+function clip(value, max) {
+  const chars = Array.from(String(value));
+  return chars.length > max ? chars.slice(0, max - 1).join("") + "…" : chars.join("");
+}
+
+function fmt(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0");
+}
+
+// SVG card for README embeds. No external assets: GitHub's image proxy cannot load nested images.
+export function renderSvg(s) {
+  const t = s?.track;
+  const stale = Boolean(s?.stale);
+  const playing = Boolean(s?.playing);
+  const duration = t?.durationMs ?? 0;
+  let position = 0;
+  if (t && !stale) {
+    position = (s.progressMs ?? 0) + (playing && s.fetchedAt ? Math.max(0, Date.now() - s.fetchedAt) : 0);
+    if (duration) position = Math.min(position, duration);
+  }
+  const pct = duration ? Math.max(0, Math.min(100, (position / duration) * 100)) : 0;
+  const label = stale ? "LAST PLAYED" : playing ? "NOW PLAYING" : t ? "PAUSED" : "IDLE";
+  const title = clip(t ? t.name : "Sleeping...", 34);
+  const artist = clip(t ? (t.artists ?? []).join(", ") : "Nothing playing right now", 44);
+  const dot = playing ? "#bf6060" : stale || !t ? "#d9a3a3" : "#cf8b8b";
+  const aria = escapeXml(t ? `${label.toLowerCase()}: ${title} by ${artist}` : "Nothing playing right now");
+  const bar = t && !stale && duration
+    ? `
+    <rect x="20" y="90" width="440" height="4" rx="2" fill="#ffd1d1"/>
+    <rect x="20" y="90" width="${((440 * pct) / 100).toFixed(1)}" height="4" rx="2" fill="#bf6060"/>
+    <text x="20" y="111" font-size="10.5" font-weight="700" fill="#7a4444">${fmt(position)}</text>
+    <text x="460" y="111" font-size="10.5" font-weight="700" text-anchor="end" fill="#7a4444">${fmt(duration)}</text>`
+    : stale
+      ? `
+    <text x="20" y="101" font-size="10.5" fill="#8a4b4b">Not playing right now</text>`
+      : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="118" viewBox="0 0 480 118" role="img" aria-label="${aria}">
+  <rect x="1" y="1" width="478" height="116" rx="16" fill="#fff5f5" stroke="#ffd1d1" stroke-width="2"/>
+  <g font-family="Nunito, 'Segoe UI', system-ui, sans-serif">
+    <circle cx="23" cy="27" r="3.5" fill="${dot}"/>
+    <text x="33" y="31" font-size="10" font-weight="800" letter-spacing="1.6" fill="#8a4b4b">${label}</text>
+    <text x="20" y="57" font-size="18" font-weight="800" fill="#5b2323">${escapeXml(title)}</text>
+    <text x="20" y="77" font-size="12.5" fill="#7a4444">${escapeXml(artist)}</text>${bar}
+  </g>
+</svg>`;
+}
+
 function start() {
   const clientId = process.env.SPOTIFY_CLIENT_ID;
   const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
@@ -124,6 +179,10 @@ function start() {
     if (url.pathname === "/now-playing") {
       res.setHeader("cache-control", "public, max-age=10");
       return json(res, 200, snapshot);
+    }
+    if (url.pathname === "/now-playing.svg") {
+      res.writeHead(200, { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "public, max-age=30" });
+      return res.end(renderSvg(snapshot));
     }
     res.writeHead(404).end();
   });
