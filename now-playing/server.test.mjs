@@ -122,7 +122,7 @@ test("svg inlines album art when provided", () => {
   }, art);
   assert.match(svg, /<image href="data:image\/jpeg;base64,AAAA"/);
   assert.match(svg, /clip-path="url\(#artClip\)"/);
-  assert.match(svg, /x="120" y="57"/);
+  assert.match(svg, /x="120" y="65"/);
 });
 
 test("svg without art keeps compact layout", () => {
@@ -133,7 +133,7 @@ test("svg without art keeps compact layout", () => {
     track: { name: "Song", artists: ["A"], durationMs: 210000, image: "https://i.scdn.co/image/x" },
   });
   assert.doesNotMatch(svg, /<image /);
-  assert.match(svg, /x="20" y="57"/);
+  assert.match(svg, /x="20" y="65"/);
   assert.doesNotMatch(svg, /y="90"/);
 });
 

@@ -73,9 +73,9 @@ export function renderSvg(s, art = "") {
   <rect x="1" y="1" width="478" height="116" rx="16" fill="#fff5f5" stroke="#ffd1d1" stroke-width="2"/>${artTag}
   <g font-family="Nunito, 'Segoe UI', system-ui, sans-serif">
     <circle cx="${hasArt ? 120 : 23}" cy="27" r="3.5" fill="${dot}"/>
-    <text x="${hasArt ? 130 : 33}" y="31" font-size="10" font-weight="800" letter-spacing="1.6" fill="#8a4b4b">${label}</text>
-    <text x="${x}" y="57" font-size="18" font-weight="800" fill="#5b2323">${escapeXml(title)}</text>
-    <text x="${x}" y="77" font-size="12.5" fill="#7a4444">${escapeXml(artist)}</text>${note}
+    <text x="${hasArt ? 130 : 33}" y="39" font-size="10" font-weight="800" letter-spacing="1.6" fill="#8a4b4b">${label}</text>
+    <text x="${x}" y="65" font-size="18" font-weight="800" fill="#5b2323">${escapeXml(title)}</text>
+    <text x="${x}" y="85" font-size="12.5" fill="#7a4444">${escapeXml(artist)}</text>${note}
   </g>
 </svg>`;
 }
