@@ -28,6 +28,18 @@ test("track with album art", () => {
   assert.equal(s.progressMs, 42000);
 });
 
+test("picks a medium album image", () => {
+  const s = normalize({
+    is_playing: true,
+    item: {
+      name: "Song",
+      type: "track",
+      album: { images: [{ url: "big", width: 640 }, { url: "mid", width: 300 }, { url: "small", width: 64 }] },
+    },
+  });
+  assert.equal(s.track.image, "mid");
+});
+
 test("episode uses show and its own images", () => {
   const s = normalize({
     is_playing: true,
@@ -100,4 +112,28 @@ test("svg idle shows sleeping", () => {
   assert.match(svg, /IDLE/);
   assert.match(svg, /Sleeping\.\.\./);
   assert.match(svg, /Nothing playing right now/);
+});
+
+test("svg inlines album art when provided", () => {
+  const art = "data:image/jpeg;base64,AAAA";
+  const svg = renderSvg({
+    playing: true,
+    progressMs: 42000,
+    fetchedAt: Date.now(),
+    track: { name: "Song", artists: ["A"], durationMs: 210000, image: "https://i.scdn.co/image/x" },
+  }, art);
+  assert.match(svg, /<image href="data:image\/jpeg;base64,AAAA"/);
+  assert.match(svg, /clip-path="url\(#artClip\)"/);
+  assert.match(svg, /x="120" y="90" width="342"/);
+});
+
+test("svg without art keeps compact layout", () => {
+  const svg = renderSvg({
+    playing: true,
+    progressMs: 42000,
+    fetchedAt: Date.now(),
+    track: { name: "Song", artists: ["A"], durationMs: 210000, image: "https://i.scdn.co/image/x" },
+  });
+  assert.doesNotMatch(svg, /<image /);
+  assert.match(svg, /x="20" y="90" width="440"/);
 });

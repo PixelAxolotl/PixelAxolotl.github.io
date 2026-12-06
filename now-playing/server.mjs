@@ -10,6 +10,9 @@ export function normalize(j) {
   const it = j?.item;
   if (!it) return { playing: false, fetchedAt: Date.now() };
   const images = it.album?.images ?? it.images ?? [];
+  // Prefer the 300px variant: sharp enough for the card, much smaller than 640.
+  const small = [...images].reverse().find((i) => (i.width ?? 0) >= 160);
+  const image = (small ?? images[0])?.url ?? null;
   return {
     playing: Boolean(j.is_playing),
     progressMs: j.progress_ms ?? 0,
@@ -19,7 +22,7 @@ export function normalize(j) {
       name: it.name ?? "",
       artists: it.artists?.map((a) => a.name) ?? (it.show ? [it.show.name] : []),
       album: it.album?.name ?? it.show?.name ?? null,
-      image: images[0]?.url ?? null,
+      image,
       url: it.external_urls?.spotify ?? null,
       durationMs: it.duration_ms ?? null,
       type: it.type ?? "track",
@@ -51,8 +54,9 @@ function fmt(ms) {
   return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0");
 }
 
-// SVG card for README embeds. No external assets: GitHub's image proxy cannot load nested images.
-export function renderSvg(s) {
+// SVG card for README embeds. Album art is inlined because GitHub's image proxy
+// blocks external images inside an SVG.
+export function renderSvg(s, art = "") {
   const t = s?.track;
   const stale = Boolean(s?.stale);
   const playing = Boolean(s?.playing);
@@ -64,29 +68,61 @@ export function renderSvg(s) {
   }
   const pct = duration ? Math.max(0, Math.min(100, (position / duration) * 100)) : 0;
   const label = stale ? "LAST PLAYED" : playing ? "NOW PLAYING" : t ? "PAUSED" : "IDLE";
-  const title = clip(t ? t.name : "Sleeping...", 34);
-  const artist = clip(t ? (t.artists ?? []).join(", ") : "Nothing playing right now", 44);
+  const hasArt = Boolean(art);
+  const x = hasArt ? 120 : 20;
+  const barWidth = hasArt ? 342 : 440;
+  const title = clip(t ? t.name : "Sleeping...", hasArt ? 26 : 34);
+  const artist = clip(t ? (t.artists ?? []).join(", ") : "Nothing playing right now", hasArt ? 38 : 44);
   const dot = playing ? "#bf6060" : stale || !t ? "#d9a3a3" : "#cf8b8b";
   const aria = escapeXml(t ? `${label.toLowerCase()}: ${title} by ${artist}` : "Nothing playing right now");
+  const artTag = hasArt
+    ? `
+    <defs><clipPath id="artClip"><rect x="16" y="16" width="86" height="86" rx="12"/></clipPath></defs>
+    <image href="${escapeXml(art)}" x="16" y="16" width="86" height="86" preserveAspectRatio="xMidYMid slice" clip-path="url(#artClip)"/>`
+    : "";
   const bar = t && !stale && duration
     ? `
-    <rect x="20" y="90" width="440" height="4" rx="2" fill="#ffd1d1"/>
-    <rect x="20" y="90" width="${((440 * pct) / 100).toFixed(1)}" height="4" rx="2" fill="#bf6060"/>
-    <text x="20" y="111" font-size="10.5" font-weight="700" fill="#7a4444">${fmt(position)}</text>
-    <text x="460" y="111" font-size="10.5" font-weight="700" text-anchor="end" fill="#7a4444">${fmt(duration)}</text>`
+    <rect x="${x}" y="90" width="${barWidth}" height="4" rx="2" fill="#ffd1d1"/>
+    <rect x="${x}" y="90" width="${((barWidth * pct) / 100).toFixed(1)}" height="4" rx="2" fill="#bf6060"/>
+    <text x="${x}" y="107" font-size="10.5" font-weight="700" fill="#7a4444">${fmt(position)}</text>
+    <text x="462" y="107" font-size="10.5" font-weight="700" text-anchor="end" fill="#7a4444">${fmt(duration)}</text>`
     : stale
       ? `
-    <text x="20" y="101" font-size="10.5" fill="#8a4b4b">Not playing right now</text>`
+    <text x="${x}" y="101" font-size="10.5" fill="#8a4b4b">Not playing right now</text>`
       : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="118" viewBox="0 0 480 118" role="img" aria-label="${aria}">
-  <rect x="1" y="1" width="478" height="116" rx="16" fill="#fff5f5" stroke="#ffd1d1" stroke-width="2"/>
+  <rect x="1" y="1" width="478" height="116" rx="16" fill="#fff5f5" stroke="#ffd1d1" stroke-width="2"/>${artTag}
   <g font-family="Nunito, 'Segoe UI', system-ui, sans-serif">
-    <circle cx="23" cy="27" r="3.5" fill="${dot}"/>
-    <text x="33" y="31" font-size="10" font-weight="800" letter-spacing="1.6" fill="#8a4b4b">${label}</text>
-    <text x="20" y="57" font-size="18" font-weight="800" fill="#5b2323">${escapeXml(title)}</text>
-    <text x="20" y="77" font-size="12.5" fill="#7a4444">${escapeXml(artist)}</text>${bar}
+    <circle cx="${hasArt ? 120 : 23}" cy="27" r="3.5" fill="${dot}"/>
+    <text x="${hasArt ? 130 : 33}" y="31" font-size="10" font-weight="800" letter-spacing="1.6" fill="#8a4b4b">${label}</text>
+    <text x="${x}" y="57" font-size="18" font-weight="800" fill="#5b2323">${escapeXml(title)}</text>
+    <text x="${x}" y="77" font-size="12.5" fill="#7a4444">${escapeXml(artist)}</text>${bar}
   </g>
 </svg>`;
+}
+
+// Cache album art as data URIs. Bounded because one user only needs the current
+// and previous track.
+const ART_MAX_BYTES = 500_000;
+const artCache = new Map();
+
+async function albumArt(url) {
+  if (!url) return "";
+  if (artCache.has(url)) return artCache.get(url);
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return "";
+    const type = res.headers.get("content-type") ?? "image/jpeg";
+    if (!type.startsWith("image/")) return "";
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > ART_MAX_BYTES) return "";
+    const data = `data:${type};base64,${buf.toString("base64")}`;
+    artCache.set(url, data);
+    if (artCache.size > 8) artCache.delete(artCache.keys().next().value);
+    return data;
+  } catch {
+    return "";
+  }
 }
 
 function start() {
@@ -145,6 +181,8 @@ function start() {
         snapshot = normalize(await res.json());
         // shortcut: last track is in memory only, so a restart while idle shows nothing until the next play.
         if (snapshot.track) last = snapshot;
+        // Warm the SVG art cache so the next README fetch is instant.
+        if (snapshot.track?.image) albumArt(snapshot.track.image);
       }
       lastError = null;
     } catch (e) {
@@ -171,7 +209,7 @@ function start() {
     res.end(JSON.stringify(body));
   }
 
-  const server = http.createServer((req, res) => {
+  const server = http.createServer(async (req, res) => {
     cors(req, res);
     if (req.method === "OPTIONS") return res.writeHead(204).end();
     const url = new URL(req.url, "http://localhost");
@@ -181,8 +219,9 @@ function start() {
       return json(res, 200, snapshot);
     }
     if (url.pathname === "/now-playing.svg") {
+      const art = await albumArt(snapshot.track?.image);
       res.writeHead(200, { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "public, max-age=30" });
-      return res.end(renderSvg(snapshot));
+      return res.end(renderSvg(snapshot, art));
     }
     res.writeHead(404).end();
   });
