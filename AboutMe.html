@@ -5,58 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="PixelAxolotl4702">
 <meta name="description" content="About PixelAxolotl — photographer, artist and problem-solver.">
+<meta name="theme-color" content="#f4e9e4">
 <title>About Me — PixelAxolotl</title>
 <link rel="icon" href="assets/axolotl.1.png">
-<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Indie+Flower&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="assets/site.css?v=1">
 </head>
-<body>
-  <main class="card" data-aos="fade-up">
-    <a class="back" href="index.html">← Home</a>
-    <img class="avatar" src="assets/axolotl.1.png" alt="PixelAxolotl avatar">
-    <h1>About Me</h1>
-    <div class="tag">photographer &amp; problem-solver</div>
-    <p class="bio">PixelAxolotl~Thor Zheng He &middot; they/she/him</p>
-    <p class="bio">I shoot photos and build small web projects.<br>Most of my work starts as "huh, how would I do that?" and ends a few hours later.</p>
-    <div class="divider"></div>
-    <div class="section" data-aos="fade-up" data-aos-delay="50">
-      <h2>&gt; Bio</h2>
-      <p>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page">
+  <header class="site-head">
+    <a class="brand" href="index.html">Pixel<em>Axolotl</em></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="AboutMe.html" aria-current="page">About</a>
+      <a href="Gallery.html">Gallery</a>
+      <a href="Projects.html">Projects</a>
+      <a href="LocationCheck_RandomQuotes.html">Random</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--split">
+      <div>
+        <p class="eyebrow" data-aos="fade-right">Profile</p>
+        <h1 data-aos="fade-up" data-aos-delay="70">About <em>me</em></h1>
+        <p class="standfirst" data-aos="fade-up" data-aos-delay="150">
+          PixelAxolotl — Thor Zheng He · they/she/him.<br>
+          I shoot photos and build small web projects. Most of my work starts as
+          <strong>“huh, how would I do that?”</strong> and ends a few hours later.
+        </p>
+        <span class="sig" data-aos="fade-up" data-aos-delay="240">— PixelAxolotl</span>
+      </div>
+      <img class="portrait" src="assets/axolotl.1.png" alt="PixelAxolotl avatar" width="120" height="120" data-aos="zoom-in" data-aos-delay="180">
+    </section>
+
+    <section class="block" aria-labelledby="bio-title">
+      <div class="block__head" data-aos="fade-up">
+        <span class="block__num">01</span>
+        <h2 id="bio-title">Short <em>bio</em></h2>
+      </div>
+      <p class="prose lede" data-aos="fade-up" data-aos-delay="70">
         Sub-water flea?<br>
         professionally artistic*<br>
         Where is the light at the end of the tunnel?<br>
-        Where ignorance is bliss, 'Tis folly to be wise
+        Where ignorance is bliss, 'Tis folly to be wise.
       </p>
-    </div>
-    <div class="section" data-aos="fade-up" data-aos-delay="100">
-      <h2>&gt; Quick facts</h2>
-      <ul>
-        <li>Based in Malaysia</li>
-        <li>Prof</li>
-        <li>Photography</li>
-        <li>Coding — small projects, built to learn</li>
-        <li>Music — exploring j-pop</li>
-        <li>Games — Minecraft only unfortunately</li>
-      </ul>
-    </div>
-    <div class="section" data-aos="fade-up" data-aos-delay="200">
-      <h2>&gt; What you'll find</h2>
-      <p>Project pages, school things, and random fun stuff — all linked from the front page. The gallery is the main event.</p>
-    </div>
-    <div class="section" data-aos="fade-up" data-aos-delay="300">
-      <h2>&gt; Favourite things</h2>
-      <p>Stage smoke and bright spotlights, flowers with the sun behind them, rainy city reflections, Japanese music on repeat, and the exact moment a problem finally clicks.</p>
-    </div>    <div class="divider"></div>
-    <nav class="btns">
-      <a class="btn" href="Gallery.html" data-aos="fade-up" data-aos-delay="100"><span>Gallery</span><small>photos</small><span class="arrow">→</span></a>
-      <a class="btn" href="Projects.html" data-aos="fade-up" data-aos-delay="150"><span>Projects</span><small>github</small><span class="arrow">→</span></a>
-      <a class="btn" href="LocationCheck_RandomQuotes.html" data-aos="fade-up" data-aos-delay="200"><span>Random Projects</span><small>fun stuff</small><span class="arrow">→</span></a>
-    </nav>
+      <p class="note" data-aos="fade-up" data-aos-delay="140">*citation needed.</p>
+    </section>
+
+    <section class="block" aria-labelledby="facts-title">
+      <div class="block__head" data-aos="fade-up">
+        <span class="block__num">02</span>
+        <h2 id="facts-title">Quick <em>facts</em></h2>
+      </div>
+      <dl class="facts">
+        <dt data-aos="fade-up" data-aos-delay="0">Location</dt>
+        <dd data-aos="fade-up" data-aos-delay="20">Based in Malaysia</dd>
+        <dt data-aos="fade-up" data-aos-delay="40">Study</dt>
+        <dd data-aos="fade-up" data-aos-delay="60">Prof</dd>
+        <dt data-aos="fade-up" data-aos-delay="80">Craft</dt>
+        <dd data-aos="fade-up" data-aos-delay="100">Photography</dd>
+        <dt data-aos="fade-up" data-aos-delay="120">Code</dt>
+        <dd data-aos="fade-up" data-aos-delay="140">Small projects, built to learn</dd>
+        <dt data-aos="fade-up" data-aos-delay="160">Music</dt>
+        <dd data-aos="fade-up" data-aos-delay="180">Exploring j-pop</dd>
+        <dt data-aos="fade-up" data-aos-delay="200">Games</dt>
+        <dd data-aos="fade-up" data-aos-delay="220">Minecraft only, unfortunately</dd>
+      </dl>
+    </section>
+
+    <section class="block" aria-labelledby="find-title">
+      <div class="block__head" data-aos="fade-up">
+        <span class="block__num">03</span>
+        <h2 id="find-title">What you'll <em>find</em></h2>
+      </div>
+      <p class="prose">
+        Project pages, school things, and random fun stuff — all linked from the front
+        page. The <a href="Gallery.html">gallery</a> is the main event.
+      </p>
+    </section>
+
+    <section class="block" aria-labelledby="favourite-title">
+      <div class="block__head" data-aos="fade-up">
+        <span class="block__num">04</span>
+        <h2 id="favourite-title">Favourite <em>things</em></h2>
+      </div>
+      <p class="prose">
+        Stage smoke and bright spotlights, flowers with the sun behind them, rainy city
+        reflections, Japanese music on repeat, and the exact moment a problem finally clicks.
+      </p>
+    </section>
+
+    <section class="block" aria-labelledby="next-title">
+      <div class="block__head" data-aos="fade-up">
+        <span class="block__num">05</span>
+        <h2 id="next-title">Keep <em>looking</em></h2>
+      </div>
+      <div class="actions">
+        <a class="action" href="Gallery.html" data-aos="fade-up" data-aos-delay="0">Gallery <span aria-hidden="true">→</span></a>
+        <a class="action" href="Projects.html" data-aos="fade-up" data-aos-delay="70">Projects <span aria-hidden="true">→</span></a>
+        <a class="action" href="LocationCheck_RandomQuotes.html" data-aos="fade-up" data-aos-delay="140">Random stuff <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    AOS.init();
-  </script>
+
+  <footer class="site-foot">
+    <p>© 2026 PixelAxolotl · made by hand</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/PixelAxolotl" rel="noopener">GitHub</a>
+      <a href="index.html">Home</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="assets/site.js?v=1"></script>
 </body>
 </html>

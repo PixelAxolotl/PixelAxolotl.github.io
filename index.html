@@ -4,146 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="PixelAxolotl4702">
-<meta name="description" content="PixelAxolotl — portfolio and project showcase">
+<meta name="description" content="PixelAxolotl — photography, code and small web experiments.">
+<meta name="theme-color" content="#f4e9e4">
 <title>PixelAxolotl</title>
 <link rel="icon" href="assets/axolotl.1.png">
-<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Indie+Flower&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="assets/site.css?v=1">
 </head>
-<body>
-  <main class="card" data-aos="fade-up">
-    <img class="avatar" src="assets/axolotl.1.png" alt="PixelAxolotl avatar">
-    <h1>PixelAxolotl</h1>
-    <div class="tag">portfolio &amp; projects</div>
-    <p class="bio">Welcome to my corner of the internet!<br>Art, code, and random experiments.</p>
-    <div class="divider"></div>
-    <nav class="btns">
-      <a class="btn" href="AboutMe.html" data-aos="fade-up" data-aos-delay="100"><span>About Me</span><small>who am i</small><span class="arrow">→</span></a>
-      <a class="btn" href="Gallery.html" data-aos="fade-up" data-aos-delay="200"><span>Gallery</span><small>photos</small><span class="arrow">→</span></a>
-      <a class="btn" href="Projects.html" data-aos="fade-up" data-aos-delay="250"><span>Projects</span><small>github</small><span class="arrow">→</span></a>
-      <a class="btn" href="LocationCheck_RandomQuotes.html" data-aos="fade-up" data-aos-delay="300"><span>Random Projects</span><small>fun stuff</small><span class="arrow">→</span></a>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page">
+  <header class="site-head">
+    <a class="brand" href="index.html">Pixel<em>Axolotl</em></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="AboutMe.html">About</a>
+      <a href="Gallery.html">Gallery</a>
+      <a href="Projects.html">Projects</a>
+      <a href="LocationCheck_RandomQuotes.html">Random</a>
     </nav>
-    <div class="status" data-aos="zoom-in" data-aos-delay="400">
-      <a class="now-playing" id="nowPlaying" href="https://open.spotify.com" target="_blank" rel="noopener" hidden>
-        <img class="np-art" id="npArt" src="data:," alt="Album art" width="64" height="64" loading="lazy">
-        <div class="np-body">
-          <div class="np-label" id="npLabel">Now playing</div>
-          <div class="np-title" id="npTitle"></div>
-          <div class="np-artist" id="npArtist"></div>
-          <div class="np-progress" id="npProgress">
+  </header>
+
+  <main id="main">
+    <section class="hero hero--split">
+      <div>
+        <p class="eyebrow" data-aos="fade-right">Portfolio &amp; projects</p>
+        <h1 data-aos="fade-up" data-aos-delay="70">Pixel<em>Axolotl</em></h1>
+        <p class="standfirst" data-aos="fade-up" data-aos-delay="150">
+          Welcome to my corner of the internet — <strong>art, code, and random
+          experiments</strong>, made mostly to see whether I could.
+        </p>
+        <span class="sig" data-aos="fade-up" data-aos-delay="240">— PixelAxolotl</span>
+      </div>
+      <img class="portrait" src="assets/axolotl.1.png" alt="PixelAxolotl avatar" width="120" height="120" data-aos="zoom-in" data-aos-delay="180">
+    </section>
+
+    <section class="block" aria-labelledby="index-title">
+      <div class="block__head" data-aos="fade-up">
+        <span class="block__num">01</span>
+        <h2 id="index-title">The <em>index</em></h2>
+      </div>
+
+      <ol class="ledger">
+        <li>
+          <a class="ledger__row" href="AboutMe.html" data-aos="fade-up" data-aos-delay="60">
+            <span class="ledger__num">01</span>
+            <span class="ledger__body">
+              <span class="ledger__title">About Me</span>
+              <span class="ledger__desc">Who I am, what I shoot, and the small things I keep coming back to.</span>
+            </span>
+            <span class="ledger__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="ledger__row" href="Gallery.html" data-aos="fade-up" data-aos-delay="120">
+            <span class="ledger__num">02</span>
+            <span class="ledger__body">
+              <span class="ledger__title">Gallery</span>
+              <span class="ledger__desc">Nine photographs, rearranged into a new edit every time you visit.</span>
+            </span>
+            <span class="ledger__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="ledger__row" href="Projects.html" data-aos="fade-up" data-aos-delay="180">
+            <span class="ledger__num">03</span>
+            <span class="ledger__body">
+              <span class="ledger__title">Projects</span>
+              <span class="ledger__desc">Everything I'm building, pulled live from GitHub with its current status.</span>
+            </span>
+            <span class="ledger__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="ledger__row" href="LocationCheck_RandomQuotes.html" data-aos="fade-up" data-aos-delay="240">
+            <span class="ledger__num">04</span>
+            <span class="ledger__body">
+              <span class="ledger__title">Random Stuff</span>
+              <span class="ledger__desc">A quote generator, and whatever else ends up in this folder.</span>
+            </span>
+            <span class="ledger__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="status-title">
+      <div class="block__head" data-aos="fade-up">
+        <span class="block__num">02</span>
+        <h2 id="status-title">On the <em>stereo</em></h2>
+      </div>
+
+      <a class="now-playing" id="nowPlaying" href="https://open.spotify.com" target="_blank" rel="noopener" data-aos="fade-up" data-aos-delay="60" hidden>
+        <img class="np-art" id="npArt" src="data:," alt="Album art" width="58" height="58" loading="lazy">
+        <span class="np-body">
+          <span class="np-label" id="npLabel">Now playing</span>
+          <span class="np-title" id="npTitle"></span>
+          <span class="np-artist" id="npArtist"></span>
+          <span class="np-progress" id="npProgress">
             <span class="np-time" id="npElapsed">0:00</span>
-            <div class="np-bar"><div class="np-fill" id="npFill"></div></div>
+            <span class="np-bar"><span class="np-fill" id="npFill"></span></span>
             <span class="np-time" id="npTotal">0:00</span>
-          </div>
-        </div>
+          </span>
+        </span>
       </a>
-      <div class="np-idle" id="npIdle">Sleeping...</div>
-    </div>
+      <p class="np-idle" id="npIdle" data-aos="fade-up" data-aos-delay="60">Nothing playing right now — probably away from the keyboard.</p>
+    </section>
   </main>
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    AOS.init();
-  </script>
-  <script>
-    (function () {
-      var API = "https://server.tail5a80e5.ts.net/now-playing";
-      var POLL_MS = 15000;
 
-      var link = document.getElementById("nowPlaying");
-      var art = document.getElementById("npArt");
-      var label = document.getElementById("npLabel");
-      var title = document.getElementById("npTitle");
-      var artist = document.getElementById("npArtist");
-      var fill = document.getElementById("npFill");
-      var progress = document.getElementById("npProgress");
-      var elapsed = document.getElementById("npElapsed");
-      var total = document.getElementById("npTotal");
-      var idle = document.getElementById("npIdle");
+  <footer class="site-foot">
+    <p>© 2026 PixelAxolotl · made by hand</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/PixelAxolotl" rel="noopener">GitHub</a>
+      <a href="Gallery.html">Gallery</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </footer>
+</div>
 
-      var state = null;
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="assets/site.js?v=1"></script>
+<script>
+  (function () {
+    var API = "https://server.tail5a80e5.ts.net/now-playing";
+    var POLL_MS = 15000;
 
-      function progressNow() {
-        if (!state || !state.track) return 0;
-        var p = state.progressMs;
-        if (state.playing) p += performance.now() - state.startedAt;
-        return state.durationMs ? Math.min(p, state.durationMs) : p;
+    var link = document.getElementById("nowPlaying");
+    var art = document.getElementById("npArt");
+    var label = document.getElementById("npLabel");
+    var title = document.getElementById("npTitle");
+    var artist = document.getElementById("npArtist");
+    var fill = document.getElementById("npFill");
+    var progress = document.getElementById("npProgress");
+    var elapsed = document.getElementById("npElapsed");
+    var total = document.getElementById("npTotal");
+    var idle = document.getElementById("npIdle");
+
+    var state = null;
+
+    function progressNow() {
+      if (!state || !state.track) return 0;
+      var p = state.progressMs;
+      if (state.playing) p += performance.now() - state.startedAt;
+      return state.durationMs ? Math.min(p, state.durationMs) : p;
+    }
+
+    function fmt(ms) {
+      var s = Math.max(0, Math.floor(ms / 1000));
+      var h = Math.floor(s / 3600);
+      var m = Math.floor((s % 3600) / 60);
+      var sec = s % 60;
+      return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0");
+    }
+
+    function tick() {
+      if (!state || !state.track) return;
+      var p = progressNow();
+      var pct = state.durationMs ? (100 * p) / state.durationMs : 0;
+      fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+      elapsed.textContent = fmt(p);
+    }
+
+    function readLast() {
+      try { return JSON.parse(localStorage.getItem("np-last")); } catch (e) { return null; }
+    }
+
+    function saveLast(t) {
+      try { localStorage.setItem("np-last", JSON.stringify(t)); } catch (e) {}
+    }
+
+    function render(s) {
+      var t = s && s.track;
+      if (!(t && t.name)) {
+        t = readLast();
+        if (t) s = { stale: true, playing: false, track: t };
       }
-
-      function fmt(ms) {
-        var s = Math.max(0, Math.floor(ms / 1000));
-        var h = Math.floor(s / 3600);
-        var m = Math.floor((s % 3600) / 60);
-        var sec = s % 60;
-        return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0");
+      var on = Boolean(t && t.name);
+      link.hidden = !on;
+      idle.hidden = on;
+      if (!on) {
+        state = null;
+        return;
       }
+      if (!s.stale) saveLast(t);
 
-      function tick() {
-        if (!state || !state.track) return;
-        var p = progressNow();
-        var pct = state.durationMs ? (100 * p) / state.durationMs : 0;
-        fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
-        elapsed.textContent = fmt(p);
-      }
+      title.textContent = t.name;
+      artist.textContent = (t.artists || []).join(", ");
+      label.textContent = s.stale ? "Last played" : s.playing ? "Now playing" : "Paused";
+      progress.hidden = Boolean(s.stale);
+      total.textContent = fmt(t.durationMs || 0);
+      art.hidden = !t.image;
+      if (t.image && art.getAttribute("src") !== t.image) art.src = t.image;
+      art.alt = "Album art for " + t.name;
+      link.href = t.url || "https://open.spotify.com";
+      link.title = t.name + (t.artists && t.artists.length ? " by " + t.artists.join(", ") : "");
 
-      function readLast() {
-        try { return JSON.parse(localStorage.getItem("np-last")); } catch (e) { return null; }
-      }
+      var age = s.fetchedAt ? Date.now() - s.fetchedAt : 0;
+      age = Math.max(0, Math.min(30000, age));
 
-      function saveLast(t) {
-        try { localStorage.setItem("np-last", JSON.stringify(t)); } catch (e) {}
-      }
+      state = {
+        track: t,
+        playing: Boolean(s.playing),
+        progressMs: (s.progressMs || 0) + (s.playing ? age : 0),
+        durationMs: t.durationMs || 0,
+        startedAt: performance.now()
+      };
+      tick();
+    }
 
-      function render(s) {
-        var t = s && s.track;
-        if (!(t && t.name)) {
-          t = readLast();
-          if (t) s = { stale: true, playing: false, track: t };
-        }
-        var on = Boolean(t && t.name);
-        link.hidden = !on;
-        idle.hidden = on;
-        if (!on) {
-          state = null;
-          return;
-        }
-        if (!s.stale) saveLast(t);
+    function load() {
+      fetch(API, { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(render)
+        .catch(function () { render(null); });
+    }
 
-        title.textContent = t.name;
-        artist.textContent = (t.artists || []).join(", ");
-        label.textContent = s.stale ? "Last played" : s.playing ? "Now playing" : "Paused";
-        progress.hidden = Boolean(s.stale);
-        total.textContent = fmt(t.durationMs || 0);
-        art.hidden = !t.image;
-        if (t.image && art.getAttribute("src") !== t.image) art.src = t.image;
-        art.alt = "Album art for " + t.name;
-        link.href = t.url || "https://open.spotify.com";
-        link.title = t.name + (t.artists && t.artists.length ? " by " + t.artists.join(", ") : "");
-
-        var age = s.fetchedAt ? Date.now() - s.fetchedAt : 0;
-        age = Math.max(0, Math.min(30000, age));
-
-        state = {
-          track: t,
-          playing: Boolean(s.playing),
-          progressMs: (s.progressMs || 0) + (s.playing ? age : 0),
-          durationMs: t.durationMs || 0,
-          startedAt: performance.now()
-        };
-        tick();
-      }
-
-      function load() {
-        fetch(API, { cache: "no-store" })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(render)
-          .catch(function () { render(null); });
-      }
-
-      load();
-      setInterval(load, POLL_MS);
-      setInterval(tick, 1000);
-    })();
-  </script>
+    load();
+    setInterval(load, POLL_MS);
+    setInterval(tick, 1000);
+  })();
+</script>
 </body>
 </html>

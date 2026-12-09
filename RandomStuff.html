@@ -4,48 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="PixelAxolotl4702">
-<meta name="description" content="Random stuff and random quotes">
+<meta name="description" content="Random quotes and small experiments by PixelAxolotl.">
+<meta name="theme-color" content="#f4e9e4">
 <title>Random Stuff — PixelAxolotl</title>
 <link rel="icon" href="assets/axolotl.1.png">
-<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Indie+Flower&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="assets/site.css?v=1">
 </head>
-<body>
-  <main class="card" data-aos="fade-up">
-    <a class="back" href="index.html">← Home</a>
-    <img class="avatar" src="assets/axolotl.1.png" alt="PixelAxolotl avatar">
-    <h1>Random Stuff</h1>
-    <div class="tag">random quotes</div>
-    <p class="bio">A little quote generator for fun.</p>
-    <div class="divider"></div>
-    <div class="quote-box" id="quote">Click the button for a random quote!</div>
-    <button class="action-btn" id="newQuote" type="button">New quote ✨</button>
-    <div class="divider" style="margin-top:1.5rem"></div>
-    <nav class="btns">
-      <a class="btn" href="AboutMe.html"><span>About Me</span><small>who am i</small><span class="arrow">→</span></a>
-      <a class="btn" href="Projects.html"><span>Projects</span><small>github</small><span class="arrow">→</span></a>
-      <a class="btn" href="Gallery.html"><span>Gallery</span><small>photos</small><span class="arrow">→</span></a>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page">
+  <header class="site-head">
+    <a class="brand" href="index.html">Pixel<em>Axolotl</em></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="AboutMe.html">About</a>
+      <a href="Gallery.html">Gallery</a>
+      <a href="Projects.html">Projects</a>
+      <a href="LocationCheck_RandomQuotes.html" aria-current="page">Random</a>
     </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--wide">
+      <p class="eyebrow" data-aos="fade-right">Small experiments</p>
+      <h1 data-aos="fade-up" data-aos-delay="70">Random <em>stuff</em></h1>
+      <p class="standfirst" data-aos="fade-up" data-aos-delay="150">
+        A little quote generator for fun — click, read, click again.
+      </p>
+      <span class="sig" data-aos="fade-up" data-aos-delay="230">— PixelAxolotl</span>
+    </section>
+
+    <section class="block block--flush" aria-labelledby="quote-title">
+      <div class="block__head">
+        <span class="block__num">01</span>
+        <h2 id="quote-title" class="sr-only">Quote generator</h2>
+      </div>
+
+      <blockquote class="quote" id="quote" aria-live="polite" data-aos="fade-up" data-aos-delay="60">
+        Stay hydrated like an axolotl. 💧
+        <span class="quote__source">No. 01 — from the random pile</span>
+      </blockquote>
+
+      <div class="actions">
+        <button class="action action--rose" id="newQuote" type="button" data-aos="fade-up" data-aos-delay="140">
+          New quote <span aria-hidden="true">✨</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="else-title">
+      <div class="block__head" data-aos="fade-up">
+        <span class="block__num">02</span>
+        <h2 id="else-title">Elsewhere</h2>
+      </div>
+      <div class="actions">
+        <a class="action" href="AboutMe.html" data-aos="fade-up">About me <span aria-hidden="true">→</span></a>
+        <a class="action" href="Projects.html" data-aos="fade-up" data-aos-delay="70">Projects <span aria-hidden="true">→</span></a>
+        <a class="action" href="Gallery.html" data-aos="fade-up" data-aos-delay="140">Gallery <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    AOS.init();
-  </script>
-  <script>
-    (function () {
-      var quotes = [
-        "Stay hydrated like an axolotl. 💧",
-        "Small progress is still progress.",
-        "Be the pink axolotl in a grey pond.",
-        "Make something weird today.",
-        "Artists are just kids who never quit coloring."
-      ];
-      var box = document.getElementById("quote");
-      document.getElementById("newQuote").addEventListener("click", function () {
-        box.textContent = quotes[Math.floor(Math.random() * quotes.length)];
-      });
-    })();
-  </script>
+
+  <footer class="site-foot">
+    <p>© 2026 PixelAxolotl · made by hand</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/PixelAxolotl" rel="noopener">GitHub</a>
+      <a href="index.html">Home</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="assets/site.js?v=1"></script>
+<script>
+  (function () {
+    var quotes = [
+      "Stay hydrated like an axolotl. 💧",
+      "Small progress is still progress.",
+      "Be the pink axolotl in a grey pond.",
+      "Make something weird today.",
+      "Artists are just kids who never quit coloring."
+    ];
+    var box = document.getElementById("quote");
+    var button = document.getElementById("newQuote");
+    var last = 0;
+
+    function render(index) {
+      var lines = String(index + 1).padStart(2, "0");
+      box.innerHTML = "";
+      box.appendChild(document.createTextNode(quotes[index] + " "));
+      var source = document.createElement("span");
+      source.className = "quote__source";
+      source.textContent = "No. " + lines + " — from the random pile";
+      box.appendChild(source);
+    }
+
+    button.addEventListener("click", function () {
+      var index = last;
+      while (index === last && quotes.length > 1) {
+        index = Math.floor(Math.random() * quotes.length);
+      }
+      last = index;
+      render(index);
+    });
+  })();
+</script>
 </body>
 </html>
