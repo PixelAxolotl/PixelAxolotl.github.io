@@ -1,115 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="PixelAxolotl4702">
-<meta name="description" content="PixelAxolotl photo album and art portfolio">
+<meta name="description" content="PixelAxolotl photo album and art portfolio — an editorial selection of photographs, rearranged on every visit.">
+<meta name="theme-color" content="#f4e9e4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gallery — PixelAxolotl">
+<meta property="og:description" content="An editorial selection of photographs, rearranged on every visit.">
+<meta property="og:url" content="https://pixel.runs-on.dev/Gallery.html">
+<meta property="og:image" content="https://pixel.runs-on.dev/assets/gallery/554759613_17861932602480551_8380274853124281258_n.webp">
+<meta name="twitter:card" content="summary_large_image">
 <title>Gallery — PixelAxolotl</title>
 <link rel="icon" href="assets/axolotl.1.png">
-<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Indie+Flower&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/gallery.css?v=3">
 </head>
-<body>
-  <main class="card wide" id="top" data-aos="fade-up">
-    <a class="back" href="index.html">← Home</a>
-    <img class="avatar" src="assets/axolotl.1.png" alt="PixelAxolotl avatar">
-    <h1>Gallery</h1>
-    <div class="tag">photo album</div>
-    <p class="bio">Shots from my Instagram — click any picture to view it big!</p>
-    <div class="divider"></div>
-    <!-- To add a photo: copy a <figure> block, change src + caption. Put the file in assets/gallery/ -->
-    <div class="gallery" id="gallery">
-      <figure tabindex="0" data-aos="fade-up" data-caption="Works Access — road sign against the sky">
-        <img src="assets/gallery/485619448_18005716526725044_6228889166673476256_n.webp" alt="Orange Works Access road sign" loading="lazy">
-        <figcaption>Works Access 🚧</figcaption>
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="50" data-caption="City skyline mirrored in the water">
-        <img src="assets/gallery/485626848_18005716616725044_6134350199241272832_n.webp" alt="City skyline across the water" loading="lazy">
-        <figcaption>City reflections 🏙️</figcaption>
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="100" data-caption="Looking straight up a skyscraper into the clouds">
-        <img src="assets/gallery/523283456_17854783608480551_2299842695299984550_n.jpg" alt="Looking up at a skyscraper" loading="lazy">
-        <figcaption>Looking up 🏢</figcaption>
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="150" data-caption="Portrait in a red headscarf, double exposure">
-        <img src="assets/gallery/554759613_17861932602480551_8380274853124281258_n.webp" alt="Portrait with red headscarf" loading="lazy">
-        <figcaption>Red headscarf 📷</figcaption>
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="200" data-caption="Portrait looking up, red headscarf">
-        <img src="assets/gallery/556840754_17861932587480551_839807163162602520_n.webp" alt="Portrait looking up" loading="lazy">
-        <figcaption>Gaze 📷</figcaption>
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="250" data-caption="Drummer on a smoky stage">
-        <img src="assets/gallery/627323229_17876362818480551_7764141814067335386_n.webp" alt="Drummer performing on stage" loading="lazy">
-        <figcaption>On stage 🥁</figcaption>
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="300" data-caption="Pink blossom in soft light">
-        <img src="assets/gallery/642529609_17879360151480551_4790922710823504164_n.webp" alt="Pink flower close-up" loading="lazy">
-        <figcaption>Pink bloom 🌸</figcaption>
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="350" data-caption="Bleeding-heart flowers up close">
-        <img src="assets/gallery/642580153_17879360163480551_3168924692096113847_n.webp" alt="Red and white bleeding-heart flowers" loading="lazy">
-        <figcaption>Bleeding hearts ❤️</figcaption>
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="400" data-caption="Singer silhouette under the stage lights">
-        <img src="assets/gallery/pixelaxolotl-photo-DUkQk9GErUz-20260210_140005_632267729.jpg" alt="Singer silhouette on stage" loading="lazy">
-        <figcaption>Silhouette 🎤</figcaption>
-      </figure>
-    </div>
-    <a class="top-link" href="#top">Back to top ↑</a>
-  </main>
+<body id="top">
+<a class="skip-link" href="#wall">Skip to photographs</a>
 
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Photo viewer">
-    <button class="lb-close" id="lbClose" type="button">✕ Close</button>
-    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
-    <img id="lbImg" src="assets/axolotl.1.png" alt="Enlarged photo">
-    <p id="lbCap"></p>
-    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+<div class="page page--wide">
+  <header class="site-head">
+    <a class="brand" href="index.html">Pixel<em>Axolotl</em></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="AboutMe.html">About</a>
+      <a href="Gallery.html" aria-current="page">Gallery</a>
+      <a href="Projects.html">Projects</a>
+      <a href="LocationCheck_RandomQuotes.html">Random</a>
+    </nav>
+  </header>
+
+  <section class="hero hero--gallery">
+    <div>
+      <p class="eyebrow" data-aos="fade-right">Photo album · Vol. 01</p>
+      <h1 data-aos="fade-up" data-aos-delay="70">Selected<br><em>frames</em></h1>
+    </div>
+    <div class="standfirst" data-aos="fade-up" data-aos-delay="120">
+      <p class="intro-long">Photographs from my Instagram — city light, portraits, live music and things growing. A new edit is arranged every time you arrive, so no two visits look the same.</p>
+      <p class="intro-short">Nine photographs, arranged fresh every visit.</p>
+      <p class="sig" data-aos="fade-up" data-aos-delay="200">— PixelAxolotl</p>
+    </div>
+  </section>
+
+  <div class="toolbar" data-aos="fade-in" data-aos-delay="220">
+    <p class="meta">
+      <span><b id="photoCount">9</b> frames</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>Arrangement <b id="spreadNo">01</b></span>
+      <span class="meta-note">new edit on every visit</span>
+    </p>
   </div>
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    AOS.init();
-  </script>
-  <script>
-    (function () {
-      var figs = Array.prototype.slice.call(document.querySelectorAll("#gallery figure"));
-      var box = document.getElementById("lightbox");
-      var img = document.getElementById("lbImg");
-      var cap = document.getElementById("lbCap");
-      var idx = 0;
-      function show(i) {
-        idx = (i + figs.length) % figs.length;
-        var pic = figs[idx].querySelector("img");
-        img.src = pic.src;
-        img.alt = pic.alt;
-        cap.textContent = figs[idx].getAttribute("data-caption") || "";
-        box.hidden = false;
-        document.body.style.overflow = "hidden";
-      }
-      function hide() {
-        box.hidden = true;
-        document.body.style.overflow = "";
-      }
-      figs.forEach(function (f, i) {
-        f.addEventListener("click", function () { show(i); });
-        f.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(i); }
-        });
-      });
-      document.getElementById("lbClose").addEventListener("click", hide);
-      document.getElementById("lbPrev").addEventListener("click", function () { show(idx - 1); });
-      document.getElementById("lbNext").addEventListener("click", function () { show(idx + 1); });
-      box.addEventListener("click", function (e) { if (e.target === box) hide(); });
-      document.addEventListener("keydown", function (e) {
-        if (box.hidden) return;
-        if (e.key === "Escape") hide();
-        if (e.key === "ArrowLeft") show(idx - 1);
-        if (e.key === "ArrowRight") show(idx + 1);
-      });
-    })();
-  </script>
+  <main class="wall" id="wall" aria-label="Photographs"></main>
+
+  <footer class="site-foot">
+    <p>Arrangement <span id="footerSpread">01</span> · © 2026 PixelAxolotl</p>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="https://github.com/PixelAxolotl" rel="noopener">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </footer>
+</div>
+
+<noscript>
+  <div class="nojs">
+    <p>This gallery arranges itself with JavaScript. Here are the photographs:</p>
+    <img src="assets/gallery/485619448_18005716526725044_6228889166673476256_n.webp" alt="Orange Works Access road sign against a pale sky" loading="lazy">
+    <img src="assets/gallery/485626848_18005716616725044_6134350199241272832_n.webp" alt="City skyline mirrored across the water" loading="lazy">
+    <img src="assets/gallery/523283456_17854783608480551_2299842695299984550_n.jpg" alt="A skyscraper rising into low cloud" loading="lazy">
+    <img src="assets/gallery/554759613_17861932602480551_8380274853124281258_n.webp" alt="Portrait in a red headscarf, double exposure" loading="lazy">
+    <img src="assets/gallery/556840754_17861932587480551_839807163162602520_n.webp" alt="Portrait looking up, red headscarf" loading="lazy">
+    <img src="assets/gallery/627323229_17876362818480551_7764141814067335386_n.webp" alt="Drummer on a smoky stage" loading="lazy">
+    <img src="assets/gallery/642529609_17879360151480551_4790922710823504164_n.webp" alt="Pink flower close-up in soft light" loading="lazy">
+    <img src="assets/gallery/642580153_17879360163480551_3168924692096113847_n.webp" alt="Red and white bleeding-heart flowers up close" loading="lazy">
+    <img src="assets/gallery/pixelaxolotl-photo-DUkQk9GErUz-20260210_140005_632267729.jpg" alt="Singer silhouetted under stage lights" loading="lazy">
+  </div>
+</noscript>
+
+<!-- Photo content lives here: add an entry with src, w, h, title, cat and alt.
+     Files go in assets/gallery/. The layout engine does the rest. -->
+<script type="application/json" id="photo-data">
+[
+  {"src": "assets/gallery/485619448_18005716526725044_6228889166673476256_n.webp", "w": 1080, "h": 721, "title": "Works Access", "cat": "Street", "alt": "Orange Works Access road sign against a pale sky"},
+  {"src": "assets/gallery/485626848_18005716616725044_6134350199241272832_n.webp", "w": 1080, "h": 721, "title": "City Reflections", "cat": "City", "alt": "City skyline mirrored across the water"},
+  {"src": "assets/gallery/523283456_17854783608480551_2299842695299984550_n.jpg", "w": 1080, "h": 720, "title": "Looking Up", "cat": "City", "alt": "A skyscraper rising into low cloud"},
+  {"src": "assets/gallery/554759613_17861932602480551_8380274853124281258_n.webp", "w": 1080, "h": 1440, "title": "Red Headscarf", "cat": "Portrait", "alt": "Portrait in a red headscarf, double exposure"},
+  {"src": "assets/gallery/556840754_17861932587480551_839807163162602520_n.webp", "w": 1080, "h": 1440, "title": "Gaze", "cat": "Portrait", "alt": "Portrait looking up, red headscarf"},
+  {"src": "assets/gallery/627323229_17876362818480551_7764141814067335386_n.webp", "w": 1080, "h": 1440, "title": "On Stage", "cat": "Live", "alt": "Drummer on a smoky stage"},
+  {"src": "assets/gallery/642529609_17879360151480551_4790922710823504164_n.webp", "w": 1440, "h": 1440, "title": "Pink Bloom", "cat": "Nature", "alt": "Pink flower close-up in soft light"},
+  {"src": "assets/gallery/642580153_17879360163480551_3168924692096113847_n.webp", "w": 1440, "h": 1440, "title": "Bleeding Hearts", "cat": "Nature", "alt": "Red and white bleeding-heart flowers up close"},
+  {"src": "assets/gallery/pixelaxolotl-photo-DUkQk9GErUz-20260210_140005_632267729.jpg", "w": 1080, "h": 1440, "title": "Silhouette", "cat": "Live", "alt": "Singer silhouetted under stage lights"}
+]
+</script>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="viewer__bar">
+    <p class="viewer__count"><span id="vIndex">01</span><span class="viewer__slash">/</span><span id="vTotal">09</span></p>
+    <p class="viewer__hint" aria-hidden="true">← → browse · Esc close</p>
+    <button class="viewer__close" id="vClose" type="button">Close <span aria-hidden="true">✕</span></button>
+  </div>
+
+  <div class="viewer__stage" id="vStage">
+    <button class="viewer__nav viewer__nav--prev" id="vPrev" type="button" aria-label="Previous photograph">←</button>
+    <img id="vImg" src="assets/axolotl.1.png" alt="">
+    <button class="viewer__nav viewer__nav--next" id="vNext" type="button" aria-label="Next photograph">→</button>
+  </div>
+
+  <div class="viewer__foot">
+    <div class="viewer__caption" aria-live="polite">
+      <p class="viewer__cat" id="vCat"></p>
+      <h2 class="viewer__title" id="vTitle"></h2>
+      <p class="viewer__meta" id="vMeta"></p>
+    </div>
+    <div class="viewer__thumbs" id="vThumbs" aria-label="Photographs in this layout"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="assets/gallery.js?v=3"></script>
 </body>
 </html>
