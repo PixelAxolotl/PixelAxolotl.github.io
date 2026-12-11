@@ -62,7 +62,10 @@ The photo wall is the most customised page and adds `assets/gallery.css` +
 - Viewer: arrow keys / swipe / thumbnails / Esc, counter, focus trap, `inert` on
   the page behind it. Click the dark area to close (a completed swipe does not
   close it). Deliberately picture-only: no caption, title or category text under
-  the enlarged photo, and the wall itself has no `<figcaption>` labels.
+  the enlarged photo, and the wall itself has no `<figcaption>` labels. The
+  thumbnail strip spans the full viewer width and `centerThumb()` scrolls the
+  active thumbnail to the middle on every change (end padding of half a
+  thumbnail lets the first and last ones centre too).
 
 Screenshots of the pages are in `artifacts/` (not used by the site).
 

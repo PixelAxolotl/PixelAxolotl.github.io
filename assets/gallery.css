@@ -333,14 +333,17 @@
 .viewer__thumbs {
   display: flex;
   gap: 8px;
-  width: min(100%, 520px);
-  max-width: 520px;
+  width: 100%;
   min-width: 0;
   overflow-x: auto;
-  padding: 4px 2px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(249, 239, 234, 0.28) transparent;
+  overscroll-behavior-x: contain;
+  /* Half a thumbnail of padding on each end lets the first and last photo
+     still sit exactly in the middle of the strip. */
+  padding: 4px calc(50% - 21px);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+.viewer__thumbs::-webkit-scrollbar { display: none; }
 .viewer__thumb {
   flex: none;
   width: 42px;

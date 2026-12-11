@@ -353,11 +353,27 @@
     });
   }
 
+  /* Keep the active thumbnail in the middle of the strip. Measured from
+     rectangles rather than offsetLeft so the end padding cannot skew it.
+     Set directly instead of animated: a smooth scroll can be dropped when the
+     tab is not painting, and centring the strip is not worth that risk. */
+  function centerThumb() {
+    var active = vThumbs.children[current];
+    if (!active || viewer.hidden) return;
+    var strip = vThumbs.getBoundingClientRect();
+    var box = active.getBoundingClientRect();
+    if (!strip.width) return;
+    var delta = box.left + box.width / 2 - (strip.left + strip.width / 2);
+    if (Math.abs(delta) < 1) return;
+    vThumbs.scrollLeft += delta;
+  }
+
   function markThumbs() {
     var thumbs = vThumbs.children;
     for (var i = 0; i < thumbs.length; i++) {
       thumbs[i].setAttribute("aria-current", i === current ? "true" : "false");
     }
+    centerThumb();
   }
 
   function renderViewer(i) {
@@ -384,8 +400,8 @@
     if (!visible.length) return;
     lastFocus = document.activeElement;
     current = i;
-    renderViewer(i);
     viewer.hidden = false;
+    renderViewer(i);
     document.body.classList.add("viewer-open");
     document.documentElement.classList.add("viewer-open");
     if (page) page.inert = true;
