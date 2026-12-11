@@ -66,29 +66,10 @@
   var photoCount = document.getElementById("photoCount");
   if (photoCount) photoCount.textContent = String(photos.length);
 
-  var SEQUENCES = [
-    [1, 2, 3, 2, 1],
-    [1, 2, 2, 2, 2],
-    [1, 3, 2, 3],
-    [2, 2, 2, 3],
-    [1, 1, 2, 2, 3],
-    [1, 2, 3, 3],
-    [2, 3, 2, 2],
-    [1, 3, 1, 2, 2],
-    [3, 2, 2, 2],
-    [1, 2, 1, 2, 1, 2],
-    [2, 3, 4],
-    [1, 4, 2, 2]
-  ];
-
   /* ---------- helpers ---------- */
 
   function rand(min, max) {
     return min + Math.random() * (max - min);
-  }
-
-  function pick(list) {
-    return list[Math.floor(Math.random() * list.length)];
   }
 
   function pad(n) {
@@ -111,97 +92,56 @@
     return Math.min(24, Math.max(14, window.innerWidth * 0.02));
   }
 
-  function sequenceFor(count) {
-    if (count === 9) return pick(SEQUENCES);
-    var seq = [];
-    var left = count;
-    while (left > 0) {
-      var options = [1, 2, 3].filter(function (k) {
-        return left - k === 0 || left - k >= 2;
-      });
-      if (!options.length) options = [left];
-      var size = pick(options);
-      seq.push(size);
-      left -= size;
+  /* Justified rows: keep adding photographs until the row, stretched across
+     the full wall width, lands at a comfortable height. Every row therefore
+     ends flush with the right edge, so the wall has no ragged gaps. */
+  function justifyRows(order, W, gap, target) {
+    function heightOf(items) {
+      var sum = 0;
+      for (var k = 0; k < items.length; k++) sum += items[k].ar;
+      return (W - gap * (items.length - 1)) / sum;
     }
-    return seq;
-  }
 
-  /* Keep at least one landscape photo in a row so the rhythm
-     doesn't turn into a wall of tall portraits. */
-  function mixRow(order, start, size) {
-    if (size < 2) return;
-    var row = order.slice(start, start + size);
-    var hasLandscape = row.some(function (p) {
-      return p.ar > 1.05;
-    });
-    if (hasLandscape) return;
-    for (var j = start + size; j < order.length; j++) {
-      if (order[j].ar > 1.05) {
-        var a = order[start + size - 1];
-        order[start + size - 1] = order[j];
-        order[j] = a;
-        return;
+    var rows = [];
+    var i = 0;
+    while (i < order.length) {
+      /* Small height variation per row keeps the rhythm from looking
+         mechanical without opening gaps in the grid. */
+      var goal = target * rand(0.94, 1.1);
+      if (!rows.length) goal *= 1.08;
+
+      var items = [];
+      while (i < order.length) {
+        items.push(order[i]);
+        i++;
+        if (heightOf(items) <= goal) break;
+      }
+      rows.push({ items: items });
+    }
+
+    /* A single photograph left alone in the last row would have to be huge
+       to fill the width. Borrow one from the previous row instead. */
+    if (rows.length > 1) {
+      var last = rows[rows.length - 1];
+      var prev = rows[rows.length - 2];
+      if (last.items.length === 1 && prev.items.length > 1) {
+        last.items.unshift(prev.items.pop());
       }
     }
+
+    return rows;
   }
 
   /* ---------- plan ---------- */
 
   function makePlan(excludeNo) {
-    var seq = sequenceFor(photos.length);
-    var order = shuffle(photos);
-
-    mixAllRows(order, seq);
-
-    /* The opening image should carry the page: if the first row is a
-       single portrait, trade it for a landscape when one is available. */
-    if (seq[0] === 1 && order[0].ar <= 1.05) {
-      for (var k = 1; k < order.length; k++) {
-        if (order[k].ar > 1.05) {
-          var tmp = order[0];
-          order[0] = order[k];
-          order[k] = tmp;
-          mixAllRows(order, seq);
-          break;
-        }
-      }
-    }
-
-    var cursor = 0;
-    var rows = [];
-    for (var i = 0; i < seq.length; i++) {
-      var size = seq[i];
-      rows.push({
-        items: order.slice(cursor, cursor + size),
-        /* Every row starts on the same left edge — no centring or end-alignment. */
-        align: "start",
-        frac: Math.random(),
-        drop: -1,
-        dropBy: 0
-      });
-      cursor += size;
-    }
-
     var no = Math.floor(rand(1, 99));
     if (excludeNo && no === excludeNo) no = (no % 99) + 1;
 
     return {
-      rows: rows,
-      order: rows.flatMap(function (r) { return r.items; }),
-      mobile: order.map(function () {
-        return { frac: rand(0.78, 1), align: "start" };
-      }),
+      order: shuffle(photos),
       no: no
     };
-  }
-
-  function mixAllRows(order, seq) {
-    var cursor = 0;
-    for (var i = 0; i < seq.length; i++) {
-      mixRow(order, cursor, seq[i]);
-      cursor += seq[i];
-    }
   }
 
   /* ---------- wall rendering ---------- */
@@ -214,7 +154,6 @@
       fig.setAttribute("data-aos", "fade-up");
       fig.setAttribute("data-aos-delay", String((options && options.delay) || 0));
     }
-    if (options && options.drop) fig.style.marginTop = options.drop + "px";
     if (width < 250) fig.classList.add("frame--tiny");
 
     var btn = document.createElement("button");
@@ -276,14 +215,13 @@
 
     if (mobile) {
       wall.classList.add("wall--mobile");
-      plan.order.forEach(function (photo, i) {
-        var variant = plan.mobile[i];
-        var width = Math.round(W * variant.frac);
-        var height = Math.round(width / photo.ar);
-        var fig = buildFigure(photo, index, width, Math.min(height, 1100), { delay: 0 });
+      /* Phone: one photograph per row at full width — no side gaps. */
+      plan.order.forEach(function (photo) {
+        var width = W;
+        var height = Math.min(Math.round(width / photo.ar), 1100);
+        var fig = buildFigure(photo, index, width, height);
         var row = document.createElement("div");
         row.className = "row";
-        row.style.justifyContent = "flex-start";
         row.appendChild(fig);
         wall.appendChild(row);
         visible.push(photo);
@@ -291,62 +229,27 @@
       });
     } else {
       wall.classList.remove("wall--mobile");
-      var maxRow = Math.min(Math.max(window.innerHeight * 0.42, 240), 460);
-      var maxFeature = Math.min(Math.max(window.innerHeight * 0.44, 280), 500);
-      var firstFeature = Math.min(Math.max(window.innerHeight * 0.5, 300), 540);
+      /* Target height for a row; the packer adds photos until the row
+         reaches this height when stretched to the full width. */
+      var target = Math.min(Math.max(window.innerHeight * 0.34, 230), 380);
+      var rows = justifyRows(plan.order, W, gap, target);
 
-      /* Below 1000px a four-across strip makes the photos too small.
-         Break it into two duos instead. */
-      var workRows = plan.rows;
-      if (W < 1000) {
-        workRows = [];
-        plan.rows.forEach(function (r) {
-          if (r.items.length === 4) {
-            workRows.push({ items: r.items.slice(0, 2), align: r.align, frac: r.frac, drop: r.drop, dropBy: r.dropBy });
-            workRows.push({ items: r.items.slice(2), align: r.align, frac: 1 - r.frac, drop: -1, dropBy: 0 });
-          } else {
-            workRows.push(r);
-          }
-        });
-      }
-
-      workRows.forEach(function (row) {
+      rows.forEach(function (row) {
         var n = row.items.length;
+        var sumAr = row.items.reduce(function (s, p) { return s + p.ar; }, 0);
+        var h = Math.round((W - gap * (n - 1)) / sumAr);
+
+        /* Integer widths that add up to exactly the wall width, so the row
+           is flush on both edges with no pixel gap at the end. */
+        var widths = row.items.map(function (p) { return Math.floor(h * p.ar); });
+        var used = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (n - 1);
+        widths[n - 1] = Math.max(60, widths[n - 1] + (W - used));
+
         var el = document.createElement("div");
         el.className = "row";
-        el.style.justifyContent = "flex-start";
-        var h;
-        var widths = [];
 
-        if (n === 1) {
-          var featureCap = index === 0 ? firstFeature : maxFeature;
-          var p = row.items[0];
-          var frac;
-          /* Cap the share of the wall a lone photo may take, so a square or
-             portrait frame can never balloon to dominate the page. */
-          if (p.ar > 1.2) frac = 0.58 + row.frac * 0.16;
-          else if (p.ar > 0.92) frac = 0.36 + row.frac * 0.10;
-          else frac = 0.32 + row.frac * 0.10;
-          var w = Math.min(W * frac, W * 0.6);
-          h = w / p.ar;
-          if (h > featureCap) {
-            h = featureCap;
-            w = h * p.ar;
-          }
-          widths.push(Math.round(w));
-        } else {
-          var sumAr = row.items.reduce(function (s, item) { return s + item.ar; }, 0);
-          h = (W - gap * (n - 1) - 2) / sumAr;
-          h = Math.min(Math.max(h, 160), maxRow);
-          widths = row.items.map(function (item) { return Math.round(h * item.ar); });
-        }
-
-        var dropIndex = row.drop;
         row.items.forEach(function (photo, i) {
-          var fig = buildFigure(photo, index, widths[i], Math.round(h), {
-            drop: i === dropIndex ? row.dropBy : 0,
-            delay: i * 70
-          });
+          var fig = buildFigure(photo, index, widths[i], h, { delay: i * 70 });
           el.appendChild(fig);
           visible.push(photo);
           index++;

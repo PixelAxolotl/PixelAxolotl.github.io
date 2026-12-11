@@ -41,23 +41,28 @@ The photo wall is the most customised page and adds `assets/gallery.css` +
   `src`, `w`, `h`, `title`, `cat`, `alt`. Files live in `assets/gallery/`.
   The real pixel dimensions matter: rows are sized from the aspect ratio so
   nothing is cropped.
-- Every page load builds a new arrangement: shuffled order + a row pattern
-  (1–4 photos per row) + alignment/drop variations, with an "arrangement" number
-  shown in the toolbar. There is deliberately no reshuffle button: the edit is
-  new on load (and on a real resize), not on demand.
-- The opening row is forced to a landscape photo and capped at ~58% viewport
-  height so the initial photo fits on one screen.
-- Below 1000px wide, 4-photo strips split into two duos so images stay legible;
-  below 600px the wall goes to one photo per row at varied widths.
+- Every page load builds a new arrangement: shuffled order packed into justified
+  rows, with an "arrangement" number shown in the toolbar. There is deliberately
+  no reshuffle button: the edit is new on load (and on a real resize), not on demand.
+- Rows are *justified*: photos are added to a row until it fills the full wall
+  width at a target height (~34% of viewport, clamped 230–380px), then the widths
+  are rounded so each row ends flush against the right edge. That is what keeps
+  the wall free of ragged gaps and stray empty blocks. No row is left with a
+  single photo unless it is wide enough to fill the width on its own, and a lone
+  last photo borrows a partner from the row above.
+- Every row starts at the same left edge; there is no centring, end-alignment or
+  vertical drop variation.
+- Below 600px the wall goes to one photo per row at full width.
 - The gallery has its own AOS handling inside `gallery.js` (same guards as
   `site.js`): attributes are stripped if the script is blocked, and the library is
   skipped for `prefers-reduced-motion` because AOS's own `disable` option leaves
   elements at opacity 0.
 - Rebuilding on resize keeps the photo you were looking at in place, and frames
   that already animated do not fade in a second time.
-- Viewer: arrow keys / swipe / thumbnails / Esc, counter, captions, focus trap,
-  `inert` on the page behind it. Click the dark area to close (a completed swipe
-  does not close it).
+- Viewer: arrow keys / swipe / thumbnails / Esc, counter, focus trap, `inert` on
+  the page behind it. Click the dark area to close (a completed swipe does not
+  close it). Deliberately picture-only: no caption, title or category text under
+  the enlarged photo, and the wall itself has no `<figcaption>` labels.
 
 Screenshots of the pages are in `artifacts/` (not used by the site).
 
