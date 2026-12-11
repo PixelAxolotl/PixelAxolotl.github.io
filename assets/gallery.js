@@ -174,10 +174,11 @@
       var size = seq[i];
       rows.push({
         items: order.slice(cursor, cursor + size),
-        align: pick(["start", "center", "end", "center"]),
+        /* Every row starts on the same left edge — no centring or end-alignment. */
+        align: "start",
         frac: Math.random(),
-        drop: size === 2 && Math.random() < 0.38 ? (Math.random() < 0.5 ? 0 : 1) : -1,
-        dropBy: rand(22, 46)
+        drop: -1,
+        dropBy: 0
       });
       cursor += size;
     }
@@ -189,7 +190,7 @@
       rows: rows,
       order: rows.flatMap(function (r) { return r.items; }),
       mobile: order.map(function () {
-        return { frac: rand(0.78, 1), align: pick(["start", "center", "end"]) };
+        return { frac: rand(0.78, 1), align: "start" };
       }),
       no: no
     };
@@ -282,8 +283,7 @@
         var fig = buildFigure(photo, index, width, Math.min(height, 1100), { delay: 0 });
         var row = document.createElement("div");
         row.className = "row";
-        row.style.justifyContent =
-          variant.align === "start" ? "flex-start" : variant.align === "end" ? "flex-end" : "center";
+        row.style.justifyContent = "flex-start";
         row.appendChild(fig);
         wall.appendChild(row);
         visible.push(photo);
@@ -291,9 +291,9 @@
       });
     } else {
       wall.classList.remove("wall--mobile");
-      var maxRow = Math.min(Math.max(window.innerHeight * 0.68, 320), 640);
-      var maxFeature = Math.min(Math.max(window.innerHeight * 0.78, 420), 780);
-      var firstFeature = Math.min(Math.max(window.innerHeight * 0.58, 340), 600);
+      var maxRow = Math.min(Math.max(window.innerHeight * 0.42, 240), 460);
+      var maxFeature = Math.min(Math.max(window.innerHeight * 0.44, 280), 500);
+      var firstFeature = Math.min(Math.max(window.innerHeight * 0.5, 300), 540);
 
       /* Below 1000px a four-across strip makes the photos too small.
          Break it into two duos instead. */
@@ -303,7 +303,7 @@
         plan.rows.forEach(function (r) {
           if (r.items.length === 4) {
             workRows.push({ items: r.items.slice(0, 2), align: r.align, frac: r.frac, drop: r.drop, dropBy: r.dropBy });
-            workRows.push({ items: r.items.slice(2), align: r.align === "start" ? "end" : "start", frac: 1 - r.frac, drop: -1, dropBy: r.dropBy });
+            workRows.push({ items: r.items.slice(2), align: r.align, frac: 1 - r.frac, drop: -1, dropBy: 0 });
           } else {
             workRows.push(r);
           }
@@ -314,8 +314,7 @@
         var n = row.items.length;
         var el = document.createElement("div");
         el.className = "row";
-        el.style.justifyContent =
-          row.align === "start" ? "flex-start" : row.align === "end" ? "flex-end" : "center";
+        el.style.justifyContent = "flex-start";
         var h;
         var widths = [];
 
@@ -323,10 +322,12 @@
           var featureCap = index === 0 ? firstFeature : maxFeature;
           var p = row.items[0];
           var frac;
-          if (p.ar > 1.2) frac = 0.74 + row.frac * 0.26;
-          else if (p.ar > 0.92) frac = 0.54 + row.frac * 0.16;
-          else frac = 0.44 + row.frac * 0.16;
-          var w = W * frac;
+          /* Cap the share of the wall a lone photo may take, so a square or
+             portrait frame can never balloon to dominate the page. */
+          if (p.ar > 1.2) frac = 0.58 + row.frac * 0.16;
+          else if (p.ar > 0.92) frac = 0.36 + row.frac * 0.10;
+          else frac = 0.32 + row.frac * 0.10;
+          var w = Math.min(W * frac, W * 0.6);
           h = w / p.ar;
           if (h > featureCap) {
             h = featureCap;

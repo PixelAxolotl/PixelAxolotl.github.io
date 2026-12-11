@@ -43,6 +43,7 @@
   display: flex;
   gap: var(--gutter);
   align-items: flex-start;
+  justify-content: flex-start;
 }
 
 .frame {
