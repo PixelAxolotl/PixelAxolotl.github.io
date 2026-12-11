@@ -208,7 +208,7 @@
 
     visible = [];
     wall.innerHTML = "";
-    var W = wall.clientWidth;
+    var W = wallWidth();
     var gap = getGap();
     var mobile = W < 600;
     var index = 0;
@@ -232,18 +232,29 @@
       /* Target height for a row; the packer adds photos until the row
          reaches this height when stretched to the full width. */
       var target = Math.min(Math.max(window.innerHeight * 0.34, 230), 380);
+      /* Hard ceiling: a short final row must not stretch one photo into a
+         billboard. Above this the row keeps the ceiling height and simply
+         ends short instead of ballooning. */
+      var maxRowH = Math.round(target * 1.35);
       var rows = justifyRows(plan.order, W, gap, target);
 
       rows.forEach(function (row) {
         var n = row.items.length;
         var sumAr = row.items.reduce(function (s, p) { return s + p.ar; }, 0);
         var h = Math.round((W - gap * (n - 1)) / sumAr);
+        var widths;
+        var used;
 
-        /* Integer widths that add up to exactly the wall width, so the row
-           is flush on both edges with no pixel gap at the end. */
-        var widths = row.items.map(function (p) { return Math.floor(h * p.ar); });
-        var used = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (n - 1);
-        widths[n - 1] = Math.max(60, widths[n - 1] + (W - used));
+        if (h > maxRowH) {
+          h = maxRowH;
+          widths = row.items.map(function (p) { return Math.round(h * p.ar); });
+        } else {
+          /* Integer widths that add up to exactly the wall width, so the row
+             is flush on both edges with no pixel gap at the end. */
+          widths = row.items.map(function (p) { return Math.floor(h * p.ar); });
+          used = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (n - 1);
+          widths[n - 1] = Math.max(60, widths[n - 1] + (W - used));
+        }
 
         var el = document.createElement("div");
         el.className = "row";
@@ -451,19 +462,40 @@
 
   /* ---------- boot ---------- */
 
+  /* Measured rather than assumed: the vertical scrollbar only appears once the
+     wall has filled the page, which narrows this container. Always lay out from
+     the width the wall really has so rows end flush with the page edge. */
+  function wallWidth() {
+    return Math.floor(wall.getBoundingClientRect().width);
+  }
+
   var resizeTimer = null;
   var lastWidth = 0;
+
+  function relayoutIfNarrower() {
+    var w = wallWidth();
+    if (w > 0 && Math.abs(w - lastWidth) > 1) {
+      lastWidth = w;
+      renderWall();
+    }
+  }
+
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      var w = wall.clientWidth;
-      if (Math.abs(w - lastWidth) > 2) {
-        lastWidth = w;
-        renderWall();
-      }
-    }, 150);
+    resizeTimer = setTimeout(relayoutIfNarrower, 150);
   });
 
   newLayout(null);
-  lastWidth = wall.clientWidth;
+  lastWidth = wallWidth();
+
+  /* One more pass after the first paint catches the scrollbar settling in. */
+  window.requestAnimationFrame(function () {
+    window.requestAnimationFrame(relayoutIfNarrower);
+  });
+
+  if (typeof window.ResizeObserver !== "undefined") {
+    new window.ResizeObserver(function () {
+      relayoutIfNarrower();
+    }).observe(wall);
+  }
 })();

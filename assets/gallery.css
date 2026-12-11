@@ -34,6 +34,7 @@
 .wall {
   display: flex;
   flex-direction: column;
+  width: 100%;
   gap: clamp(30px, 4.4vw, 62px);
   padding-top: clamp(26px, 3.4vw, 40px);
   min-height: 40vh;
@@ -41,6 +42,7 @@
 
 .row {
   display: flex;
+  width: 100%;
   gap: var(--gutter);
   align-items: flex-start;
   justify-content: flex-start;
@@ -48,6 +50,7 @@
 
 .frame {
   margin: 0;
+  max-width: 100%;
   min-width: 0;
 }
 
