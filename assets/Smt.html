@@ -4,32 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="PixelAxolotl4702">
-<meta name="description" content="Smt — PixelAxolotl">
+<meta name="description" content="Smt — a side page for school things.">
+<meta name="theme-color" content="#f4e9e4">
 <title>Smt — PixelAxolotl</title>
 <link rel="icon" href="axolotl.1.png">
-<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Indie+Flower&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="site.css?v=1">
 </head>
-<body>
-  <main class="card" data-aos="fade-up">
-    <a class="back" href="../index.html">← Home</a>
-    <img class="avatar" src="axolotl.1.png" alt="PixelAxolotl avatar">
-    <h1>Smt</h1>
-    <div class="tag">side page</div>
-    <p class="bio">A little side page for school things and hello-world buttons.</p>
-    <div class="divider"></div>
-    <nav class="btns">
-      <a class="btn" href="../AboutMe.html"><span>About me</span><span class="arrow">→</span></a>
-      <a class="btn" href="../index.html"><span>Front page</span><span class="arrow">→</span></a>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page page--narrow">
+  <header class="site-head">
+    <a class="brand" href="../index.html">Pixel<em>Axolotl</em></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../AboutMe.html">About</a>
+      <a href="../Gallery.html">Gallery</a>
+      <a href="../Projects.html">Projects</a>
+      <a href="../LocationCheck_RandomQuotes.html">Random</a>
     </nav>
-    <div style="margin-top:.7rem">
-      <button class="action-btn" type="button" onclick="alert('Hello world!')">Say hello 👋</button>
-    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--wide">
+      <p class="eyebrow" data-aos="fade-right">Side page</p>
+      <h1 data-aos="fade-up" data-aos-delay="70">Smt</h1>
+      <p class="standfirst" data-aos="fade-up" data-aos-delay="150">
+        A little side page for school things and hello-world buttons.
+      </p>
+    </section>
+
+    <section class="block block--flush">
+      <div class="actions">
+        <button class="action action--rose" type="button" onclick="alert('Hello world!')" data-aos="fade-up" data-aos-delay="60">
+          Say hello <span aria-hidden="true">👋</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="links-title">
+      <div class="block__head" data-aos="fade-up">
+        <span class="block__num">01</span>
+        <h2 id="links-title">More</h2>
+      </div>
+      <div class="actions">
+        <a class="action" href="../AboutMe.html" data-aos="fade-up">About me <span aria-hidden="true">→</span></a>
+        <a class="action" href="../index.html" data-aos="fade-up" data-aos-delay="70">Front page <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    AOS.init();
-  </script>
+
+  <footer class="site-foot">
+    <p>© 2026 PixelAxolotl · made by hand</p>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="site.js?v=1"></script>
 </body>
 </html>

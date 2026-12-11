@@ -1,244 +1,565 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="PixelAxolotl4702">
-<meta name="description" content="PixelAxolotl photo album and art portfolio">
+<meta name="description" content="PixelAxolotl photo album and art portfolio — an editorial selection of photographs, rearranged on every visit.">
+<meta name="theme-color" content="#f4e9e4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gallery — PixelAxolotl">
+<meta property="og:description" content="An editorial selection of photographs, rearranged on every visit.">
+<meta property="og:url" content="https://pixel.runs-on.dev/Gallery.html">
+<meta property="og:image" content="https://pixel.runs-on.dev/assets/gallery/554759613_17861932602480551_8380274853124281258_n.webp">
+<meta name="twitter:card" content="summary_large_image">
 <title>Gallery — PixelAxolotl</title>
 <link rel="icon" href="assets/axolotl.1.png">
-<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Indie+Flower&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/gallery.css?v=3">
 </head>
-<body>
-  <main class="card wide" id="top" data-aos="fade-up">
-    <a class="back" href="index.html">← Home</a>
-    <img class="avatar" src="assets/axolotl.1.png" alt="PixelAxolotl avatar">
-    <h1>Gallery</h1>
-    <div class="tag">photo album</div>
-    <p class="bio">Shots from my Instagram — click any picture to view it big!</p>
-    <div class="divider"></div>
-    <!-- To add a photo: copy a <figure> block, change src + caption. Put the file in assets/gallery/ -->
-    <div class="gallery" id="gallery">
-      <figure tabindex="0" data-aos="fade-up" data-caption="Works Access — road sign against the sky">
-        <img src="assets/gallery/485619448_18005716526725044_6228889166673476256_n.webp" alt="Orange Works Access road sign" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="50" data-caption="City skyline mirrored in the water">
-        <img src="assets/gallery/485626848_18005716616725044_6134350199241272832_n.webp" alt="City skyline across the water" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="100" data-caption="The tip of a roof against a cloudy sky">
-        <img src="assets/gallery/523283456_17854783608480551_2299842695299984550_n.jpg" alt="A roof peak against the cloudy sky" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="150" data-caption="Portrait in a red headscarf, double exposure">
-        <img src="assets/gallery/554759613_17861932602480551_8380274853124281258_n.webp" alt="Portrait with red headscarf" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="200" data-caption="Portrait looking up, red headscarf">
-        <img src="assets/gallery/556840754_17861932587480551_839807163162602520_n.webp" alt="Portrait looking up" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="250" data-caption="Drummer on a smoky stage">
-        <img src="assets/gallery/627323229_17876362818480551_7764141814067335386_n.webp" alt="Drummer performing on stage" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="300" data-caption="Pink blossom in soft light">
-        <img src="assets/gallery/642529609_17879360151480551_4790922710823504164_n.webp" alt="Pink flower close-up" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="350" data-caption="Bleeding-heart flowers up close">
-        <img src="assets/gallery/642580153_17879360163480551_3168924692096113847_n.webp" alt="Red and white bleeding-heart flowers" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="400" data-caption="Singer silhouette under the stage lights">
-        <img src="assets/gallery/pixelaxolotl-photo-DUkQk9GErUz-20260210_140005_632267729.jpg" alt="Singer silhouette on stage" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-caption="Cosplayer holding a katana under blue stage light">
-        <img src="assets/gallery/ig-cdp-jan26.jpg" alt="Cosplayer with a katana lit by a blue stage light" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="50" data-caption="Singer in a gold sequin top at Jukebox Disney Night">
-        <img src="assets/gallery/ig-jukebox-disney-2025.jpg" alt="Singer in a gold sequin top holding a microphone" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="100" data-caption="Cosplayers in the crowd at Karnival Kita Anak Malaysia">
-        <img src="assets/gallery/ig-karnival-kita-2025.jpg" alt="Two cosplayers standing in a crowd at night" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="150" data-caption="Kuala Lumpur skyline at dawn with the mountains behind">
-        <img src="assets/gallery/ig-kl-skyline.jpg" alt="Kuala Lumpur skyline with mountains in the distance" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="200" data-caption="White flowers and greenery in soft focus at Putrajaya, shot on Kodak Gold film">
-        <img src="assets/gallery/ig-putrajaya-film.jpg" alt="White flowers in soft focus, shot on Kodak Gold film" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="250" data-caption="A patch of night sky full of stars">
-        <img src="assets/gallery/ig-stars.jpg" alt="Night sky filled with stars" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="300" data-caption="Colonial building behind a swirl of motion blur">
-        <img src="assets/gallery/ig-dec-2024.jpg" alt="Colonial building seen through motion blur" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="0" data-caption="Pink petunia close-up">
-        <img src="assets/gallery/649058637_17879360142480551_8843019176719672056_n.webp" alt="Pink petunia flower" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="50" data-caption="A colourful garden bed of red, pink and green foliage">
-        <img src="assets/gallery/642542407_17879360283480551_5905814208242353945_n.webp" alt="A colourful garden bed seen from above" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="100" data-caption="Silhouette cut-out artwork against the light">
-        <img src="assets/gallery/651174620_17946843057119025_2722916472844020469_n.webp" alt="Black silhouette artwork" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="150" data-caption="Temple rooftops hung with red lanterns under a blue sky">
-        <img src="assets/gallery/655172826_18038846567771827_5710451694771546087_n.webp" alt="Traditional rooftops with red lanterns against the sky" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="200" data-caption="A quiet white courtyard wall under an autumn tree">
-        <img src="assets/gallery/652644928_18095632922474189_2436222386181000983_n.webp" alt="White courtyard wall beneath a tree with autumn leaves" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="250" data-caption="Suntec City entrance and fountain with towers behind">
-        <img src="assets/gallery/486212406_18005716589725044_3766325761104762604_n.webp" alt="Suntec City sign and fountain with office towers behind" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="300" data-caption="Child smiling in a red traditional outfit">
-        <img src="assets/gallery/551063375_17861130375480551_3522336290489073533_n.webp" alt="Child in a red traditional outfit" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="350" data-caption="Performer with many arms in a colourful costume under stage lights">
-        <img src="assets/gallery/562378862_17863001274480551_1952988853552371118_n.webp" alt="Dancer in a multi-armed costume under bright stage lights" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="50" data-caption="A hexagonal geometric sculpture in front of a fountain">
-        <img src="assets/gallery/485495569_18005716562725044_238946866947446653_n.webp" alt="Hexagonal geometric sculpture beside a fountain" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="100" data-caption="Keyboard player performing on a blue-lit stage">
-        <img src="assets/gallery/627753994_17876362809480551_752698739107946802_n.webp" alt="Keyboard player on stage under blue lights" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="150" data-caption="Two women in hijabs sitting and talking together">
-        <img src="assets/gallery/561217414_17863001220480551_5055673201219389506_n.webp" alt="Two women in hijabs seated and talking" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="200" data-caption="Singapore waterfront skyline from the boardwalk">
-        <img src="assets/gallery/486108579_18005716607725044_7927030839371563802_n.webp" alt="Singapore skyline from a waterfront boardwalk" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="250" data-caption="Cosplayer in an orange Goku outfit with arms spread wide">
-        <img src="assets/gallery/551484289_17861130270480551_183492779024922849_n.webp" alt="Goku cosplayer with arms spread wide" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="300" data-caption="An empty plaza under a welcome arch and glass tower">
-        <img src="assets/gallery/534312881_17857583706480551_2324646553406589490_n.webp" alt="Empty paved plaza beneath a welcome arch and glass tower" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="350" data-caption="Young boy in a wizard robe and green scarf holding a bottle">
-        <img src="assets/gallery/551413341_17861130252480551_157126744318816921_n.webp" alt="Young boy dressed as a wizard" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="0" data-caption="Man in a red football jersey and traditional hat smiling on the street">
-        <img src="assets/gallery/551869566_17861130384480551_8512575230250290945_n.webp" alt="Man in a red football jersey wearing a traditional hat" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="100" data-caption="Cosplayer in a checkered haori holding a katana under blue light">
-        <img src="assets/gallery/648291771_17879367540480551_3889369916695628060_n.webp" alt="Cosplayer in a checkered haori holding a katana" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="150" data-caption="Cosplayer in a checkered haori posing with a katana drawn">
-        <img src="assets/gallery/642641825_17879367549480551_2843004203810930996_n.webp" alt="Cosplayer posing with a katana" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="200" data-caption="A modern glass building with grand stairs and tall pillars">
-        <img src="assets/gallery/534630781_17857583715480551_1180415231184467752_n.webp" alt="Modern building with grand stairs and pillars" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="250" data-caption="Guitarist in a denim shirt performing with his band">
-        <img src="assets/gallery/631890206_17876362773480551_1468111333096637098_n.webp" alt="Guitarist in a denim shirt playing on stage" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="300" data-caption="Young guitarist with a pink electric guitar in purple stage smoke">
-        <img src="assets/gallery/628190674_17876362800480551_7254212180565776510_n.webp" alt="Guitarist playing a pink electric guitar amid stage smoke" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="350" data-caption="Singer performing with her band under blue stage beams">
-        <img src="assets/gallery/630127935_17876362782480551_2254357728109254083_n.webp" alt="Singer and band performing under blue stage lights" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="0" data-caption="Two performers holding hands on stage, one kneeling with a microphone">
-        <img src="assets/gallery/560382841_17863001193480551_3858128519478838963_n.webp" alt="Two stage performers holding hands, one kneeling" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="50" data-caption="An empty concrete plaza under a cloudy sky">
-        <img src="assets/gallery/535261649_17857583697480551_1331044258834710580_n.webp" alt="Empty open plaza under the sky" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="100" data-caption="Bassist in sunglasses and a suit playing under purple stage lights">
-        <img src="assets/gallery/560323125_17863001340480551_6892825942066737799_n.webp" alt="Bassist in sunglasses playing under purple and yellow stage lights" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="150" data-caption="Performer in a red floral skirt with her hand on her heart">
-        <img src="assets/gallery/560060850_17863001283480551_6359008256602477210_n.webp" alt="Performer wearing a red floral skirt on stage" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="200" data-caption="Two singers performing under a yellow stage beam">
-        <img src="assets/gallery/628469590_17876362746480551_7380603911402358166_n.webp" alt="Two singers performing under a yellow stage beam" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="300" data-caption="Two women in traditional dress standing together">
-        <img src="assets/gallery/661713444_18542175448067764_3434908296028274316_n.webp" alt="Two women in red traditional dress" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="0" data-caption="City towers reflected in the river under a cloudy sky">
-        <img src="assets/gallery/533861485_17857583670480551_1305756961007753551_n.webp" alt="City towers across a river with their reflections in the water" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="50" data-caption="Cosplayer in a long pink coat kneeling backstage">
-        <img src="assets/gallery/642603171_17879367558480551_4538789565888265068_n.webp" alt="Cosplayer wearing a long pink coat" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="0" data-caption="Shanghai Bund colonial buildings along an empty street at golden hour">
-        <img src="assets/gallery/649222457_17912712984339388_7328444382254321480_n.jpg" alt="Colonial buildings on the Shanghai Bund at golden hour" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="50" data-caption="Shanghai skyline with the Oriental Pearl Tower seen from the Bund">
-        <img src="assets/gallery/653406025_17918096070127925_3348272446864183405_n.jpg" alt="Shanghai skyline with the Oriental Pearl Tower from the Bund" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="100" data-caption="Black and white study of an old building wall and windows">
-        <img src="assets/gallery/655579597_18010073435843946_6290913413680538453_n.jpg" alt="Black and white photo of an old building wall" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="150" data-caption="Round tulou houses among terraced hills">
-        <img src="assets/gallery/655240033_18102539884924692_6144806690001534556_n.jpg" alt="Round tulou houses seen from above with terraced hills" loading="lazy">
-      </figure>
-      <figure tabindex="0" data-aos="fade-up" data-aos-delay="200" data-caption="Double exposure portrait in a red headscarf behind a bright light">
-        <img src="assets/gallery/554864684_17861932665480551_4065842538142698471_n.jpg" alt="Double exposure portrait with red headscarf" loading="lazy">
-      </figure>
-    </div>
-    <a class="top-link" href="#top">Back to top ↑</a>
-  </main>
+<body id="top">
+<a class="skip-link" href="#wall">Skip to photographs</a>
 
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Photo viewer">
-    <button class="lb-close" id="lbClose" type="button">✕ Close</button>
-    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
-    <img id="lbImg" src="assets/axolotl.1.png" alt="Enlarged photo">
-    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+<div class="page page--wide">
+  <header class="site-head">
+    <a class="brand" href="index.html">Pixel<em>Axolotl</em></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="AboutMe.html">About</a>
+      <a href="Gallery.html" aria-current="page">Gallery</a>
+      <a href="Projects.html">Projects</a>
+      <a href="LocationCheck_RandomQuotes.html">Random</a>
+    </nav>
+  </header>
+
+  <section class="hero hero--gallery">
+    <div>
+      <p class="eyebrow" data-aos="fade-right">Photo album · Vol. 01</p>
+      <h1 data-aos="fade-up" data-aos-delay="70">Selected<br><em>frames</em></h1>
+    </div>
+    <div class="standfirst" data-aos="fade-up" data-aos-delay="120">
+      <p class="intro-long">Photographs from my Instagram — city light, portraits, live music and things growing. A new edit is arranged every time you arrive, so no two visits look the same.</p>
+      <p class="intro-short">51 photographs, arranged fresh every visit.</p>
+      <p class="sig" data-aos="fade-up" data-aos-delay="200">— PixelAxolotl</p>
+    </div>
+  </section>
+
+  <div class="toolbar" data-aos="fade-in" data-aos-delay="220">
+    <p class="meta">
+      <span><b id="photoCount">51</b> frames</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>Arrangement <b id="spreadNo">01</b></span>
+      <span class="meta-note">new edit on every visit</span>
+    </p>
   </div>
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    // Random arrangement: shuffle the photos into a new order on every visit.
-    (function () {
-      var gallery = document.getElementById("gallery");
-      var figs = Array.prototype.slice.call(gallery.querySelectorAll("figure"));
-      for (var i = figs.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = figs[i]; figs[i] = figs[j]; figs[j] = tmp;
-      }
-      figs.forEach(function (f, k) {
-        f.setAttribute("data-aos-delay", String((k % 8) * 50));
-        gallery.appendChild(f);
-      });
-    })();
-  </script>
-  <script>
-    AOS.init();
-  </script>
-  <script>
-    (function () {
-      var figs = Array.prototype.slice.call(document.querySelectorAll("#gallery figure"));
-      var box = document.getElementById("lightbox");
-      var img = document.getElementById("lbImg");
-      var idx = 0;
-      function show(i) {
-        idx = (i + figs.length) % figs.length;
-        var pic = figs[idx].querySelector("img");
-        img.src = pic.src;
-        img.alt = pic.alt;
-        box.hidden = false;
-        document.body.style.overflow = "hidden";
-      }
-      function hide() {
-        box.hidden = true;
-        document.body.style.overflow = "";
-      }
-      figs.forEach(function (f, i) {
-        f.addEventListener("click", function () { show(i); });
-        f.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(i); }
-        });
-      });
-      document.getElementById("lbClose").addEventListener("click", hide);
-      document.getElementById("lbPrev").addEventListener("click", function () { show(idx - 1); });
-      document.getElementById("lbNext").addEventListener("click", function () { show(idx + 1); });
-      box.addEventListener("click", function (e) { if (e.target === box) hide(); });
-      document.addEventListener("keydown", function (e) {
-        if (box.hidden) return;
-        if (e.key === "Escape") hide();
-        if (e.key === "ArrowLeft") show(idx - 1);
-        if (e.key === "ArrowRight") show(idx + 1);
-      });
-    })();
-  </script>
+  <main class="wall" id="wall" aria-label="Photographs"></main>
+
+  <footer class="site-foot">
+    <p>Arrangement <span id="footerSpread">01</span> · © 2026 PixelAxolotl</p>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="https://github.com/PixelAxolotl" rel="noopener">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </footer>
+</div>
+
+<noscript>
+  <div class="nojs">
+    <p>This gallery arranges itself with JavaScript. Here are the photographs:</p>
+    <img src="assets/gallery/485619448_18005716526725044_6228889166673476256_n.webp" alt="Orange Works Access road sign" loading="lazy">
+    <img src="assets/gallery/485626848_18005716616725044_6134350199241272832_n.webp" alt="City skyline across the water" loading="lazy">
+    <img src="assets/gallery/523283456_17854783608480551_2299842695299984550_n.jpg" alt="A roof peak against the cloudy sky" loading="lazy">
+    <img src="assets/gallery/554759613_17861932602480551_8380274853124281258_n.webp" alt="Portrait with red headscarf" loading="lazy">
+    <img src="assets/gallery/556840754_17861932587480551_839807163162602520_n.webp" alt="Portrait looking up" loading="lazy">
+    <img src="assets/gallery/627323229_17876362818480551_7764141814067335386_n.webp" alt="Drummer performing on stage" loading="lazy">
+    <img src="assets/gallery/642529609_17879360151480551_4790922710823504164_n.webp" alt="Pink flower close-up" loading="lazy">
+    <img src="assets/gallery/642580153_17879360163480551_3168924692096113847_n.webp" alt="Red and white bleeding-heart flowers" loading="lazy">
+    <img src="assets/gallery/pixelaxolotl-photo-DUkQk9GErUz-20260210_140005_632267729.jpg" alt="Singer silhouette on stage" loading="lazy">
+    <img src="assets/gallery/ig-cdp-jan26.jpg" alt="Cosplayer with a katana lit by a blue stage light" loading="lazy">
+    <img src="assets/gallery/ig-jukebox-disney-2025.jpg" alt="Singer in a gold sequin top holding a microphone" loading="lazy">
+    <img src="assets/gallery/ig-karnival-kita-2025.jpg" alt="Two cosplayers standing in a crowd at night" loading="lazy">
+    <img src="assets/gallery/ig-kl-skyline.jpg" alt="Kuala Lumpur skyline with mountains in the distance" loading="lazy">
+    <img src="assets/gallery/ig-putrajaya-film.jpg" alt="White flowers in soft focus, shot on Kodak Gold film" loading="lazy">
+    <img src="assets/gallery/ig-stars.jpg" alt="Night sky filled with stars" loading="lazy">
+    <img src="assets/gallery/ig-dec-2024.jpg" alt="Colonial building seen through motion blur" loading="lazy">
+    <img src="assets/gallery/649058637_17879360142480551_8843019176719672056_n.webp" alt="Pink petunia flower" loading="lazy">
+    <img src="assets/gallery/642542407_17879360283480551_5905814208242353945_n.webp" alt="A colourful garden bed seen from above" loading="lazy">
+    <img src="assets/gallery/651174620_17946843057119025_2722916472844020469_n.webp" alt="Black silhouette artwork" loading="lazy">
+    <img src="assets/gallery/655172826_18038846567771827_5710451694771546087_n.webp" alt="Traditional rooftops with red lanterns against the sky" loading="lazy">
+    <img src="assets/gallery/652644928_18095632922474189_2436222386181000983_n.webp" alt="White courtyard wall beneath a tree with autumn leaves" loading="lazy">
+    <img src="assets/gallery/486212406_18005716589725044_3766325761104762604_n.webp" alt="Suntec City sign and fountain with office towers behind" loading="lazy">
+    <img src="assets/gallery/551063375_17861130375480551_3522336290489073533_n.webp" alt="Child in a red traditional outfit" loading="lazy">
+    <img src="assets/gallery/562378862_17863001274480551_1952988853552371118_n.webp" alt="Dancer in a multi-armed costume under bright stage lights" loading="lazy">
+    <img src="assets/gallery/485495569_18005716562725044_238946866947446653_n.webp" alt="Hexagonal geometric sculpture beside a fountain" loading="lazy">
+    <img src="assets/gallery/627753994_17876362809480551_752698739107946802_n.webp" alt="Keyboard player on stage under blue lights" loading="lazy">
+    <img src="assets/gallery/561217414_17863001220480551_5055673201219389506_n.webp" alt="Two women in hijabs seated and talking" loading="lazy">
+    <img src="assets/gallery/486108579_18005716607725044_7927030839371563802_n.webp" alt="Singapore skyline from a waterfront boardwalk" loading="lazy">
+    <img src="assets/gallery/551484289_17861130270480551_183492779024922849_n.webp" alt="Goku cosplayer with arms spread wide" loading="lazy">
+    <img src="assets/gallery/534312881_17857583706480551_2324646553406589490_n.webp" alt="Empty paved plaza beneath a welcome arch and glass tower" loading="lazy">
+    <img src="assets/gallery/551413341_17861130252480551_157126744318816921_n.webp" alt="Young boy dressed as a wizard" loading="lazy">
+    <img src="assets/gallery/551869566_17861130384480551_8512575230250290945_n.webp" alt="Man in a red football jersey wearing a traditional hat" loading="lazy">
+    <img src="assets/gallery/648291771_17879367540480551_3889369916695628060_n.webp" alt="Cosplayer in a checkered haori holding a katana" loading="lazy">
+    <img src="assets/gallery/642641825_17879367549480551_2843004203810930996_n.webp" alt="Cosplayer posing with a katana" loading="lazy">
+    <img src="assets/gallery/534630781_17857583715480551_1180415231184467752_n.webp" alt="Modern building with grand stairs and pillars" loading="lazy">
+    <img src="assets/gallery/631890206_17876362773480551_1468111333096637098_n.webp" alt="Guitarist in a denim shirt playing on stage" loading="lazy">
+    <img src="assets/gallery/628190674_17876362800480551_7254212180565776510_n.webp" alt="Guitarist playing a pink electric guitar amid stage smoke" loading="lazy">
+    <img src="assets/gallery/630127935_17876362782480551_2254357728109254083_n.webp" alt="Singer and band performing under blue stage lights" loading="lazy">
+    <img src="assets/gallery/560382841_17863001193480551_3858128519478838963_n.webp" alt="Two stage performers holding hands, one kneeling" loading="lazy">
+    <img src="assets/gallery/535261649_17857583697480551_1331044258834710580_n.webp" alt="Empty open plaza under the sky" loading="lazy">
+    <img src="assets/gallery/560323125_17863001340480551_6892825942066737799_n.webp" alt="Bassist in sunglasses playing under purple and yellow stage lights" loading="lazy">
+    <img src="assets/gallery/560060850_17863001283480551_6359008256602477210_n.webp" alt="Performer wearing a red floral skirt on stage" loading="lazy">
+    <img src="assets/gallery/628469590_17876362746480551_7380603911402358166_n.webp" alt="Two singers performing under a yellow stage beam" loading="lazy">
+    <img src="assets/gallery/661713444_18542175448067764_3434908296028274316_n.webp" alt="Two women in red traditional dress" loading="lazy">
+    <img src="assets/gallery/533861485_17857583670480551_1305756961007753551_n.webp" alt="City towers across a river with their reflections in the water" loading="lazy">
+    <img src="assets/gallery/642603171_17879367558480551_4538789565888265068_n.webp" alt="Cosplayer wearing a long pink coat" loading="lazy">
+    <img src="assets/gallery/649222457_17912712984339388_7328444382254321480_n.jpg" alt="Colonial buildings on the Shanghai Bund at golden hour" loading="lazy">
+    <img src="assets/gallery/653406025_17918096070127925_3348272446864183405_n.jpg" alt="Shanghai skyline with the Oriental Pearl Tower from the Bund" loading="lazy">
+    <img src="assets/gallery/655579597_18010073435843946_6290913413680538453_n.jpg" alt="Black and white photo of an old building wall" loading="lazy">
+    <img src="assets/gallery/655240033_18102539884924692_6144806690001534556_n.jpg" alt="Round tulou houses seen from above with terraced hills" loading="lazy">
+    <img src="assets/gallery/554864684_17861932665480551_4065842538142698471_n.jpg" alt="Double exposure portrait with red headscarf" loading="lazy">
+  </div>
+</noscript>
+
+<!-- Photo content lives here: add an entry with src, w, h, title, cat and alt.
+     Files go in assets/gallery/. The layout engine does the rest. -->
+<script type="application/json" id="photo-data">
+[
+  {
+    "src": "assets/gallery/485619448_18005716526725044_6228889166673476256_n.webp",
+    "w": 1080,
+    "h": 721,
+    "title": "Works Access",
+    "cat": "Street",
+    "alt": "Orange Works Access road sign"
+  },
+  {
+    "src": "assets/gallery/485626848_18005716616725044_6134350199241272832_n.webp",
+    "w": 1080,
+    "h": 721,
+    "title": "City Reflections",
+    "cat": "City",
+    "alt": "City skyline across the water"
+  },
+  {
+    "src": "assets/gallery/523283456_17854783608480551_2299842695299984550_n.jpg",
+    "w": 1080,
+    "h": 720,
+    "title": "Looking Up",
+    "cat": "City",
+    "alt": "A roof peak against the cloudy sky"
+  },
+  {
+    "src": "assets/gallery/554759613_17861932602480551_8380274853124281258_n.webp",
+    "w": 1080,
+    "h": 1440,
+    "title": "Red Headscarf",
+    "cat": "Portrait",
+    "alt": "Portrait with red headscarf"
+  },
+  {
+    "src": "assets/gallery/556840754_17861932587480551_839807163162602520_n.webp",
+    "w": 1080,
+    "h": 1440,
+    "title": "Gaze",
+    "cat": "Portrait",
+    "alt": "Portrait looking up"
+  },
+  {
+    "src": "assets/gallery/627323229_17876362818480551_7764141814067335386_n.webp",
+    "w": 1080,
+    "h": 1440,
+    "title": "On Stage",
+    "cat": "Live",
+    "alt": "Drummer performing on stage"
+  },
+  {
+    "src": "assets/gallery/642529609_17879360151480551_4790922710823504164_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "Pink Bloom",
+    "cat": "Nature",
+    "alt": "Pink flower close-up"
+  },
+  {
+    "src": "assets/gallery/642580153_17879360163480551_3168924692096113847_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "Bleeding Hearts",
+    "cat": "Nature",
+    "alt": "Red and white bleeding-heart flowers"
+  },
+  {
+    "src": "assets/gallery/pixelaxolotl-photo-DUkQk9GErUz-20260210_140005_632267729.jpg",
+    "w": 1080,
+    "h": 1440,
+    "title": "Silhouette",
+    "cat": "Live",
+    "alt": "Singer silhouette on stage"
+  },
+  {
+    "src": "assets/gallery/ig-cdp-jan26.jpg",
+    "w": 1080,
+    "h": 1440,
+    "title": "Cosplayer holding a katana under blue stag",
+    "cat": "Photograph",
+    "alt": "Cosplayer with a katana lit by a blue stage light"
+  },
+  {
+    "src": "assets/gallery/ig-jukebox-disney-2025.jpg",
+    "w": 1080,
+    "h": 1440,
+    "title": "Singer in a gold sequin top at Jukebox Dis",
+    "cat": "Photograph",
+    "alt": "Singer in a gold sequin top holding a microphone"
+  },
+  {
+    "src": "assets/gallery/ig-karnival-kita-2025.jpg",
+    "w": 1080,
+    "h": 1440,
+    "title": "Cosplayers in the crowd at Karnival Kita A",
+    "cat": "Photograph",
+    "alt": "Two cosplayers standing in a crowd at night"
+  },
+  {
+    "src": "assets/gallery/ig-kl-skyline.jpg",
+    "w": 1080,
+    "h": 1080,
+    "title": "Kuala Lumpur skyline at dawn with the moun",
+    "cat": "Photograph",
+    "alt": "Kuala Lumpur skyline with mountains in the distance"
+  },
+  {
+    "src": "assets/gallery/ig-putrajaya-film.jpg",
+    "w": 1080,
+    "h": 1080,
+    "title": "White flowers and greenery in soft focus a",
+    "cat": "Photograph",
+    "alt": "White flowers in soft focus, shot on Kodak Gold film"
+  },
+  {
+    "src": "assets/gallery/ig-stars.jpg",
+    "w": 1080,
+    "h": 720,
+    "title": "A patch of night sky full of stars",
+    "cat": "Photograph",
+    "alt": "Night sky filled with stars"
+  },
+  {
+    "src": "assets/gallery/ig-dec-2024.jpg",
+    "w": 1080,
+    "h": 1081,
+    "title": "Colonial building behind a swirl of motion",
+    "cat": "Photograph",
+    "alt": "Colonial building seen through motion blur"
+  },
+  {
+    "src": "assets/gallery/649058637_17879360142480551_8843019176719672056_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "Pink petunia close",
+    "cat": "Photograph",
+    "alt": "Pink petunia flower"
+  },
+  {
+    "src": "assets/gallery/642542407_17879360283480551_5905814208242353945_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "A colourful garden bed of red",
+    "cat": "Photograph",
+    "alt": "A colourful garden bed seen from above"
+  },
+  {
+    "src": "assets/gallery/651174620_17946843057119025_2722916472844020469_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "Silhouette cut",
+    "cat": "Photograph",
+    "alt": "Black silhouette artwork"
+  },
+  {
+    "src": "assets/gallery/655172826_18038846567771827_5710451694771546087_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "Temple rooftops hung with red lanterns und",
+    "cat": "Photograph",
+    "alt": "Traditional rooftops with red lanterns against the sky"
+  },
+  {
+    "src": "assets/gallery/652644928_18095632922474189_2436222386181000983_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "A quiet white courtyard wall under an autu",
+    "cat": "Photograph",
+    "alt": "White courtyard wall beneath a tree with autumn leaves"
+  },
+  {
+    "src": "assets/gallery/486212406_18005716589725044_3766325761104762604_n.webp",
+    "w": 1440,
+    "h": 961,
+    "title": "Suntec City entrance and fountain with tow",
+    "cat": "Photograph",
+    "alt": "Suntec City sign and fountain with office towers behind"
+  },
+  {
+    "src": "assets/gallery/551063375_17861130375480551_3522336290489073533_n.webp",
+    "w": 1440,
+    "h": 1320,
+    "title": "Child smiling in a red traditional outfit",
+    "cat": "Photograph",
+    "alt": "Child in a red traditional outfit"
+  },
+  {
+    "src": "assets/gallery/562378862_17863001274480551_1952988853552371118_n.webp",
+    "w": 1440,
+    "h": 1080,
+    "title": "Performer with many arms in a colourful co",
+    "cat": "Photograph",
+    "alt": "Dancer in a multi-armed costume under bright stage lights"
+  },
+  {
+    "src": "assets/gallery/485495569_18005716562725044_238946866947446653_n.webp",
+    "w": 1440,
+    "h": 961,
+    "title": "A hexagonal geometric sculpture in front o",
+    "cat": "Photograph",
+    "alt": "Hexagonal geometric sculpture beside a fountain"
+  },
+  {
+    "src": "assets/gallery/627753994_17876362809480551_752698739107946802_n.webp",
+    "w": 1440,
+    "h": 1920,
+    "title": "Keyboard player performing on a blue",
+    "cat": "Photograph",
+    "alt": "Keyboard player on stage under blue lights"
+  },
+  {
+    "src": "assets/gallery/561217414_17863001220480551_5055673201219389506_n.webp",
+    "w": 1440,
+    "h": 1920,
+    "title": "Two women in hijabs sitting and talking to",
+    "cat": "Photograph",
+    "alt": "Two women in hijabs seated and talking"
+  },
+  {
+    "src": "assets/gallery/486108579_18005716607725044_7927030839371563802_n.webp",
+    "w": 1440,
+    "h": 961,
+    "title": "Singapore waterfront skyline from the boar",
+    "cat": "Photograph",
+    "alt": "Singapore skyline from a waterfront boardwalk"
+  },
+  {
+    "src": "assets/gallery/551484289_17861130270480551_183492779024922849_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "Cosplayer in an orange Goku outfit with ar",
+    "cat": "Photograph",
+    "alt": "Goku cosplayer with arms spread wide"
+  },
+  {
+    "src": "assets/gallery/534312881_17857583706480551_2324646553406589490_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "An empty plaza under a welcome arch and gl",
+    "cat": "Photograph",
+    "alt": "Empty paved plaza beneath a welcome arch and glass tower"
+  },
+  {
+    "src": "assets/gallery/551413341_17861130252480551_157126744318816921_n.webp",
+    "w": 1440,
+    "h": 960,
+    "title": "Young boy in a wizard robe and green scarf",
+    "cat": "Photograph",
+    "alt": "Young boy dressed as a wizard"
+  },
+  {
+    "src": "assets/gallery/551869566_17861130384480551_8512575230250290945_n.webp",
+    "w": 1440,
+    "h": 960,
+    "title": "Man in a red football jersey and tradition",
+    "cat": "Photograph",
+    "alt": "Man in a red football jersey wearing a traditional hat"
+  },
+  {
+    "src": "assets/gallery/648291771_17879367540480551_3889369916695628060_n.webp",
+    "w": 1440,
+    "h": 1920,
+    "title": "Cosplayer in a checkered haori holding a k",
+    "cat": "Photograph",
+    "alt": "Cosplayer in a checkered haori holding a katana"
+  },
+  {
+    "src": "assets/gallery/642641825_17879367549480551_2843004203810930996_n.webp",
+    "w": 1440,
+    "h": 960,
+    "title": "Cosplayer in a checkered haori posing with",
+    "cat": "Photograph",
+    "alt": "Cosplayer posing with a katana"
+  },
+  {
+    "src": "assets/gallery/534630781_17857583715480551_1180415231184467752_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "A modern glass building with grand stairs ",
+    "cat": "Photograph",
+    "alt": "Modern building with grand stairs and pillars"
+  },
+  {
+    "src": "assets/gallery/631890206_17876362773480551_1468111333096637098_n.webp",
+    "w": 1440,
+    "h": 1920,
+    "title": "Guitarist in a denim shirt performing with",
+    "cat": "Photograph",
+    "alt": "Guitarist in a denim shirt playing on stage"
+  },
+  {
+    "src": "assets/gallery/628190674_17876362800480551_7254212180565776510_n.webp",
+    "w": 1440,
+    "h": 1920,
+    "title": "Young guitarist with a pink electric guita",
+    "cat": "Photograph",
+    "alt": "Guitarist playing a pink electric guitar amid stage smoke"
+  },
+  {
+    "src": "assets/gallery/630127935_17876362782480551_2254357728109254083_n.webp",
+    "w": 1440,
+    "h": 1920,
+    "title": "Singer performing with her band under blue",
+    "cat": "Photograph",
+    "alt": "Singer and band performing under blue stage lights"
+  },
+  {
+    "src": "assets/gallery/560382841_17863001193480551_3858128519478838963_n.webp",
+    "w": 1440,
+    "h": 1080,
+    "title": "Two performers holding hands on stage",
+    "cat": "Photograph",
+    "alt": "Two stage performers holding hands, one kneeling"
+  },
+  {
+    "src": "assets/gallery/535261649_17857583697480551_1331044258834710580_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "An empty concrete plaza under a cloudy sky",
+    "cat": "Photograph",
+    "alt": "Empty open plaza under the sky"
+  },
+  {
+    "src": "assets/gallery/560323125_17863001340480551_6892825942066737799_n.webp",
+    "w": 1440,
+    "h": 1920,
+    "title": "Bassist in sunglasses and a suit playing u",
+    "cat": "Photograph",
+    "alt": "Bassist in sunglasses playing under purple and yellow stage lights"
+  },
+  {
+    "src": "assets/gallery/560060850_17863001283480551_6359008256602477210_n.webp",
+    "w": 1440,
+    "h": 1920,
+    "title": "Performer in a red floral skirt with her h",
+    "cat": "Photograph",
+    "alt": "Performer wearing a red floral skirt on stage"
+  },
+  {
+    "src": "assets/gallery/628469590_17876362746480551_7380603911402358166_n.webp",
+    "w": 1440,
+    "h": 1920,
+    "title": "Two singers performing under a yellow stag",
+    "cat": "Photograph",
+    "alt": "Two singers performing under a yellow stage beam"
+  },
+  {
+    "src": "assets/gallery/661713444_18542175448067764_3434908296028274316_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "Two women in traditional dress standing to",
+    "cat": "Photograph",
+    "alt": "Two women in red traditional dress"
+  },
+  {
+    "src": "assets/gallery/533861485_17857583670480551_1305756961007753551_n.webp",
+    "w": 1440,
+    "h": 1440,
+    "title": "City towers reflected in the river under a",
+    "cat": "Photograph",
+    "alt": "City towers across a river with their reflections in the water"
+  },
+  {
+    "src": "assets/gallery/642603171_17879367558480551_4538789565888265068_n.webp",
+    "w": 1440,
+    "h": 1920,
+    "title": "Cosplayer in a long pink coat kneeling bac",
+    "cat": "Photograph",
+    "alt": "Cosplayer wearing a long pink coat"
+  },
+  {
+    "src": "assets/gallery/649222457_17912712984339388_7328444382254321480_n.jpg",
+    "w": 1440,
+    "h": 1440,
+    "title": "Shanghai Bund colonial buildings along an ",
+    "cat": "Photograph",
+    "alt": "Colonial buildings on the Shanghai Bund at golden hour"
+  },
+  {
+    "src": "assets/gallery/653406025_17918096070127925_3348272446864183405_n.jpg",
+    "w": 1440,
+    "h": 1440,
+    "title": "Shanghai skyline with the Oriental Pearl T",
+    "cat": "Photograph",
+    "alt": "Shanghai skyline with the Oriental Pearl Tower from the Bund"
+  },
+  {
+    "src": "assets/gallery/655579597_18010073435843946_6290913413680538453_n.jpg",
+    "w": 1439,
+    "h": 1440,
+    "title": "Black and white study of an old building w",
+    "cat": "Photograph",
+    "alt": "Black and white photo of an old building wall"
+  },
+  {
+    "src": "assets/gallery/655240033_18102539884924692_6144806690001534556_n.jpg",
+    "w": 1439,
+    "h": 1440,
+    "title": "Round tulou houses among terraced hills",
+    "cat": "Photograph",
+    "alt": "Round tulou houses seen from above with terraced hills"
+  },
+  {
+    "src": "assets/gallery/554864684_17861932665480551_4065842538142698471_n.jpg",
+    "w": 1440,
+    "h": 1920,
+    "title": "Double exposure portrait in a red headscar",
+    "cat": "Photograph",
+    "alt": "Double exposure portrait with red headscarf"
+  }
+]
+</script>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="viewer__bar">
+    <p class="viewer__count"><span id="vIndex">01</span><span class="viewer__slash">/</span><span id="vTotal">51</span></p>
+    <p class="viewer__hint" aria-hidden="true">← → browse · Esc close</p>
+    <button class="viewer__close" id="vClose" type="button">Close <span aria-hidden="true">✕</span></button>
+  </div>
+
+  <div class="viewer__stage" id="vStage">
+    <button class="viewer__nav viewer__nav--prev" id="vPrev" type="button" aria-label="Previous photograph">←</button>
+    <img id="vImg" src="assets/axolotl.1.png" alt="">
+    <button class="viewer__nav viewer__nav--next" id="vNext" type="button" aria-label="Next photograph">→</button>
+  </div>
+
+  <div class="viewer__foot">
+    <div class="viewer__thumbs" id="vThumbs" aria-label="Photographs in this layout"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="assets/gallery.js?v=4"></script>
 </body>
 </html>
