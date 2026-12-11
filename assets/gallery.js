@@ -317,6 +317,16 @@
   var lastFocus = null;
   var cache = {};
 
+  /* Registered once, not re-bound on every render: re-assigning the same src
+     does not fire load again, so a re-render could otherwise strip the photo
+     and never bring it back. */
+  vImg.addEventListener("load", function () {
+    vImg.classList.add("is-ready");
+  });
+  vImg.addEventListener("error", function () {
+    vImg.classList.add("is-ready");
+  });
+
   function preload(photo) {
     if (!photo || cache[photo.src]) return;
     var im = new Image();
@@ -355,13 +365,12 @@
     current = (i + visible.length) % visible.length;
     var photo = visible[current];
 
-    vImg.classList.remove("is-ready");
-    vImg.src = photo.src;
+    if (vImg.getAttribute("src") !== photo.src) {
+      vImg.classList.remove("is-ready");
+      vImg.setAttribute("src", photo.src);
+    }
     vImg.alt = photo.alt;
-    if (vImg.complete) vImg.classList.add("is-ready");
-    vImg.onload = function () {
-      vImg.classList.add("is-ready");
-    };
+    if (vImg.complete && vImg.naturalWidth) vImg.classList.add("is-ready");
 
     vIndex.textContent = pad(current + 1);
     vTotal.textContent = pad(visible.length);
@@ -378,6 +387,7 @@
     renderViewer(i);
     viewer.hidden = false;
     document.body.classList.add("viewer-open");
+    document.documentElement.classList.add("viewer-open");
     if (page) page.inert = true;
     vClose.focus({ preventScroll: true });
   }
@@ -385,6 +395,7 @@
   function closeViewer() {
     viewer.hidden = true;
     document.body.classList.remove("viewer-open");
+    document.documentElement.classList.remove("viewer-open");
     if (page) page.inert = false;
     if (lastFocus && typeof lastFocus.focus === "function") {
       lastFocus.focus({ preventScroll: true });
