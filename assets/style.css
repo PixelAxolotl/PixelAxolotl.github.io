@@ -294,7 +294,8 @@ details.ref a { color: #6d1d1d; word-break: break-all; }
 }
 .lightbox[hidden] { display: none; }
 .lightbox img {
-  max-width: min(92vw, 800px);
+  /* Leave a gutter on each side so the nav buttons never sit on top of the photo. */
+  max-width: min(calc(100vw - 8rem), 800px);
   max-height: 75vh;
   border-radius: 16px;
   border: 4px solid #fdbbbb;
@@ -305,17 +306,26 @@ details.ref a { color: #6d1d1d; word-break: break-all; }
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 1.6rem;
-  color: #ffd1d1;
-  background: rgba(253, 187, 187, .2);
-  border: 2px solid #fdbbbb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #6d1d1d;
+  background: #fdbbbb;
+  border: 2px solid #ffd1d1;
   border-radius: 50%;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 4px 14px rgba(0,0,0,.4);
+  transition: background .15s ease, transform .15s ease;
 }
-.lightbox .lb-prev { left: 1rem; }
-.lightbox .lb-next { right: 1rem; }
+.lightbox .lb-btn:hover { background: #ffd1d1; }
+.lightbox .lb-prev { left: .75rem; }
+.lightbox .lb-next { right: .75rem; }
 .lightbox .lb-close {
   position: absolute;
   top: 1rem;
@@ -346,7 +356,8 @@ details.ref a { color: #6d1d1d; word-break: break-all; }
   .gallery { columns: 3; }
   .btns { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
   .lightbox { flex-direction: row; gap: 1.5rem; }
-  .lightbox img { max-height: 78vh; max-width: min(70vw, 900px); }
+  /* Row layout + absolute side buttons: keep a gutter so the buttons clear the photo. */
+  .lightbox img { max-height: 78vh; max-width: min(calc(100vw - 9rem), 900px); }
   .lightbox p { position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center; }
 }
 /* Big landscape screens: allow an even wider gallery. */
