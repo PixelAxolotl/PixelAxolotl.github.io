@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Focused Test</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:clamp(.75rem,4vw,2rem);background:#111;color:#eee}
+  #combined-status{font-size:clamp(2rem,12vw,4rem);font-weight:800;padding:clamp(1rem,5vw,2rem);text-align:center;border-radius:12px;background:#15803d;color:#fff;overflow-wrap:break-word}
+  #combined-status.hidden{background:#b91c1c}
+  #combined-status.unfocused{background:#d97706}
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.5rem;font-size:clamp(1rem,4.5vw,1.2rem);margin-top:2rem}
+  dd{margin:0;font-weight:700}
+</style>
+</head>
+<body>
+<h1>Focused Test</h1>
+<div id="combined-status">FOCUSED</div>
+<dl>
+  <dt>Document visibility</dt><dd id="visibility-status">visible</dd>
+  <dt>Window focus</dt><dd id="focus-status">focused</dd>
+  <dt>visibilitychange count</dt><dd id="visibility-count">0</dd>
+  <dt>blur count</dt><dd id="blur-count">0</dd>
+  <dt>focus count</dt><dd id="focus-count">0</dt>
+  <dt>Last event</dt><dd id="last-event">—</dd>
+  <dt>Last event time</dt><dd id="last-event-time">—</dd>
+</dl>
+<script>
+const $=id=>document.getElementById(id);
+const counts={visibility:0,blur:0,focus:0};
+function render(last){
+  const vis=document.hidden?'hidden':'visible';
+  const foc=document.hasFocus()?'focused':'blurred';
+  $('visibility-status').textContent=vis;
+  $('focus-status').textContent=foc;
+  const el=$('combined-status');
+  if(vis==='hidden'){el.textContent='TAB HIDDEN';el.className='hidden';el.id='combined-status';}
+  else if(foc==='blurred'){el.textContent='UNFOCUSED';el.className='unfocused';el.id='combined-status';}
+  else{el.textContent='FOCUSED';el.className='';el.id='combined-status';}
+  $('visibility-count').textContent=counts.visibility;
+  $('blur-count').textContent=counts.blur;
+  $('focus-count').textContent=counts.focus;
+  if(last){$('last-event').textContent=last;$('last-event-time').textContent=new Date().toLocaleTimeString();}
+}
+document.addEventListener('visibilitychange',()=>{counts.visibility++;render('visibilitychange: '+(document.hidden?'hidden':'visible'));});
+window.addEventListener('blur',()=>{counts.blur++;render('blur');});
+window.addEventListener('focus',()=>{counts.focus++;render('focus');});
+render('init');
+</script>
+</body>
+</html>
