@@ -6,6 +6,7 @@
 <title>PluginRack – VST3 plugins on every input, with Voicemeeter-style routing</title>
 <meta name="claude:search" content="Marketing site for PluginRack, a Windows audio mixer that hosts VST3 plugins on every input. It uses the app's own dark and light themes with a lime accent, shows a faithful mixer window with animated meters, a clickable routing grid, a feature list and a quick start. Similar to a Voicemeeter-style product landing page.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 <style>
 /* Tokens copied from the app's Theme.cpp (darkPalette / lightPalette). */
 :root,[data-theme=dark]{
@@ -357,15 +358,15 @@ select{font:inherit;font-size:14px;color:var(--text);background:var(--control);b
   </header>
 
   <div class="intro">
-    <h1>Your plugins<span>on every input.</span></h1>
+    <h1 data-aos="fade-up">Your plugins<span>on every input.</span></h1>
     <div>
-      <p class="lede">A Windows mixer with real VST3 hosting on every channel, bus and output, and routing that sends any input to any output.</p>
-      <a class="btn lit" href="https://github.com/PixelAxolotl/PluginRack/releases">Download for Windows</a><a class="btn ghost lit" href="https://github.com/PixelAxolotl/PluginRack">View source</a>
-      <p class="meta">Windows 10 and 11, 64-bit. Early development.</p>
+      <p class="lede" data-aos="fade-up" data-aos-delay="70">A Windows mixer with real VST3 hosting on every channel, bus and output, and routing that sends any input to any output.</p>
+      <a class="btn lit" data-aos="fade-up" data-aos-delay="140" href="https://github.com/PixelAxolotl/PluginRack/releases">Download for Windows</a><a class="btn ghost lit" data-aos="fade-up" data-aos-delay="200" href="https://github.com/PixelAxolotl/PluginRack">View source</a>
+      <p class="meta" data-aos="fade-up" data-aos-delay="260">Windows 10 and 11, 64-bit. Early development.</p>
     </div>
   </div>
 
-  <div class="app" id="appwin">
+  <div class="app" id="appwin" data-aos="fade-up" data-aos-delay="120">
     <div class="bar" role="tablist" aria-label="PluginRack views"><b><img class="logo-d" src="logo.svg" alt=""><img class="logo-l" src="logo-light.svg" alt="">PluginRack</b>
       <button class="tab" role="tab" data-v="racks">Racks</button><button class="tab on" role="tab" data-v="mixer">Mixer</button><button class="tab" role="tab" data-v="patches">Patches</button><button class="tab" role="tab" data-v="io">I/O</button><button class="tab" role="tab" data-v="saves">Saves</button><button class="tab" role="tab" data-v="record">Record</button><button class="tab" role="tab" data-v="settings">Settings</button>
       <span class="sp"></span><span class="st" id="stat"></span><button class="tab err" id="errbtn" aria-label="Audio errors">!</button><button class="tab" id="snapbtn">Snapshot</button><select class="tab scn" id="scenes" aria-label="Scenes"></select><button class="tab sv" id="save">Save*</button><button class="tab" id="ctlbtn">Controller</button><button class="tab" id="menubtn">Menu</button></div>
@@ -373,49 +374,49 @@ select{font:inherit;font-size:14px;color:var(--text);background:var(--control);b
     <div class="view desk" id="view"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
-  <p class="meta demo">This is a working demo, with no audio. Drag the faders, click Mute and Solo, add a plugin to a slot, switch tabs, then change a send and watch the meters follow.</p>
+  <p class="meta demo" data-aos="fade-up">This is a working demo, with no audio. Drag the faders, click Mute and Solo, add a plugin to a slot, switch tabs, then change a send and watch the meters follow.</p>
 </div>
 
 <section id="routing"><div class="wrap matrix-wrap">
   <div>
-    <h2>Send anything anywhere</h2>
-    <p class="sub">Every input has its own send level to every output and bus. Switch a cell on and the signal flows, with no fixed channel layout to work around. Try it.</p>
-    <div class="readout" id="readout" aria-live="polite"></div>
+    <h2 data-aos="fade-up">Send anything anywhere</h2>
+    <p class="sub" data-aos="fade-up" data-aos-delay="70">Every input has its own send level to every output and bus. Switch a cell on and the signal flows, with no fixed channel layout to work around. Try it.</p>
+    <div class="readout" id="readout" data-aos="fade-up" data-aos-delay="140" aria-live="polite"></div>
   </div>
-  <table class="mx" id="mx"><caption style="position:absolute;left:-9999px">Routing matrix: inputs down the side, outputs across the top</caption></table>
+  <table class="mx" id="mx" data-aos="fade-up" data-aos-delay="100"><caption style="position:absolute;left:-9999px">Routing matrix: inputs down the side, outputs across the top</caption></table>
 </div></section>
 
 <section id="features"><div class="wrap">
-  <h2>Built for a live session</h2>
-  <p class="sub">If a plugin crashes mid-stream, your audio doesn’t.</p>
+  <h2 data-aos="fade-up">Built for a live session</h2>
+  <p class="sub" data-aos="fade-up" data-aos-delay="70">If a plugin crashes mid-stream, your audio doesn’t.</p>
   <div class="rows">
-    <div class="row"><h3>Your own VST3 plugins</h3><p>Click an empty slot to pick from the plugins you already own, grouped by vendor. Drag cards to reorder the chain, and bypass or remove them with a right-click.</p></div>
-    <div class="row"><h3>Studio effects included</h3><div><p>Don’t own a plugin for it? Every channel, bus and output can use these built in.</p><div class="chips"><span>EQ</span><span>Comp/Gate</span><span>Multiband Comp</span><span>De-esser</span><span>Limiter</span><span>Feedback Suppressor</span><span>Spectral Denoiser</span><span>Delay</span><span>Reverb</span><span>Saturation</span></div></div></div>
-    <div class="row"><h3>Crashes stay contained</h3><p>Plugin scanning, audio processing and editor windows run in separate isolated processes. A misbehaving plugin drops that slot to dry audio instead of taking your session down.</p></div>
-    <div class="row"><h3>Side-chain and patch bay</h3><p>Duck music under your mic, or key a compressor from any channel, output or aux bus. Wire everything visually in Patches by dragging cables between inputs, tap points, buses and outputs.</p></div>
-    <div class="row"><h3>Snapshots that switch live</h3><p>Save your whole rig, then capture up to 32 mix snapshots inside it and jump between them without interrupting audio.</p></div>
-    <div class="row"><h3>Low latency, measured</h3><p>Run WASAPI or ASIO, force ASIO with one click, and measure your real round-trip latency from inside the app.</p></div>
-    <div class="row"><h3>Record multitrack</h3><p>Arm channels and outputs, record a take, then rename, open or play it back from the Record view.</p></div>
+    <div class="row" data-aos="fade-up"><h3>Your own VST3 plugins</h3><p>Click an empty slot to pick from the plugins you already own, grouped by vendor. Drag cards to reorder the chain, and bypass or remove them with a right-click.</p></div>
+    <div class="row" data-aos="fade-up" data-aos-delay="70"><h3>Studio effects included</h3><div><p>Don’t own a plugin for it? Every channel, bus and output can use these built in.</p><div class="chips"><span>EQ</span><span>Comp/Gate</span><span>Multiband Comp</span><span>De-esser</span><span>Limiter</span><span>Feedback Suppressor</span><span>Spectral Denoiser</span><span>Delay</span><span>Reverb</span><span>Saturation</span></div></div></div>
+    <div class="row" data-aos="fade-up" data-aos-delay="140"><h3>Crashes stay contained</h3><p>Plugin scanning, audio processing and editor windows run in separate isolated processes. A misbehaving plugin drops that slot to dry audio instead of taking your session down.</p></div>
+    <div class="row" data-aos="fade-up" data-aos-delay="210"><h3>Side-chain and patch bay</h3><p>Duck music under your mic, or key a compressor from any channel, output or aux bus. Wire everything visually in Patches by dragging cables between inputs, tap points, buses and outputs.</p></div>
+    <div class="row" data-aos="fade-up"><h3>Snapshots that switch live</h3><p>Save your whole rig, then capture up to 32 mix snapshots inside it and jump between them without interrupting audio.</p></div>
+    <div class="row" data-aos="fade-up" data-aos-delay="70"><h3>Low latency, measured</h3><p>Run WASAPI or ASIO, force ASIO with one click, and measure your real round-trip latency from inside the app.</p></div>
+    <div class="row" data-aos="fade-up" data-aos-delay="140"><h3>Record multitrack</h3><p>Arm channels and outputs, record a take, then rename, open or play it back from the Record view.</p></div>
   </div>
 </div></section>
 
 <section id="start"><div class="wrap">
-  <h2>Running in five steps</h2>
-  <p class="sub">Only one copy runs at a time. Launching it again brings the open window forward.</p>
+  <h2 data-aos="fade-up">Running in five steps</h2>
+  <p class="sub" data-aos="fade-up" data-aos-delay="70">Only one copy runs at a time. Launching it again brings the open window forward.</p>
   <ol class="steps">
-    <li><b>Launch</b>The window opens at once while devices start up.</li>
-    <li><b>Pick devices</b>Choose a microphone, interface or System loopback on an input strip.</li>
-    <li><b>Add effects</b>Open Racks and click an empty slot to load a built-in effect or VST3.</li>
-    <li><b>Route</b>Toggle send chips in Racks, or drag cables in Patches.</li>
-    <li><b>Save</b>Click Save, then add Snapshots for alternate mixes.</li>
+    <li data-aos="fade-up"><b>Launch</b>The window opens at once while devices start up.</li>
+    <li data-aos="fade-up" data-aos-delay="70"><b>Pick devices</b>Choose a microphone, interface or System loopback on an input strip.</li>
+    <li data-aos="fade-up" data-aos-delay="140"><b>Add effects</b>Open Racks and click an empty slot to load a built-in effect or VST3.</li>
+    <li data-aos="fade-up" data-aos-delay="210"><b>Route</b>Toggle send chips in Racks, or drag cables in Patches.</li>
+    <li data-aos="fade-up" data-aos-delay="280"><b>Save</b>Click Save, then add Snapshots for alternate mixes.</li>
   </ol>
-  <p class="sub" style="margin:34px 0 0;font-size:16px">To send processed audio into OBS or Discord, set a virtual cable such as VB-CABLE as an output, then pick the cable’s recording device in that app.</p>
+  <p class="sub" style="margin:34px 0 0;font-size:16px" data-aos="fade-up" data-aos-delay="70">To send processed audio into OBS or Discord, set a virtual cable such as VB-CABLE as an output, then pick the cable’s recording device in that app.</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Run your own chain</h2>
-  <p class="sub">Get the latest build, or read and build the source on GitHub.</p>
-  <a class="btn lit" href="https://github.com/PixelAxolotl/PluginRack/releases">Download for Windows</a>
+  <h2 data-aos="fade-up">Run your own chain</h2>
+  <p class="sub" data-aos="fade-up" data-aos-delay="70">Get the latest build, or read and build the source on GitHub.</p>
+  <a class="btn lit" data-aos="fade-up" data-aos-delay="140" href="https://github.com/PixelAxolotl/PluginRack/releases">Download for Windows</a>
 </div></section>
 
 <footer><div class="wrap"><span>PluginRack</span><a href="https://github.com/PixelAxolotl/PluginRack">github.com/PixelAxolotl/PluginRack</a></div></footer>
@@ -433,6 +434,8 @@ setT(root.dataset.theme||'system');
 
 </script>
 <script src="app.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/site.js?v=1"></script>
 
 </body>
 </html>

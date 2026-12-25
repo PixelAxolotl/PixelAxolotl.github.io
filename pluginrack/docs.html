@@ -6,6 +6,7 @@
 <title>PluginRack documentation</title>
 <meta name="claude:search" content="User documentation and build guide for PluginRack, a Windows VST3 audio mixer. Covers the quick start, the seven views, routing, plugins, built-in effects, latency tuning, saves, recording, troubleshooting and building from source. Dark and light themes with a sticky table of contents.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 <style>
 /* Tokens copied from the app's Theme.cpp (darkPalette / lightPalette). */
 :root,[data-theme=dark]{
@@ -201,11 +202,11 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
     <b>About</b><a href="#license">License</a>
   </aside>
   <main class="doc">
-    <h1>Documentation</h1>
-    <p class="lead">Everything about running PluginRack on Windows 10 or 11, and building it from source. It is early development software, so saved setups and features are still evolving.</p>
-    <div class="note safe"><b>Plugin safety.</b> VST3 scanning, audio processing and plugin editors run in separate isolated processes by default. A plugin that misbehaves drops its slot to dry audio instead of taking down your session. Still, only load plugins from publishers you trust.</div>
+    <h1 data-aos="fade-up">Documentation</h1>
+    <p class="lead" data-aos="fade-up" data-aos-delay="70">Everything about running PluginRack on Windows 10 or 11, and building it from source. It is early development software, so saved setups and features are still evolving.</p>
+    <div class="note safe" data-aos="fade-up" data-aos-delay="140"><b>Plugin safety.</b> VST3 scanning, audio processing and plugin editors run in separate isolated processes by default. A plugin that misbehaves drops its slot to dry audio instead of taking down your session. Still, only load plugins from publishers you trust.</div>
 
-    <h2 id="quick-start">Quick start</h2>
+    <h2 data-aos="fade-up" id="quick-start">Quick start</h2>
     <ol>
       <li><b>Launch <code>PluginRack.exe</code>.</b> The window opens right away while audio devices start in the background. The top bar shows <code>Starting audio...</code> until they are ready. Only one copy runs at a time: opening it again brings the existing window to the front.</li>
       <li><b>Pick your devices.</b> In <span class="ui">Mixer</span> or <span class="ui">I/O</span>, click a strip's device label to choose a microphone, interface, or speaker. To capture what Windows is playing, choose <span class="ui">System loopback (WASAPI)</span> on an input.</li>
@@ -215,7 +216,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
     </ol>
     <p>To send processed audio to OBS, Discord or another app, set a third-party virtual cable such as VB-CABLE as an output strip, then choose that cable's matching recording device in the other app.</p>
 
-    <h2 id="views">The seven views</h2>
+    <h2 data-aos="fade-up" id="views">The seven views</h2>
     <p>The top toolbar switches views. It also holds <span class="ui">Snapshot</span>, the <span class="ui">Scenes</span> selector, <span class="ui">Save</span>, <span class="ui">Menu</span> (Save As, Load, Undo Last Load, Open Scenes Folder, Reset to Defaults), the clock and latency readout, and the audio error indicator (<code>!</code>).</p>
     <table class="t wrap"><thead><tr><th>View</th><th>What it is for</th></tr></thead><tbody>
       <tr><td>Racks</td><td>One channel, bus or output at a time, in four columns: strip controls (name, device, input mapping, trim, pan, fader, meter, mute/solo); the insert chain of up to 64 VST3 slots with live thumbnails; the docked editor bay with the Side chain bar; and the send chips plus the <span class="ui">TOUCH SLIDE</span> bar, which tracks the knob you touched last.</td></tr>
@@ -227,7 +228,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
       <tr><td>Settings</td><td>Audio status, buffer sizes, round-trip latency, latency tuning, Force ASIO, meter modes, fault quarantine, and device reload.</td></tr>
     </tbody></table>
 
-    <h2 id="routing">Channels, buses and routing</h2>
+    <h2 data-aos="fade-up" id="routing">Channels, buses and routing</h2>
     <ul>
       <li><b>Limits:</b> 64 input channels, 32 outputs, 16 aux buses, 1,024 channel-to-output routes, 1,024 bus sends and 512 bus-to-output routes.</li>
       <li><b>Channel strips</b> have input trim (−12 to +12 dB), a gain fader (−60 to +12 dB), pan, mute, solo, peak and RMS or LUFS metering, and a <code>MONO</code> or <code>ST</code> layout. Mono inputs are upmixed to stereo.</li>
@@ -237,7 +238,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
       <li><b>Solo modes.</b> By default solo is solo-in-place. In <span class="ui">Menu</span>, <span class="ui">Solo mode</span> switches to <span class="ui">Listen (PFL)</span> or <span class="ui">Listen (AFL)</span>, and <span class="ui">Monitor output</span> picks one output to carry the soloed channels without muting anything else. Without a monitor output, Listen falls back to solo-in-place.</li>
     </ul>
 
-    <h2 id="vst3">VST3 plugins and isolation</h2>
+    <h2 data-aos="fade-up" id="vst3">VST3 plugins and isolation</h2>
     <h3>How plugins run</h3>
     <ul>
       <li><b>Child-process audio.</b> Each VST3 insert renders in a restricted child process. If its audio callback crashes or stalls, that slot falls back to dry audio and reports the error while everything else keeps playing.</li>
@@ -248,7 +249,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
     <h3>The slot menu</h3>
     <p>Click an empty insert slot to open <span class="ui">ADD PLUGIN</span>. It lists the <span class="ui">Built-In effects</span>, then your VST3 plugins grouped by vendor, plus <span class="ui">Add plugin folder...</span>, <span class="ui">Rescan plugin folders</span> and <span class="ui">Browse...</span> for a <code>.vst3</code> file. Saving and reloading restores the exact plugin chosen from a multi-plugin bundle. Rack cards show each plugin's reported latency.</p>
 
-    <h2 id="effects">Built-in effects</h2>
+    <h2 data-aos="fade-up" id="effects">Built-in effects</h2>
     <p>Add these on any channel, bus or output, and reorder them alongside VST3 plugins.</p>
     <table class="t wrap"><thead><tr><th>Effect</th><th>What it does</th></tr></thead><tbody>
       <tr><td>EQ</td><td>Six-band parametric with 12, 24 or 48 dB/oct high and low-pass slopes, a live spectrum, and a post-EQ delay.</td></tr>
@@ -264,7 +265,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
     </tbody></table>
     <p><b>Presets.</b> Every built-in editor has a preset button. It lists factory presets (starting with <span class="ui">Default</span>) and your own. <span class="ui">Save current as preset...</span> stores the settings under a name. The button shows <span class="ui">Custom</span> once any control differs. Choosing a preset never changes the effect's bypass state, and presets are not stored in saves, only the values they set. Your presets live in <code>%APPDATA%\PluginRack\presets\&lt;effect&gt;\</code>.</p>
 
-    <h2 id="sidechain">Side-chaining and aux buses</h2>
+    <h2 data-aos="fade-up" id="sidechain">Side-chaining and aux buses</h2>
     <p>Focus a VST3 insert in Racks and the <span class="ui">Side chain</span> bar appears above the editor bay.</p>
     <ul>
       <li><b>Source type:</b> None, Channel, Output or Bus, then the specific strip.</li>
@@ -273,7 +274,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
       <li><b>+ Bus and Sources:</b> create a dedicated aux bus from the bar and choose which channels feed it. Buses also show in Mixer, I/O and Patches and are saved with the scene.</li>
     </ul>
 
-    <h2 id="devices">Devices, loopback and virtual cables</h2>
+    <h2 data-aos="fade-up" id="devices">Devices, loopback and virtual cables</h2>
     <ul>
       <li><b>Device menus</b> list System Default, <span class="ui">None - silent</span>, and every WASAPI and ASIO device. Strips are tagged <code>ASIO</code>, <code>WASAPI</code>, <code>WASAPI LL</code> or <code>WASAPI excl</code>.</li>
       <li><b>Clock.</b> The first live output strip, left to right, owns the engine clock. Its sample rate drives everything, and it shows a blue status dot (red on error). Reordering outputs only moves the clock after you click <span class="ui">Reload All Audio Devices</span>. Other devices can use different buffer sizes.</li>
@@ -283,7 +284,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
       <li><b>Windows format restore.</b> Opening a shared-mode endpoint at the engine's rate can change that endpoint's default format in Windows. PluginRack records the original and restores it on clean exit, or at the next launch after a crash.</li>
     </ul>
 
-    <h2 id="latency">Latency, ASIO and measurement</h2>
+    <h2 data-aos="fade-up" id="latency">Latency, ASIO and measurement</h2>
     <p>Buffer and tuning changes in Settings are staged: nothing restarts until you click <span class="ui">Apply</span>, and <span class="ui">Revert</span> discards them.</p>
     <ul>
       <li><b>Buffers.</b> <span class="ui">Auto</span> asks for the smallest buffer each output offers. Shared WASAPI typically runs about 10 to 20 ms per direction; smaller needs Exclusive WASAPI or ASIO.</li>
@@ -304,7 +305,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
       <li><span class="ui">Reload streams that stay yellow/red</span> reopens unhealthy streams, with Relaxed, Default or Aggressive sensitivity.</li>
     </ul>
 
-    <h2 id="saves">Saves, snapshots and crash recovery</h2>
+    <h2 data-aos="fade-up" id="saves">Saves, snapshots and crash recovery</h2>
     <ul>
       <li><b>A named save</b> stores your devices and inputs once, plus up to 32 mix snapshots (<span class="ui">Default</span> and yours).</li>
       <li><b>Snapshot</b> captures levels, pan, mute and solo, layouts, routing, buses, EQ, built-in effects and VST3 plugin states, without touching devices, sample rate or buffer size.</li>
@@ -314,13 +315,13 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
       <li><b>Compatibility.</b> Current builds write schema 20 and load schemas 1 to 20. Files from newer builds, or with invalid edits, are rejected before they reach the mixer.</li>
     </ul>
 
-    <h2 id="recording">Recording and playback</h2>
+    <h2 data-aos="fade-up" id="recording">Recording and playback</h2>
     <h3>Recording</h3>
     <p>Arm channels and outputs in the <span class="ui">Record</span> view and click Record. You get one WAV per armed strip, written together so files line up sample for sample, in <code>&lt;record folder&gt;/&lt;yyyymmdd_hhmmss&gt;/&lt;name&gt;.wav</code>. Choose 24-bit or 32-bit float, and tap channels pre-fader or outputs post-fader. Each track shows its live level, elapsed time, bytes written and dropped frames. If the writer falls behind, the dropped frames are counted and filled with silence so alignment holds. Buses cannot be recorded. Past takes are listed newest first, where you can rename, open, delete or play them.</p>
     <h3>Playing a recording</h3>
     <p>In a channel's input menu choose <span class="ui">Recording</span>, then <span class="ui">Choose file...</span> or a track from a take. It plays through the strip's trim, EQ, effects, fader and sends like live audio, with play/pause, stop, loop and a position bar. Linked tracks start on the same block, so a multitrack take stays aligned. It reads 16 and 24-bit PCM and 32-bit float WAV, mono or stereo. A missing file loads as silence with a warning and never blocks loading a save.</p>
 
-    <h2 id="tips">Tips and shortcuts</h2>
+    <h2 data-aos="fade-up" id="tips">Tips and shortcuts</h2>
     <ul>
       <li>Right-click a knob without a visible value box to type an exact value. Double-click a knob or fader to reset it.</li>
       <li>On touchscreens and laptops, use the <span class="ui">TOUCH SLIDE</span> bar in Racks for long drags or the mouse wheel.</li>
@@ -328,7 +329,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
       <li>Quitting ends the process immediately after saving, on purpose, so a buggy plugin's cleanup code cannot hang or crash the exit.</li>
     </ul>
 
-    <h2 id="troubleshooting">Troubleshooting</h2>
+    <h2 data-aos="fade-up" id="troubleshooting">Troubleshooting</h2>
     <table class="t wrap"><thead><tr><th>What you see</th><th>What to try</th></tr></thead><tbody>
       <tr><td>The top bar says <code>Starting audio...</code> for a long time</td><td>Slow USB drivers can take 12 to 16 s to answer format checks. Every probe times out at 20 s so the rest of the rig opens. Turn on <span class="ui">Cap WASAPI channel probe</span> in Settings and click Apply.</td></tr>
       <tr><td>A device is silent, red, or gone</td><td>Check the strip isn't muted and has a send to an active output. In Settings, check the device under <span class="ui">AUDIO DEVICES</span> and click <span class="ui">Reload All Audio Devices</span>, or enable <span class="ui">Auto-reload checked devices on error</span> (3 rounds, 5 s apart).</td></tr>
@@ -345,7 +346,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
       <tr><td>A specific plugin crashes</td><td>With <code>PLUGINRACK_ENABLE_DIAGNOSTICS=1</code> set, run <code>PluginRack.exe --test-plugin "&lt;path to .vst3&gt;"</code> to test loading just that plugin.</td></tr>
     </tbody></table>
 
-    <h2 id="data">Data folders and command line</h2>
+    <h2 data-aos="fade-up" id="data">Data folders and command line</h2>
     <table class="t wrap"><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody>
       <tr><td><code>%APPDATA%\PluginRack\scenes</code></td><td>Named saves, <code>last.json</code> autosave, <code>clean-exit.txt</code></td></tr>
       <tr><td><code>%APPDATA%\PluginRack\plugins\plugin-library.xml</code></td><td>Cached VST3 scan and extra plugin folders</td></tr>
@@ -364,7 +365,7 @@ table.t.wrap td:first-child{white-space:normal;min-width:170px}
       <li>The <code>--test-*</code> diagnostic switches need <code>PLUGINRACK_ENABLE_DIAGNOSTICS=1</code>, or the app prints an error and exits with code 2.</li>
     </ul>
 
-    <h2 id="build">Building from source</h2>
+    <h2 data-aos="fade-up" id="build">Building from source</h2>
     <table class="t wrap"><thead><tr><th>You need</th><th>Notes</th></tr></thead><tbody>
       <tr><td>Windows 10/11 x64</td><td>The only tested desktop target. The core also builds on Linux and macOS.</td></tr>
       <tr><td>CMake 3.28 or newer and Ninja</td><td><code>CMakePresets.json</code> uses the Ninja generator.</td></tr>
@@ -394,7 +395,7 @@ cmake --build --preset dev --target pluginrack_app</code></pre>
     <h3>WASAPI probe patch</h3>
     <p>By default CMake applies two small patches to your JUCE tree at configure time: one adds the channel-probe cap, the other points JUCE's VST3 manifest helper at your external VST3 SDK. Turn this off with <code>PLUGINRACK_PATCH_JUCE_WASAPI_PROBE=OFF</code>, or reverse the first with <code>git -C "$JUCE_DIR" apply -R tools/juce-patches/0001-wasapi-probe-cap.patch</code>.</p>
 
-    <h2 id="tests">Running tests</h2>
+    <h2 data-aos="fade-up" id="tests">Running tests</h2>
 <pre><code># Core-only build, no JUCE or VST3 SDK needed
 cmake -B build/core -G Ninja -DCMAKE_BUILD_TYPE=Release -DPLUGINRACK_BUILD_APP=OFF
 cmake --build build/core --parallel
@@ -404,7 +405,7 @@ build/core/tests/pluginrack_tests.exe
 ctest --test-dir build/dev --output-on-failure</code></pre>
     <p>App-level tests for plugin isolation and the UI host are off by default. Enable them with <code>-DPLUGINRACK_BUILD_APP_TESTS=ON</code>, build <code>pluginrack_app_tests</code>, then run <code>ctest -R "pluginrack_app_tests|pluginrack_child|pluginrack_ui_host"</code>. They cover crash and hang containment, parameter and side-chain IPC, and editor embedding. CI also runs the core suite under AddressSanitizer and UBSan on Linux, plus three 10 s render soak tests.</p>
 
-    <h2 id="layout">Project layout</h2>
+    <h2 data-aos="fade-up" id="layout">Project layout</h2>
 <pre><code>app/     JUCE GUI app: AudioEngine, DeviceStream, VST3 host and IPC, views
 core/    Platform-independent C++20 audio and routing core (no JUCE)
 tests/   Catch2 tests for DSP, scenes, routing and audio-path invariants
@@ -422,7 +423,7 @@ docs/    Design specs, plans, codebase reviews, status handoff</code></pre>
     </ul>
     <p>Design notes and status live in the repo: <a href="https://github.com/PixelAxolotl/PluginRack/blob/main/PRODUCT.md">PRODUCT.md</a>, <a href="https://github.com/PixelAxolotl/PluginRack/blob/main/docs/superpowers/HANDOFF.md">docs/superpowers/HANDOFF.md</a> and the specs under <code>docs/superpowers/</code>.</p>
 
-    <h2 id="license">License</h2>
+    <h2 data-aos="fade-up" id="license">License</h2>
     <p>PluginRack is free software under the <b>GNU Affero General Public License, version 3</b>. See <a href="https://github.com/PixelAxolotl/PluginRack/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/PixelAxolotl/PluginRack/blob/main/NOTICE">NOTICE</a> for third-party notices. There is no warranty. If you distribute a binary, the AGPL requires offering the matching source, and the public repository at the release tag serves as that offer. JUCE is used under its AGPL-3.0 option; the project holds no commercial JUCE license.</p>
     <p>VST is a trademark of Steinberg Media Technologies GmbH.</p>
   </main>
@@ -443,5 +444,7 @@ const links=[...document.querySelectorAll('.toc a')],map=new Map(links.map(a=>[a
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('cur'));map.get(e.target.id)?.classList.add('cur')}}),{rootMargin:'0px 0px -75% 0px'});
 document.querySelectorAll('main.doc h2[id]').forEach(h=>io.observe(h));
 </script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/site.js?v=1"></script>
 </body>
 </html>
