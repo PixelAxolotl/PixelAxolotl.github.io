@@ -150,7 +150,116 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .desk{overflow:hidden}.strip.x{display:none}.bar .st{display:none}
 }
 @media (max-width:900px){.strip{width:auto;flex:1;min-width:0}.desk .gap{display:none}.knobs{display:none}}
-@media (max-width:520px){ol.steps{grid-template-columns:1fr}.tt button{padding:5px 8px;font-size:13px}.bar .tab:nth-of-type(n+4):not(.on){display:none}.bar .sv,.bar .st{display:none}.desk{height:440px}}
+@media (max-width:520px){ol.steps{grid-template-columns:1fr}.tt button{padding:5px 8px;font-size:13px}.bar .sv{display:none}}
+
+.app{position:relative}
+.bar{gap:5px;padding:8px 10px}.bar b{margin-right:4px}.bar .st{font-size:10.5px}.bar button.tab,.bar select.tab{line-height:1.4;font:inherit;font-size:13px;color:var(--text);cursor:pointer;border:1px solid var(--border);background:var(--control);border-radius:3px;padding:4px 9px}
+.bar select.tab{padding:3px 4px;max-width:96px}
+.bar .tab:hover:not(.on){border-color:var(--dim)}
+.bar .tab.sv{color:var(--amber)}
+.addrow button{font:inherit;font-size:12px;color:var(--text);cursor:pointer;padding:2px 8px;border:1px solid var(--border);border-radius:3px;background:var(--control)}
+.view{height:500px;overflow:auto;position:relative}
+.view.desk{display:flex;gap:8px;padding:8px;align-items:stretch}
+.meta.demo{margin:12px 2px 0;font-size:14px}
+.scale{position:relative;display:block;width:15px;padding:0}
+.scale span{position:absolute;right:0}
+.ft{touch-action:none;cursor:ns-resize}
+.ft:focus-visible{outline-offset:1px}
+.knob{cursor:ns-resize;touch-action:none;user-select:none;outline-offset:2px;border-radius:3px}
+.knob span{display:block}
+.ms span{cursor:pointer;user-select:none}
+.slot{cursor:pointer}
+.slot.byp{opacity:.45;text-decoration:line-through}
+.slot.add:hover{border-color:var(--dim);color:var(--text)}
+.toast{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--green);padding:7px 14px;border-radius:3px;font-size:14px;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none;z-index:5}
+.toast.on{opacity:1;transform:none}
+.pmenu{position:absolute;z-index:9;width:204px;max-height:330px;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.4);padding:4px 0;font-size:14px}
+.pmenu .mh{font:600 11px var(--display);color:var(--dim);padding:4px 12px;letter-spacing:.06em}
+.pmenu .mg{padding:4px 12px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--border);margin-top:3px}
+.pmenu button{line-height:1.3;display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:14px;padding:5px 14px;cursor:pointer;color:var(--text)}
+.pmenu button:hover,.pmenu button:focus{background:var(--control);outline:0}
+.rh{font:600 14px var(--display);color:var(--dim);margin:0 0 8px}
+.rh small,.hint{font-weight:400;color:var(--dim);font-size:13px}
+.hint{margin:8px 0}
+.tag{font:11px var(--mono);border:1px solid var(--border);border-radius:2px;padding:0 5px;color:var(--dim);margin-left:auto}
+/* racks */
+.view.racks{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:14px;padding:12px}
+.r1,.r2,.r3{min-width:0}
+.pick{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--text);background:var(--strip);border:1px solid var(--border);border-radius:3px;padding:6px 8px;margin-bottom:4px;cursor:pointer}
+.pick i{width:4px;align-self:stretch;background:var(--k);border-radius:1px}
+.pick small{margin-left:auto;color:var(--dim);font:10px var(--mono)}
+.pick.on{border-color:var(--cyan);background:var(--control)}
+.chain{display:grid;gap:5px}
+.card{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--violet);border-radius:3px;background:color-mix(in srgb,var(--violet) 12%,var(--strip));cursor:pointer}
+.card.bi{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 12%,var(--strip))}
+.card.sel{outline:2px solid var(--cyan);outline-offset:1px}
+.card.byp b,.card.byp em{opacity:.45}
+.card .grip{color:var(--dim);letter-spacing:-3px}
+.card b{font-weight:600}
+.card em{font-style:normal;font-size:12px;color:var(--dim)}
+.card .tg{margin-left:auto}
+.card button{font:inherit;font-size:12px;color:var(--text);cursor:pointer;border:1px solid var(--border);background:var(--control);border-radius:3px;padding:1px 9px}
+.card .tg[aria-pressed=true]{background:var(--green);border-color:var(--deep);color:var(--on-green)}
+.card .rm{padding:0 8px;font-size:16px;line-height:20px}
+.card.add{border:1px dashed var(--line);background:none;color:var(--dim);justify-content:center}
+.bay{margin-top:12px;border:1px solid var(--border);border-radius:3px;background:var(--panel);padding:12px 14px}
+.bayhead{display:flex;gap:12px;align-items:baseline;margin-bottom:10px}
+.bayhead span{color:var(--dim);font-size:13px}
+.baykn{display:flex;gap:26px;flex-wrap:wrap}
+.baykn .knob svg{width:46px;height:46px}
+.baykn .knob{font-size:12px;text-align:center;color:var(--dim)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;color:var(--text);cursor:pointer;border:1px solid var(--border);background:var(--control);border-radius:3px;padding:4px 14px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--deep);color:var(--on-green);font-weight:600}
+.ft.h{width:100%;height:26px;margin:4px 0;cursor:ew-resize}
+.ft.h::before{left:0;right:0;top:9px;bottom:auto;height:7px;width:auto}
+.ft.h .fill{left:0;bottom:auto;top:11px;height:3px!important}
+.ft.h .cap{top:6px;width:14px;height:14px;margin:0}
+.ft.h .cap::after{left:6px;right:auto;width:2px;top:3px;height:6px}
+.r3 .dbv{display:inline-block;padding:1px 14px}
+.r3 .ms{margin-top:10px}
+/* patches */
+.view.patches{padding:8px 14px}
+.phelp{color:var(--dim);font-size:14px;margin:0 0 4px;min-height:22px}
+.view.patches svg{width:100%;height:auto;max-height:440px;display:block;font-family:var(--body)}
+.node{cursor:pointer}
+.node:hover rect:first-child{stroke:var(--dim)}
+.node:focus-visible{outline:none}.node:focus-visible rect:first-child{stroke:var(--cyan);stroke-width:2}
+/* io / saves / record / settings */
+.view.io,.view.saves,.view.rec,.view.set{padding:14px 16px}
+.subtabs{display:flex;gap:6px;margin-bottom:12px}
+.sub,.mini,.seg button{font:inherit;font-size:14px;color:var(--text);cursor:pointer;border:1px solid var(--border);background:var(--control);border-radius:3px;padding:4px 14px}
+.sub.on,.seg button[aria-pressed=true]{background:var(--green);border-color:var(--deep);color:var(--on-green);font-weight:600}
+.mini:disabled{opacity:.45;cursor:default}
+.mini:hover:not(:disabled),.sub:hover:not(.on){border-color:var(--dim)}
+.iorow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--strip);border:1px solid var(--border);border-left:4px solid var(--k);border-radius:3px;padding:8px 12px;margin-bottom:6px;font-size:14px}
+.iorow i{display:none}
+.iorow b{min-width:64px}
+.iorow label,.field label{color:var(--dim);font-size:13px;display:flex;gap:6px;align-items:center}
+select{font:inherit;font-size:14px;color:var(--text);background:var(--control);border:1px solid var(--border);border-radius:3px;padding:3px 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.srow{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:3px;background:var(--strip);margin-bottom:4px;cursor:pointer;font-size:14px}
+.srow.on{border-color:var(--cyan);background:var(--control)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.recbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.recbtn{font:600 16px var(--display);cursor:pointer;color:var(--text);border:1px solid var(--border);background:var(--control);border-radius:3px;padding:8px 22px}
+.recbtn::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px}
+.recbtn.on{background:var(--red);border-color:var(--red);color:#fff}.recbtn.on::before{background:#fff;border-radius:1px}
+.clock{font:26px var(--mono)}
+.arm,.lamp{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;cursor:pointer}
+.arm small,.lamp small{color:var(--dim);margin-left:auto;font-size:12px}
+.arm input,.lamp input{position:absolute;opacity:0}
+.arm span,.lamp span{width:14px;height:14px;border-radius:50%;background:var(--bg);border:1px solid var(--line);flex:none}
+.arm input:checked+span{background:var(--red);border-color:var(--red)}
+.lamp input:checked+span{background:var(--green);border-color:var(--deep)}
+.arm input:focus-visible+span,.lamp input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:2px}
+.field{margin:8px 0}.field label{margin-bottom:4px}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:3px 0 0 3px}.seg button:last-child{border-radius:0 3px 3px 0;border-left:0}
+@media (max-width:900px){
+  .bar{flex-wrap:wrap}.bar .scn{display:none}
+  .view.racks{grid-template-columns:1fr}.two{grid-template-columns:1fr}
+  .view{height:560px}
+}
 </style>
 <script>try{var t=localStorage.getItem('pr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -173,13 +282,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
   </div>
 
-  <div class="app" role="img" aria-label="The PluginRack Mixer view: input strips with VST3 racks, faders and meters on the left, two output strips on the right">
-    <div class="bar"><b><img class="logo-d" src="logo.svg" alt=""><img class="logo-l" src="logo-light.svg" alt="">PluginRack</b>
-      <span class="tab">Racks</span><span class="tab on">Mixer</span><span class="tab">Patches</span><span class="tab">I/O</span><span class="tab">Saves</span><span class="tab">Settings</span>
-      <span class="sp"></span><span class="st">48 kHz · 128 smp · 11 ms</span><span class="tab">Snapshot</span><span class="tab sv">Save*</span><span class="tab">Menu</span></div>
-    <div class="addrow"><span>+ Ch</span><span>+ Bus</span><span>+ Out</span></div>
-    <div class="desk" id="desk"></div>
+  <div class="app" id="appwin">
+    <div class="bar" role="tablist" aria-label="PluginRack views"><b><img class="logo-d" src="logo.svg" alt=""><img class="logo-l" src="logo-light.svg" alt="">PluginRack</b>
+      <button class="tab" role="tab" data-v="racks">Racks</button><button class="tab on" role="tab" data-v="mixer">Mixer</button><button class="tab" role="tab" data-v="patches">Patches</button><button class="tab" role="tab" data-v="io">I/O</button><button class="tab" role="tab" data-v="saves">Saves</button><button class="tab" role="tab" data-v="record">Record</button><button class="tab" role="tab" data-v="settings">Settings</button>
+      <span class="sp"></span><span class="st" id="stat"></span><button class="tab" id="snapbtn">Snapshot</button><select class="tab scn" id="scenes" aria-label="Scenes"></select><button class="tab sv" id="save">Save*</button><button class="tab" id="menubtn">Menu</button></div>
+    <div class="addrow" id="addrow"><button data-add>+ Ch</button><button data-add>+ Bus</button><button data-add>+ Out</button></div>
+    <div class="view desk" id="view"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
+  <p class="meta demo">This is a working demo, with no audio. Drag the faders, click Mute and Solo, add a plugin to a slot, switch tabs, then change a send and watch the meters follow.</p>
 </div>
 
 <section id="routing"><div class="wrap matrix-wrap">
@@ -237,57 +348,8 @@ function setT(t){
 tbs.forEach(b=>b.onclick=()=>setT(b.dataset.t));
 setT(root.dataset.theme||'system');
 
-// ---- the mixer window
-const knob=(l,v)=>{const a=-135+v*270,r=11,c=14,p=d=>{const t=(d-90)*Math.PI/180;return[c+r*Math.cos(t),c+r*Math.sin(t)]};
-  const [x0,y0]=p(-135),[x1,y1]=p(a),[x2,y2]=p(135);
-  return `<div class="knob"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="8" fill="var(--control)" stroke="var(--border)"/><path d="M${x0} ${y0}A${r} ${r} 0 ${a+135>180?1:0} 1 ${x1} ${y1}" fill="none" stroke="var(--k)" stroke-width="2.2"/><path d="M${x0} ${y0}A${r} ${r} 0 1 1 ${x2} ${y2}" fill="none" stroke="var(--line)" stroke-width=".8" opacity=".6"/><line x1="14" y1="14" x2="${14+6*Math.cos((a-90)*Math.PI/180)}" y2="${14+6*Math.sin((a-90)*Math.PI/180)}" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/></svg>${l}</div>`};
-const S=[
- {n:'Mic',d:'Shure MV7 (USB)',k:'--pink',f:.56,db:'-7.5',v:['Gate','Vocal Rider','Limiter'],b:[0,1,0],sp:1,cl:'y'},
- {n:'Game',d:'System loopback',k:'--cyan',f:.42,db:'-3.0',v:['Limiter'],b:[0,0],cl:'y'},
- {n:'Music',d:'VB-Cable',k:'--amber',f:.64,db:'-14.5',v:['EQ','Multiband Comp'],b:[1,1],cl:'x'},
- {n:'Discord',d:'CABLE Output',k:'--violet',f:.50,db:'-9.0',v:['De-esser'],b:[1,0],cl:'x'},
- {n:'Stream',d:'CABLE Input',k:'--blue',f:.34,db:'-0.1',v:['EQ','Comp/Gate','Limiter'],b:[1,1],out:1,m:'Stereo',cl:'y'},
- {n:'Phones',d:'Realtek · Headphones',k:'--green',f:.40,db:'-20.0',v:['Limiter'],b:[0,0],out:1,m:'Stereo',cl:'x'}];
-const desk=document.getElementById('desk'),meters=[];
-S.forEach((t,i)=>{
-  if(i===4){const g=document.createElement('div');g.className='gap';desk.appendChild(g)}
-  const bi=x=>/^(EQ|Comp\/Gate|Multiband Comp|De-esser|Limiter|Reverb)$/.test(x)&&t.out||['EQ','Comp/Gate','Multiband Comp','Limiter'].includes(x)&&!/Vocal/.test(x)&&t.n!=='Mic'&&t.n!=='Game';
-  const el=document.createElement('div');el.className='strip '+t.cl;el.style.setProperty('--k',`var(${t.k})`);
-  el.style.setProperty('--on-k',['--green','--amber','--cyan','--blue','--pink','--violet'].includes(t.k)?'var(--on-green)':'#000');
-  const top=Math.round((1-t.f)*100);
-  el.innerHTML=`<div class="sh"><b>${t.n}</b><i>${t.out?'out':'in'}</i></div><div class="dev">${t.d}</div>`+
-   (t.out?'':`<div class="knobs">${knob('Trim',.5)}${knob('Pan',.5)}</div>`)+
-   `<div class="rack">VST RACK</div>`+
-   t.v.map(x=>`<div class="slot${['Gate','Vocal Rider'].includes(x)?'':' bi'}">${x}</div>`).join('')+`<div class="slot add">+ Add VST3</div>`+
-   `<div class="fm"><div class="scale"><span>12</span><span>0</span><span>-10</span><span>-20</span><span>-40</span><span>-60</span></div><div class="ft"><div class="fill" style="height:calc(${t.f*100}% - 6px)"></div><div class="cap" style="top:calc(${top}% - 6px)"></div></div><div class="mt"><div><u></u><s></s></div><div><u></u><s></s></div></div></div>`+
-   `<div class="dbv">${t.db} dB</div><div class="ms"><span class="${t.b[0]?'on':''}">Mute</span><span class="${t.b[1]?'on':''}">Solo</span></div>`;
-  desk.appendChild(el);
-  el.querySelectorAll('.mt div').forEach((m,j)=>meters.push({u:m.querySelector('u'),h:m.querySelector('s'),lvl:t.f,p:Math.random()*9+j,hold:0}));
-});
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tick(t){
-  meters.forEach(m=>{
-    const w=.55+.3*Math.sin(t/430+m.p)+.15*Math.sin(t/140+m.p*3)+Math.random()*.05;
-    const h=Math.max(3,Math.min(97,m.lvl*100*w*1.05+8));
-    m.u.style.height=h+'%';
-    m.hold=Math.max(h,m.hold-.25);m.h.style.bottom=m.hold+'%';
-  });
-  if(!still)requestAnimationFrame(tick);
-}
-requestAnimationFrame(tick);
-
-// ---- routing matrix
-const ins=['Mic','Game','Music'],outs=['Stream','Phones','Bus A'];
-const on={'0,0':1,'0,1':1,'1,0':1,'1,1':1,'2,0':1,'2,1':1,'2,2':1};
-const mx=document.getElementById('mx'),ro=document.getElementById('readout');
-function render(){
-  mx.innerHTML='<thead><tr><th></th>'+outs.map(o=>`<th scope="col">${o}</th>`).join('')+'</tr></thead><tbody>'+
-   ins.map((n,r)=>`<tr><th scope="row">${n}</th>`+outs.map((o,c)=>{const k=r+','+c,p=!!on[k];
-    return `<td><button class="lit" data-k="${k}" aria-pressed="${p}" aria-label="${n} to ${o}">${p?'0.0':''}</button></td>`}).join('')+'</tr>').join('')+'</tbody>';
-  ro.innerHTML=ins.map((n,r)=>{const t=outs.filter((o,c)=>on[r+','+c]);return t.length?`<em>${n}</em> goes to ${t.join(', ')}`:`<em>${n}</em> is not routed`}).join('<br>');
-}
-mx.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on[k]?delete on[k]:on[k]=1;render();mx.querySelector(`[data-k="${k}"]`).focus()});
-render();
 </script>
+<script src="app.js"></script>
+
 </body>
 </html>
