@@ -82,32 +82,37 @@
   /* ---------- Mixer ---------- */
   let meters = [];
   const scaleDb = [12, 0, -10, -20, -40, -60];
+  const mapText = s => s.kind === 'out' ? s.map + ' · out ' + s.from : s.map === 'Mono' ? 'Mono · in 1' : 'Stereo · in 1/2';
   function stripHtml(s) {
     const slots = s.v.map((x, i) => `<div class="slot${x.vst ? '' : ' bi'}${x.byp ? ' byp' : ''}" data-sid="${s.id}" data-i="${i}" tabindex="0" role="button" title="Click to bypass, right-click to remove">${esc(x.n)}</div>`).join('');
     const knobs = s.kind === 'out' ? '' : `<div class="knobs">${knobHtml('Trim', s.trim, 'trim:' + s.id, `var(${s.k})`)}${knobHtml('Pan', s.pan, 'pan:' + s.id, `var(${s.k})`)}</div>`;
     const sc = scaleDb.map(d => `<span style="top:calc((100% - 25px) * ${1 - dBtoF(d)} + 7.5px)">${d}</span>`).join('');
     return `<div class="strip ${s.kind}${['busA','phones','disc','music'].includes(s.id) ? ' x' : ''}" data-sid="${s.id}" style="--k:var(${s.k});--on-k:${['--green', '--amber', '--cyan', '--blue', '--pink', '--orange'].includes(s.k) ? 'var(--on-green)' : '#000'}">
-      <div class="sh"><b>${s.n}</b><i>${s.kind}</i></div><div class="dev">${esc(s.d)}</div>${knobs}
+      <div class="sh"><span class="grip" aria-hidden="true">⠿</span><b>${s.n}</b><i>${s.kind}</i></div><div class="dev" role="button" tabindex="0" data-dev="${s.id}" title="Choose device">${esc(s.d)}</div>${s.kind === 'bus' ? '' : `<div class="mapchip" role="button" tabindex="0" data-map="${s.id}" title="Switch mono or stereo">${mapText(s)}</div>`}${knobs}
       <div class="rack">VST RACK</div>${slots}<div class="slot add" data-sid="${s.id}" tabindex="0" role="button">+ Add VST3</div>
       <div class="fm"><div class="scale">${sc}</div><div class="ft" tabindex="0" role="slider" aria-label="${s.n} fader" aria-valuemin="-60" aria-valuemax="12" aria-valuenow="${s.db}" data-sid="${s.id}"><div class="fill"></div><div class="cap"></div></div><div class="mt"><div><u></u><s></s></div><div><u></u><s></s></div></div></div>
-      <div class="dbv"></div><div class="ms"><span class="m" role="button" tabindex="0" data-sid="${s.id}">Mute</span><span class="s" role="button" tabindex="0" data-sid="${s.id}"${s.kind === 'in' ? '' : ' hidden'}>Solo</span></div></div>`;
+      <div class="dbv"></div><div class="ms"><span class="m" role="button" tabindex="0" data-sid="${s.id}">Mute</span><span class="s" role="button" tabindex="0" data-sid="${s.id}"${s.kind === 'in' ? '' : ' hidden'}>Solo</span>${s.kind === 'bus' ? '' : `<span class="rc" role="button" tabindex="0" data-sid="${s.id}">Rec</span>`}</div></div>`;
   }
   function renderMixer() {
     vEl.className = 'view desk';
     const parts = S.map((s, i) => (s.id === 'stream' ? '<div class="gap"></div>' : '') + stripHtml(s));
     vEl.innerHTML = parts.join('');
-    meters = [];
-    S.forEach(s => { const el = $(`.strip[data-sid=${s.id}]`, vEl); s.el = el; updStrip(s); $$('.mt div', el).forEach(m => meters.push({ s, u: $('u', m), h: $('s', m), hold: 0, ph: Math.random() * 9 })); });
+    hook(S, vEl);
   }
+  function hook(list, root) {
+    meters = [];
+    list.forEach(s => { const el = $(`.strip[data-sid=${s.id}]`, root); s.el = el; updStrip(s); $$('.mt div', el).forEach(m => meters.push({ s, u: $('u', m), h: $('s', m), hold: 0, ph: Math.random() * 9 })); });
+  }
+  const stripsView = () => view === 'mixer' || view === 'io';
   function updStrip(s) {
-    const el = s.el || $(`.strip[data-sid=${s.id}]`, vEl); if (!el) return;
+    const el = s.el; if (!el || !el.isConnected) return;
     const f = dBtoF(s.db), inset = 6;
     const ft = $('.ft', el), h = ft.clientHeight || 280, usable = h - inset * 2 - 13;
     $('.cap', el).style.top = (inset + (1 - f) * usable) + 'px';
     $('.fill', el).style.height = (f * usable + 6) + 'px';
     ft.setAttribute('aria-valuenow', s.db); ft.setAttribute('aria-valuetext', fmtDb(s.db));
     $('.dbv', el).textContent = fmtDb(s.db);
-    $('.m', el).classList.toggle('on', s.mute); $('.s', el).classList.toggle('on', s.solo);
+    $('.m', el).classList.toggle('on', s.mute); $('.s', el).classList.toggle('on', s.solo); const rc = $('.rc', el); if (rc) rc.classList.toggle('on', s.arm); const mc = $('.mapchip', el); if (mc) mc.textContent = mapText(s); $('.dev', el).textContent = s.d;
     $$('.slot:not(.add)', el).forEach((n, i) => n.classList.toggle('byp', !!s.v[i].byp));
   }
   /* strip levels, in dB, from the routing, mutes and solos */
@@ -122,7 +127,7 @@
     return L;
   }
   function tick(t) {
-    if (view === 'mixer' || view === 'racks') {
+    if (view === 'mixer' || view === 'io') {
       const L = levels(t);
       meters.forEach(m => {
         const db = L[m.s.id] - (m.ph % 2 > 1 ? 1.2 : 0), p = clamp((db + 60) / 72 * 100, 2, 99);
@@ -176,15 +181,10 @@
   function renderIO() {
     vEl.className = 'view io';
     const kinds = { in: INS, bus: [byId.busA], out: OUTS }, rows = kinds[ioTab];
-    const tabs = ['in', 'out', 'bus'].map(k => `<button class="sub${k === ioTab ? ' on' : ''}" data-io="${k}">${{ in: 'Inputs', out: 'Outputs', bus: 'Buses' }[k]}</button>`).join('');
-    const body = rows.map(s => {
-      if (s.kind === 'bus') return `<div class="iorow" style="--k:var(${s.k})"><i></i><b>${s.n}</b><span class="hint">Aux buses have no device. They mix the channels you send to them.</span></div>`;
-      const dv = DEVICES[s.kind].map(d => `<option${d === s.d ? ' selected' : ''}>${esc(d)}</option>`).join('');
-      const extra = s.kind === 'out' ? `<label>From <select data-from="${s.id}">${['1/2', '3/4', '5/6'].map(x => `<option${x === s.from ? ' selected' : ''}>${x}</option>`).join('')}</select></label>` : `<label>Layout <select data-map="${s.id}">${['Mono', 'Stereo'].map(x => `<option${x === s.map ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
-      return `<div class="iorow" style="--k:var(${s.k})"><i></i><b>${s.n}</b><label>Device <select data-dev="${s.id}">${dv}</select></label>${extra}<span class="tag">${s.d === 'None - silent' ? 'silent' : (asio && s.kind === 'out' ? 'ASIO' : 'WASAPI')}</span></div>`;
-    }).join('');
-    vEl.innerHTML = `<div class="subtabs">${tabs}</div>${body}`;
-    meters = [];
+    const names = { in: 'Inputs', out: 'Outputs', bus: 'Buses' }, add = { in: '+ Ch', out: '+ Out', bus: '+ Bus' };
+    const tabs = ['in', 'out', 'bus'].map(k => `<button class="subtab${k === ioTab ? ' on' : ''}" data-io="${k}">${names[k]}</button>`).join('');
+    vEl.innerHTML = `<div class="subtabs">${tabs}</div><div class="addrow2"><button data-add>${add[ioTab]}</button></div><div class="lane">${names[ioTab]}</div><div class="iostrips">${rows.map(stripHtml).join('')}</div><p class="hint foot">System loopback (WASAPI) is capture-only and never owns the clock. It captures the Windows default multimedia output, so playback sent to another endpoint can read silence.</p>`;
+    hook(rows, vEl);
   }
 
   /* ---------- Saves ---------- */
@@ -237,7 +237,7 @@
     view = v; $$('.bar .tab[data-v]').forEach(t => { const on = t.dataset.v === v; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     closeMenu(); views[v](); $('#addrow').style.display = v === 'mixer' ? '' : 'none';
     win.classList.toggle('is-mixer', v === 'mixer');
-    requestAnimationFrame(() => { if (v === 'mixer') S.forEach(updStrip); if (v === 'racks') paintHFader(byId[sel]); });
+    requestAnimationFrame(() => { if (v === 'mixer' || v === 'io') S.forEach(updStrip); if (v === 'racks') paintHFader(byId[sel]); });
     if (still) tick(performance.now());
   }
 
@@ -254,10 +254,19 @@
     m.style.left = clamp(a.left - w.left, 6, w.width - 210) + 'px'; m.style.top = clamp(a.bottom - w.top + 4, 40, w.height - m.offsetHeight - 6) + 'px';
     $('button', m).focus();
   }
+  function openDeviceMenu(anchor, sid) {
+    closeMenu(); const s = byId[sid];
+    if (s.kind === 'bus') { toast('Aux buses have no device. They mix the channels you send to them.'); return; }
+    const m = document.createElement('div'); m.className = 'pmenu'; m.setAttribute('role', 'menu'); m.dataset.sid = sid;
+    m.innerHTML = `<div class="mh">${s.kind === 'in' ? 'INPUT DEVICE' : 'OUTPUT DEVICE'}</div>` + DEVICES[s.kind].map(d => `<button role="menuitem" data-setdev="${esc(d)}"${d === s.d ? ' class="cur"' : ''}>${esc(d)}</button>`).join('');
+    win.appendChild(m); menuEl = m;
+    const a = anchor.getBoundingClientRect(), w = win.getBoundingClientRect();
+    m.style.left = clamp(a.left - w.left, 6, w.width - 210) + 'px'; m.style.top = clamp(a.bottom - w.top + 4, 40, w.height - m.offsetHeight - 6) + 'px'; $('button', m).focus();
+  }
   function addSlot(sid, name, vst) {
     const s = byId[sid]; if (s.v.length >= 6) { toast('This demo holds six slots per strip. The app allows 64.'); return; }
     s.v.push(slot(name, vst)); selSlot = s.v.length - 1; mark(); closeMenu();
-    if (view === 'mixer') { const el = s.el, rep = document.createElement('div'); rep.innerHTML = stripHtml(s); const nu = rep.firstElementChild; el.replaceWith(nu); s.el = nu; meters = meters.filter(m => m.s !== s); $$('.mt div', nu).forEach(mm => meters.push({ s, u: $('u', mm), h: $('s', mm), hold: 0, ph: Math.random() * 9 })); updStrip(s); }
+    if (stripsView()) { const el = s.el, rep = document.createElement('div'); rep.innerHTML = stripHtml(s); const nu = rep.firstElementChild; el.replaceWith(nu); s.el = nu; meters = meters.filter(m => m.s !== s); $$('.mt div', nu).forEach(mm => meters.push({ s, u: $('u', mm), h: $('s', mm), hold: 0, ph: Math.random() * 9 })); updStrip(s); }
     else views[view]();
     toast(name + ' added to ' + s.n);
   }
@@ -301,8 +310,12 @@
   vEl.addEventListener('click', e => {
     const t = e.target;
     let el;
-    if ((el = t.closest('.ms .m'))) { const s = byId[el.dataset.sid]; s.mute = !s.mute; mark(); view === 'mixer' ? updStrip(s) : el.classList.toggle('on', s.mute); return; }
-    if ((el = t.closest('.ms .s'))) { const s = byId[el.dataset.sid]; s.solo = !s.solo; mark(); view === 'mixer' ? updStrip(s) : el.classList.toggle('on', s.solo); return; }
+    if (t.closest('button[data-add]')) { toast('The full app adds channels, buses and outputs here. This demo keeps a fixed rig.'); return; }
+    if ((el = t.closest('.ms .m'))) { const s = byId[el.dataset.sid]; s.mute = !s.mute; mark(); stripsView() ? updStrip(s) : el.classList.toggle('on', s.mute); return; }
+    if ((el = t.closest('.ms .s'))) { const s = byId[el.dataset.sid]; s.solo = !s.solo; mark(); stripsView() ? updStrip(s) : el.classList.toggle('on', s.solo); return; }
+    if ((el = t.closest('.ms .rc'))) { const s = byId[el.dataset.sid]; s.arm = !s.arm; updStrip(s); toast(s.n + (s.arm ? ' armed for recording' : ' disarmed')); return; }
+    if ((el = t.closest('.mapchip'))) { const s = byId[el.dataset.map]; if (s.kind === 'out') s.from = s.from === '1/2' ? '3/4' : '1/2'; else s.map = s.map === 'Mono' ? 'Stereo' : 'Mono'; mark(); updStrip(s); return; }
+    if ((el = t.closest('.dev'))) { openDeviceMenu(el, el.dataset.dev); return; }
     if ((el = t.closest('.slot.add'))) { openMenu(el, el.dataset.sid); return; }
     if ((el = t.closest('.slot'))) { const s = byId[el.dataset.sid], x = s.v[+el.dataset.i]; x.byp = !x.byp; mark(); updStrip(s); toast(x.n + (x.byp ? ' bypassed' : ' active')); return; }
     if ((el = t.closest('[data-pick]'))) { sel = el.dataset.pick; selSlot = 0; renderRacks(); return; }
@@ -326,10 +339,7 @@
   });
   vEl.addEventListener('change', e => {
     const t = e.target;
-    if (t.dataset.dev) { const s = byId[t.dataset.dev]; s.d = t.value; mark(); renderIO(); toast(s.n + ': ' + t.value); }
-    else if (t.dataset.map) { byId[t.dataset.map].map = t.value; mark(); }
-    else if (t.dataset.from) { byId[t.dataset.from].from = t.value; mark(); }
-    else if (t.dataset.arm) byId[t.dataset.arm].arm = t.checked;
+    if (t.dataset.arm) byId[t.dataset.arm].arm = t.checked;
     else if (t.dataset.opt) opts[t.dataset.opt] = t.checked;
     else if (t.id === 'bufsel') { pendBuf = +t.value; renderSettings(); }
   });
@@ -351,15 +361,16 @@
   }
   function snapshot() { const n = 'Snapshot ' + snaps.length; if (snaps.length >= 32) { toast('A save holds 32 snapshots.'); return; } snaps.push({ n, st: capture() }); scene = snaps.length - 1; syncScenes(); if (view === 'saves') renderSaves(); toast(n + ' captured'); }
   document.addEventListener('click', e => {
-    const b = e.target.closest('.pmenu button'); if (b) { const sid = menuEl.dataset.sid; b.dataset.addfx ? addSlot(sid, b.dataset.addfx, false) : addSlot(sid, b.dataset.addvst, true); return; }
-    if (menuEl && !e.target.closest('.pmenu') && !e.target.closest('.slot.add, .card.add')) closeMenu();
+    const b = e.target.closest('.pmenu button'); if (b && b.dataset.setdev) { const s = byId[menuEl.dataset.sid]; s.d = b.dataset.setdev; mark(); closeMenu(); updStrip(s); toast(s.n + ': ' + s.d); return; }
+    if (b) { const sid = menuEl.dataset.sid; b.dataset.addfx ? addSlot(sid, b.dataset.addfx, false) : addSlot(sid, b.dataset.addvst, true); return; }
+    if (menuEl && !e.target.closest('.pmenu') && !e.target.closest('.slot.add, .card.add, .dev')) closeMenu();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
   $('#snapbtn').addEventListener('click', snapshot);
   $('#save').addEventListener('click', () => { dirty = false; $('#save').textContent = 'Save'; toast('Saved “' + saves[activeSave].n + '”'); });
   $('#scenes').addEventListener('change', e => { scene = +e.target.value; recall(snaps[scene].st); if (view === 'mixer') renderMixer(); else views[view](); drawMatrix(); toast('Recalled ' + snaps[scene].n); });
   $('#menubtn').addEventListener('click', () => toast('Menu: Save As, Load, Undo Last Load, Open Scenes Folder, Reset to Defaults'));
-  $$('#addrow [data-add]').forEach(b => b.addEventListener('click', () => toast('The full app adds channels, buses and outputs here. This demo keeps a fixed rig.')));
+  $$('#appwin [data-add]').forEach(b => b.addEventListener('click', () => toast('The full app adds channels, buses and outputs here. This demo keeps a fixed rig.')));
 
   /* ---------- routing matrix (page section, shares R) ---------- */
   const mx = $('#mx'), ro = $('#readout');
@@ -374,6 +385,6 @@
 
   /* ---------- boot ---------- */
   status(); syncScenes(); go('mixer'); drawMatrix();
-  window.addEventListener('resize', () => { if (view === 'mixer') S.forEach(updStrip); });
+  window.addEventListener('resize', () => { if (stripsView()) S.forEach(updStrip); });
   requestAnimationFrame(tick);
 })();
