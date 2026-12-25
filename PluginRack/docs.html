@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PluginRack documentation</title>
+<meta name="claude:search" content="User documentation and build guide for PluginRack, a Windows VST3 audio mixer. Covers the quick start, the seven views, routing, plugins, built-in effects, latency tuning, saves, recording, troubleshooting and building from source. Dark and light themes with a sticky table of contents.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+/* Tokens copied from the app's Theme.cpp (darkPalette / lightPalette). */
+:root,[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#171513;--panel:#201e1b;--strip:#272421;--control:#322e2a;--border:#46403a;--line:#5d554d;
+  --text:#ede8e0;--dim:#a8a095;--green:#a9d94a;--deep:#6f9630;--red:#f25a45;--amber:#f2ae32;--orange:#ea822e;
+  --cyan:#62c2c4;--blue:#74aade;--violet:#ad94e8;--pink:#e283b0;--on-green:#14200a;
+  --hi:rgba(255,255,255,.07);--lo:rgba(0,0,0,.25);
+}
+[data-theme=light]{
+  color-scheme:light;
+  --bg:#eeece8;--panel:#f8f7f4;--strip:#fffefb;--control:#e6e3dd;--border:#cbc6bd;--line:#746d62;
+  --text:#1c1915;--dim:#4f4940;--green:#3b6406;--deep:#325505;--red:#b3152f;--amber:#7d4b00;--orange:#984200;
+  --cyan:#065f6e;--blue:#025d8f;--violet:#6428cc;--pink:#ab175c;--on-green:#fff;
+  --hi:rgba(255,255,255,.7);--lo:rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --bg:#eeece8;--panel:#f8f7f4;--strip:#fffefb;--control:#e6e3dd;--border:#cbc6bd;--line:#746d62;
+    --text:#1c1915;--dim:#4f4940;--green:#3b6406;--deep:#325505;--red:#b3152f;--amber:#7d4b00;--orange:#984200;
+    --cyan:#065f6e;--blue:#025d8f;--violet:#6428cc;--pink:#ab175c;--on-green:#fff;
+    --hi:rgba(255,255,255,.7);--lo:rgba(0,0,0,.06);
+  }
+}
+:root{
+  --display:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Bahnschrift",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* lit control material, as in ConsoleLookAndFeel::fillLit */
+.lit{background:linear-gradient(var(--c1,var(--control)),var(--c2,var(--control)));background-blend-mode:normal;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo)}
+button{font:inherit;color:inherit}
+
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font:600 22px var(--display);text-decoration:none}
+.brand img{width:34px;height:34px}
+.logo-l{display:none}
+[data-theme=light] .logo-d{display:none}[data-theme=light] .logo-l{display:inline}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .logo-d{display:none}:root:not([data-theme]) .logo-l{display:inline}}
+.right{display:flex;align-items:center;gap:22px}
+nav a{margin-right:4px;margin-left:18px;text-decoration:none;color:var(--dim);font-size:15px}
+nav a:hover{color:var(--text)}
+.tt{display:flex;border:1px solid var(--border);border-radius:3px;overflow:hidden}
+.tt button{border:0;background:var(--control);padding:5px 12px;font-size:14px;cursor:pointer;color:var(--dim)}
+.tt button+button{border-left:1px solid var(--border)}
+.tt button[aria-pressed=true]{background:var(--green);color:var(--on-green);font-weight:600}
+
+.btn{display:inline-block;--c1:color-mix(in srgb,var(--green) 100%,#fff 14%);--c2:color-mix(in srgb,var(--green) 100%,#000 10%);color:var(--on-green);font:600 18px var(--display);letter-spacing:.02em;padding:13px 26px;border-radius:3px;text-decoration:none;border:1px solid var(--deep)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{--c1:var(--control);--c2:var(--control);color:var(--text);border-color:var(--border);margin-left:10px}
+
+/* hero */
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:end;padding:40px 0 44px}
+h1{font:600 clamp(46px,6.4vw,84px)/.95 var(--display);letter-spacing:-.015em;margin:0}
+h1 span{display:block;color:var(--green)}
+.lede{font-size:20px;margin:0 0 26px;max-width:38ch}
+.meta{margin:16px 0 0;color:var(--dim);font-size:14px}
+
+/* the app window */
+.app{border:1px solid var(--border);border-radius:6px;background:var(--bg);overflow:hidden;box-shadow:0 24px 60px -30px rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--border);font-size:14px}
+.bar b{font-weight:600;font-size:16px;margin-right:8px;display:flex;gap:7px;align-items:center}
+.bar b img{width:18px;height:18px}
+.tab{padding:4px 12px;border-radius:3px;border:1px solid var(--border);background:var(--control);font-size:13.5px}
+.tab.on{background:var(--green);color:var(--on-green);border-color:var(--deep);font-weight:600}
+.bar .sp{flex:1}
+.bar .st{font:11px var(--mono);color:var(--dim);white-space:nowrap}
+.bar .sv{color:var(--amber);border-color:var(--border)}
+.desk{display:flex;gap:8px;padding:8px;height:500px;align-items:stretch}
+.desk .gap{flex:1}
+.addrow{display:flex;gap:6px;padding:8px 8px 0}
+.addrow span{font-size:12px;padding:2px 8px;border:1px solid var(--border);border-radius:3px;background:var(--control)}
+.strip{width:118px;flex:none;display:flex;flex-direction:column;background:var(--strip);border:1px solid var(--border);border-radius:3px;padding:6px 7px 0;position:relative}
+.strip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--k)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.sh b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh i{font-style:normal;font:9px var(--mono);color:var(--k);border:1px solid var(--k);padding:0 3px;border-radius:2px}
+.dev{font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}
+.knobs{display:flex;justify-content:space-around;margin-bottom:6px}
+.knob{text-align:center;font-size:10px;color:var(--dim)}
+.knob svg{display:block;margin:0 auto 1px}
+.rack{font:600 9px var(--display);color:var(--violet);letter-spacing:.04em;margin:2px 0 3px}
+.slot{font-size:10.5px;line-height:1.25;padding:3px 5px;margin-bottom:3px;border:1px solid var(--violet);border-radius:2px;background:color-mix(in srgb,var(--violet) 13%,var(--strip));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.bi{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 13%,var(--strip))}
+.slot.add{border:1px dashed var(--line);background:none;color:var(--dim)}
+.fm{flex:1;display:flex;gap:4px;min-height:0;margin-top:5px}
+.scale{display:flex;flex-direction:column;justify-content:space-between;font:8px var(--mono);color:var(--dim);padding:6px 0;text-align:right;width:15px}
+.ft{width:26px;position:relative;flex:none}
+.ft::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:7px;border-radius:3.5px;background:var(--bg);border:1px solid var(--border)}
+.fill{position:absolute;left:13px;width:3px;bottom:6px;background:var(--k);border-radius:2px}
+.cap{position:absolute;left:1px;width:26px;height:13px;border-radius:2px;border:1px solid var(--line);--c1:color-mix(in srgb,var(--k) 55%,#fff 45%);--c2:var(--k)}
+.cap::after{content:"";position:absolute;left:3px;right:3px;top:5px;height:2px;background:rgba(0,0,0,.45)}
+.mt{display:flex;gap:2px;flex:none;padding:6px 0}
+.mt div{width:6px;background:var(--bg);border:1px solid var(--border);border-radius:1px;position:relative;overflow:hidden}
+.mt u{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(to top,var(--green),var(--amber))}
+.mt s{position:absolute;left:0;right:0;height:2px;background:var(--text);bottom:30%}
+.dbv{font:10px var(--mono);text-align:center;background:var(--control);border:1px solid var(--border);border-radius:2px;margin:5px 0 0;padding:1px 0}
+.ms{display:flex;gap:4px;margin:6px 0 7px}
+.ms span{flex:1;text-align:center;font-size:11px;padding:2px 0;border:1px solid var(--border);border-radius:3px;background:var(--control)}
+.ms span.on{background:var(--k);color:var(--on-k,#000);border-color:var(--k)}
+
+/* sections */
+section{padding:84px 0;border-top:1px solid var(--border)}
+h2{font:600 clamp(32px,4.2vw,52px)/1.02 var(--display);margin:0 0 16px;letter-spacing:-.01em;max-width:18ch}
+.sub{color:var(--dim);max-width:52ch;margin:0 0 40px;font-size:18px}
+.matrix-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.mx{table-layout:fixed;border-collapse:separate;border-spacing:6px;width:100%}
+.mx th{font:600 14px var(--display);color:var(--dim);text-align:left;padding:0 4px}
+.mx thead th{text-align:center}
+.mx tbody th{color:var(--text);white-space:nowrap;width:70px}
+.mx button{width:100%;height:56px;border-radius:3px;border:1px solid var(--border);font:13px var(--mono);cursor:pointer;color:var(--dim)}
+.mx button:hover{border-color:var(--dim)}
+.mx button[aria-pressed=true]{--c1:color-mix(in srgb,var(--green) 100%,#fff 14%);--c2:color-mix(in srgb,var(--green) 100%,#000 10%);border-color:var(--deep);color:var(--on-green);font-weight:700}
+.readout{margin-top:16px;min-height:3.2em;font:15px var(--mono);color:var(--dim)}
+.readout em{font-style:normal;color:var(--green);font-weight:600}
+.rows{border-top:1px solid var(--border)}
+.row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:40px;padding:28px 0;border-bottom:1px solid var(--border)}
+.row h3{font:600 26px/1.15 var(--display);margin:0}
+.row p{margin:0;color:var(--dim);max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13.5px;border:1px solid var(--orange);background:color-mix(in srgb,var(--orange) 12%,var(--bg));border-radius:2px;padding:2px 10px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;counter-reset:s}
+ol.steps li{counter-increment:s;border-top:3px solid var(--green);padding-top:14px;color:var(--dim);font-size:15.5px}
+ol.steps li::before{content:counter(s);display:block;font:600 34px var(--display);color:var(--text);margin-bottom:4px}
+ol.steps b{display:block;color:var(--text);font:600 19px var(--display);margin-bottom:4px}
+footer{border-top:1px solid var(--border);padding:30px 0 50px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:900px){
+  .intro,.matrix-wrap,.row{grid-template-columns:1fr;gap:28px}.row{gap:10px}
+  ol.steps{grid-template-columns:1fr 1fr}
+  nav{display:none}
+  .btn.ghost{margin:12px 0 0}
+  .desk{overflow:hidden}.strip.x{display:none}.bar .st{display:none}
+}
+@media (max-width:900px){.strip{width:auto;flex:1;min-width:0}.desk .gap{display:none}.knobs{display:none}}
+@media (max-width:520px){ol.steps{grid-template-columns:1fr}.tt button{padding:5px 8px;font-size:13px}.bar .tab:nth-of-type(n+4):not(.on){display:none}.bar .sv,.bar .st{display:none}.desk{height:440px}}
+
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;padding:24px 0 80px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:15px;border-right:1px solid var(--border);padding-right:18px}
+.toc b{display:block;font:600 14px var(--display);color:var(--dim);margin:18px 0 6px}
+.toc b:first-child{margin-top:0}
+.toc a{display:block;text-decoration:none;color:var(--dim);padding:3px 0}
+.toc a:hover,.toc a.cur{color:var(--green)}
+.toc a.cur{font-weight:600}
+main.doc{min-width:0;max-width:78ch}
+main.doc h1{font-size:clamp(40px,5vw,60px);line-height:1;margin:0 0 14px}
+main.doc .lead{font-size:19px;color:var(--dim);margin:0 0 20px}
+main.doc h2{font:600 clamp(28px,3.4vw,38px)/1.1 var(--display);max-width:none;margin:64px 0 14px;padding-top:26px;border-top:1px solid var(--border);scroll-margin-top:16px}
+main.doc h3{font:600 22px/1.2 var(--display);margin:34px 0 8px;scroll-margin-top:16px}
+main.doc p,main.doc li{max-width:72ch}
+main.doc ul{padding-left:22px}main.doc li{margin:5px 0}
+main.doc code{font:14px var(--mono);background:var(--control);border:1px solid var(--border);border-radius:2px;padding:1px 5px}
+pre{background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:14px 16px;overflow:auto;font:13.5px/1.5 var(--mono);margin:14px 0}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+kbd,.ui{font-weight:600}
+.ui{color:var(--text)}
+table.t{width:100%;border-collapse:collapse;margin:16px 0;font-size:15.5px}
+table.t th,table.t td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--border)}
+table.t th{font:600 15px var(--display);color:var(--dim)}
+table.t td:first-child{white-space:nowrap;font-weight:600;padding-right:22px}
+table.t.wrap td:first-child{white-space:normal;min-width:170px}
+.note{border-left:3px solid var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--bg));padding:10px 16px;margin:18px 0;border-radius:0 3px 3px 0}
+.note.safe{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 10%,var(--bg))}
+.pill{display:inline-block;border:1px solid var(--orange);background:color-mix(in srgb,var(--orange) 12%,var(--bg));padding:0 8px;border-radius:2px;font-size:14px}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:16px}.toc{position:static;max-height:none;border:0;padding:0;columns:2}.toc b{break-after:avoid}table.t td:first-child{white-space:normal}table.t{display:block;overflow-x:auto}.layout>*{min-width:0}main.doc code{overflow-wrap:anywhere}}
+</style>
+<script>try{var t=localStorage.getItem('pr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><img class="logo-d" src="logo.svg" alt=""><img class="logo-l" src="logo-light.svg" alt="">PluginRack</a>
+    <div class="right">
+      <nav><a href="../index.html">PixelAxolotl</a><a href="index.html">Home</a><a href="docs.html" aria-current="page" style="color:var(--text)">Docs</a><a href="https://github.com/PixelAxolotl/PluginRack">GitHub</a></nav>
+      <div class="tt" role="group" aria-label="Color theme"><button data-t="system">System</button><button data-t="dark">Dark</button><button data-t="light">Light</button></div>
+    </div>
+  </header>
+  <div class="layout">
+  <aside class="toc" aria-label="On this page">
+    <b>Get started</b><a href="#quick-start">Quick start</a><a href="#views">The seven views</a>
+    <b>Using PluginRack</b><a href="#routing">Channels, buses and routing</a><a href="#vst3">VST3 plugins and isolation</a><a href="#effects">Built-in effects</a><a href="#sidechain">Side-chaining</a><a href="#devices">Devices, loopback and cables</a><a href="#latency">Latency and ASIO</a><a href="#saves">Saves and snapshots</a><a href="#recording">Recording and playback</a><a href="#tips">Tips and shortcuts</a>
+    <b>Help</b><a href="#troubleshooting">Troubleshooting</a><a href="#data">Data folders and command line</a>
+    <b>Developers</b><a href="#build">Building from source</a><a href="#tests">Running tests</a><a href="#layout">Project layout</a>
+    <b>About</b><a href="#license">License</a>
+  </aside>
+  <main class="doc">
+    <h1>Documentation</h1>
+    <p class="lead">Everything about running PluginRack on Windows 10 or 11, and building it from source. It is early development software, so saved setups and features are still evolving.</p>
+    <div class="note safe"><b>Plugin safety.</b> VST3 scanning, audio processing and plugin editors run in separate isolated processes by default. A plugin that misbehaves drops its slot to dry audio instead of taking down your session. Still, only load plugins from publishers you trust.</div>
+
+    <h2 id="quick-start">Quick start</h2>
+    <ol>
+      <li><b>Launch <code>PluginRack.exe</code>.</b> The window opens right away while audio devices start in the background. The top bar shows <code>Starting audio...</code> until they are ready. Only one copy runs at a time: opening it again brings the existing window to the front.</li>
+      <li><b>Pick your devices.</b> In <span class="ui">Mixer</span> or <span class="ui">I/O</span>, click a strip's device label to choose a microphone, interface, or speaker. To capture what Windows is playing, choose <span class="ui">System loopback (WASAPI)</span> on an input.</li>
+      <li><b>Add effects and plugins.</b> Open <span class="ui">Racks</span> (or double-click a strip) and click an empty slot to load a built-in effect or any installed VST3. Click a loaded card to edit it, right-click to bypass or remove it, and drag its six-dot handle to reorder.</li>
+      <li><b>Route inputs to outputs.</b> Use the send chips in the Output / Bus column of <span class="ui">Racks</span>, or drag cables in <span class="ui">Patches</span>.</li>
+      <li><b>Save.</b> Click <span class="ui">Save</span> in the top bar. Use <span class="ui">Snapshot</span> to store alternate mixes inside the same save.</li>
+    </ol>
+    <p>To send processed audio to OBS, Discord or another app, set a third-party virtual cable such as VB-CABLE as an output strip, then choose that cable's matching recording device in the other app.</p>
+
+    <h2 id="views">The seven views</h2>
+    <p>The top toolbar switches views. It also holds <span class="ui">Snapshot</span>, the <span class="ui">Scenes</span> selector, <span class="ui">Save</span>, <span class="ui">Menu</span> (Save As, Load, Undo Last Load, Open Scenes Folder, Reset to Defaults), the clock and latency readout, and the audio error indicator (<code>!</code>).</p>
+    <table class="t wrap"><thead><tr><th>View</th><th>What it is for</th></tr></thead><tbody>
+      <tr><td>Racks</td><td>One channel, bus or output at a time, in four columns: strip controls (name, device, input mapping, trim, pan, fader, meter, mute/solo); the insert chain of up to 64 VST3 slots with live thumbnails; the docked editor bay with the Side chain bar; and the send chips plus the <span class="ui">TOUCH SLIDE</span> bar, which tracks the knob you touched last.</td></tr>
+      <tr><td>Mixer</td><td>All inputs, aux buses and outputs side by side with <code>+ Ch</code>, <code>+ Bus</code> and <code>+ Out</code> buttons, faders, meters and mute/solo. Drag a strip's six-dot grip to reorder. Double-click a strip to open it in Racks. Sends are not shown here: set them in Racks or Patches.</td></tr>
+      <tr><td>Patches</td><td>A signal-flow canvas with inputs on the left, buses in the middle and outputs on the right. Dashed cables are active sends. Click a node to isolate its connections, and click an input to expand its tap points (the input, each effect or plugin in its chain, and the output). Drag from a socket to a bus or output to connect, and right-click a cable to remove it.</td></tr>
+      <tr><td>I/O</td><td>The same strips split into Inputs, Outputs and Buses tabs, for patching large rigs one side at a time. On Outputs, <span class="ui">From</span> picks which device channels a stereo pair starts on, such as 3/4 instead of 1/2.</td></tr>
+      <tr><td>Saves</td><td>Manage named saves: rename (<kbd>F2</kbd>), delete (<kbd>Delete</kbd>), load (<kbd>Return</kbd>), set the startup default (<span class="ui">DEF</span>), and manage the snapshots inside the active save.</td></tr>
+      <tr><td>Record</td><td>Arm channels and outputs, record a take, watch live levels, and browse past takes.</td></tr>
+      <tr><td>Settings</td><td>Audio status, buffer sizes, round-trip latency, latency tuning, Force ASIO, meter modes, fault quarantine, and device reload.</td></tr>
+    </tbody></table>
+
+    <h2 id="routing">Channels, buses and routing</h2>
+    <ul>
+      <li><b>Limits:</b> 64 input channels, 32 outputs, 16 aux buses, 1,024 channel-to-output routes, 1,024 bus sends and 512 bus-to-output routes.</li>
+      <li><b>Channel strips</b> have input trim (−12 to +12 dB), a gain fader (−60 to +12 dB), pan, mute, solo, peak and RMS or LUFS metering, and a <code>MONO</code> or <code>ST</code> layout. Mono inputs are upmixed to stereo.</li>
+      <li><b>Many-to-many sends.</b> Every channel can feed any output or aux bus with its own level. The last remaining channel cannot be removed, because an empty scene is invalid.</li>
+      <li><b>Input mapping.</b> Click a strip's input chip to change its physical channels or switch between <code>MONO</code> and <code>ST</code>. The split button turns a multi-channel input into separate mono strips.</li>
+      <li><b>Rename and color.</b> Right-click a strip header.</li>
+      <li><b>Solo modes.</b> By default solo is solo-in-place. In <span class="ui">Menu</span>, <span class="ui">Solo mode</span> switches to <span class="ui">Listen (PFL)</span> or <span class="ui">Listen (AFL)</span>, and <span class="ui">Monitor output</span> picks one output to carry the soloed channels without muting anything else. Without a monitor output, Listen falls back to solo-in-place.</li>
+    </ul>
+
+    <h2 id="vst3">VST3 plugins and isolation</h2>
+    <h3>How plugins run</h3>
+    <ul>
+      <li><b>Child-process audio.</b> Each VST3 insert renders in a restricted child process. If its audio callback crashes or stalls, that slot falls back to dry audio and reports the error while everything else keeps playing.</li>
+      <li><b>Isolated editors.</b> Selecting a channel pre-warms the editors of its plugins (at most 8 warm hosts per channel), so clicking a card usually docks the editor at once. An editor that hangs at startup (5 s) or stops answering (2 s) is terminated and the bay shows the error without touching audio.</li>
+      <li><b>Hidden editors.</b> By default only the docked editor receives live audio, so hidden editors hold their last frame. Turn on <span class="ui">Keep hidden plugin editors running</span> in Settings to keep their meters and clocks moving. It costs each plugin's memory (roughly 90 MB per plugin in a five-plugin test).</li>
+      <li><b>Latency changes.</b> If a plugin changes its reported latency mid-session, PluginRack detects it within about 250 ms and realigns without reloading.</li>
+    </ul>
+    <h3>The slot menu</h3>
+    <p>Click an empty insert slot to open <span class="ui">ADD PLUGIN</span>. It lists the <span class="ui">Built-In effects</span>, then your VST3 plugins grouped by vendor, plus <span class="ui">Add plugin folder...</span>, <span class="ui">Rescan plugin folders</span> and <span class="ui">Browse...</span> for a <code>.vst3</code> file. Saving and reloading restores the exact plugin chosen from a multi-plugin bundle. Rack cards show each plugin's reported latency.</p>
+
+    <h2 id="effects">Built-in effects</h2>
+    <p>Add these on any channel, bus or output, and reorder them alongside VST3 plugins.</p>
+    <table class="t wrap"><thead><tr><th>Effect</th><th>What it does</th></tr></thead><tbody>
+      <tr><td>EQ</td><td>Six-band parametric with 12, 24 or 48 dB/oct high and low-pass slopes, a live spectrum, and a post-EQ delay.</td></tr>
+      <tr><td>Comp/Gate</td><td>Compressor and noise gate in one panel with separate enable switches. Gate: threshold, range, attack, release, hold, hysteresis, detector high-pass. Compressor: input, output makeup, threshold, ratio, knee, attack, release, RMS detector, mix. The gate starts bypassed.</td></tr>
+      <tr><td>Multiband Comp</td><td>Per-band frequency, Q, threshold, range, attack, release, hold, solo and mute, with add and remove band, auto makeup, lookahead and dry/wet.</td></tr>
+      <tr><td>De-esser</td><td>Split or Wide mode, frequency, Q, threshold, range, attack, release, presets, and a live spectrum and gain-reduction trace.</td></tr>
+      <tr><td>Limiter</td><td>True-peak limiter with input gain, ceiling, lookahead, release and a live history graph.</td></tr>
+      <tr><td>Feedback Suppressor</td><td>Automatic narrow-notch feedback hunter with live in/out meters and an RTA trace.</td></tr>
+      <tr><td>Spectral Denoiser</td><td>FFT noise reduction at 512, 1024, 2048 or 4096 samples.</td></tr>
+      <tr><td>Delay</td><td>Stereo delay, 1 to 2000 ms, feedback up to 95% with low and high cut, ping-pong and mix. No added latency.</td></tr>
+      <tr><td>Reverb</td><td>Small algorithmic stereo reverb: size, damping, pre-delay (0 to 200 ms), width and mix. No added latency.</td></tr>
+      <tr><td>Saturation</td><td>Soft Clip, Tube and Tape curves with drive, tone, mix, output and Off, 2x or 4x oversampling. Oversampling adds 32 samples of latency at 2x and 48 at 4x, and the dry side is delayed to match.</td></tr>
+    </tbody></table>
+    <p><b>Presets.</b> Every built-in editor has a preset button. It lists factory presets (starting with <span class="ui">Default</span>) and your own. <span class="ui">Save current as preset...</span> stores the settings under a name. The button shows <span class="ui">Custom</span> once any control differs. Choosing a preset never changes the effect's bypass state, and presets are not stored in saves, only the values they set. Your presets live in <code>%APPDATA%\PluginRack\presets\&lt;effect&gt;\</code>.</p>
+
+    <h2 id="sidechain">Side-chaining and aux buses</h2>
+    <p>Focus a VST3 insert in Racks and the <span class="ui">Side chain</span> bar appears above the editor bay.</p>
+    <ul>
+      <li><b>Source type:</b> None, Channel, Output or Bus, then the specific strip.</li>
+      <li><b>Tap point:</b> <span class="ui">Pre-insert</span> reads the source at the start of the block. <span class="ui">Post-fader</span> reads its processed output from the previous block, which adds one block of key delay so timing never depends on strip order.</li>
+      <li><b>Trim and Key:</b> key gain from −60 to +12 dB with a live peak readout, so a quiet or mis-tapped key is easy to spot.</li>
+      <li><b>+ Bus and Sources:</b> create a dedicated aux bus from the bar and choose which channels feed it. Buses also show in Mixer, I/O and Patches and are saved with the scene.</li>
+    </ul>
+
+    <h2 id="devices">Devices, loopback and virtual cables</h2>
+    <ul>
+      <li><b>Device menus</b> list System Default, <span class="ui">None - silent</span>, and every WASAPI and ASIO device. Strips are tagged <code>ASIO</code>, <code>WASAPI</code>, <code>WASAPI LL</code> or <code>WASAPI excl</code>.</li>
+      <li><b>Clock.</b> The first live output strip, left to right, owns the engine clock. Its sample rate drives everything, and it shows a blue status dot (red on error). Reordering outputs only moves the clock after you click <span class="ui">Reload All Audio Devices</span>. Other devices can use different buffer sizes.</li>
+      <li><b>System loopback (WASAPI)</b> captures what the Windows default playback device plays, with no cable. It is capture-only, limited to one at a time, and hears nothing sent directly to another endpoint such as a virtual cable.</li>
+      <li><b>Virtual cables.</b> PluginRack installs no driver of its own. Use a third-party cable such as VB-CABLE as an output strip and capture from its paired input in the other app.</li>
+      <li><b>Clock failover.</b> If the clock output disappears, the engine promotes the next live output at the same rate, or an internal clock, so the rest keeps playing. When the original device returns (if you picked it by name, not System Default) it reclaims the clock automatically.</li>
+      <li><b>Windows format restore.</b> Opening a shared-mode endpoint at the engine's rate can change that endpoint's default format in Windows. PluginRack records the original and restores it on clean exit, or at the next launch after a crash.</li>
+    </ul>
+
+    <h2 id="latency">Latency, ASIO and measurement</h2>
+    <p>Buffer and tuning changes in Settings are staged: nothing restarts until you click <span class="ui">Apply</span>, and <span class="ui">Revert</span> discards them.</p>
+    <ul>
+      <li><b>Buffers.</b> <span class="ui">Auto</span> asks for the smallest buffer each output offers. Shared WASAPI typically runs about 10 to 20 ms per direction; smaller needs Exclusive WASAPI or ASIO.</li>
+      <li><b>Find low-latency setting</b> steps the buffer down one size at a time (about 45 s of listening each) and goes back to your starting size at the first glitch or refused size.</li>
+      <li><b>Latency budget</b> breaks predicted latency into input device, capture read delay, plugin chain, clock FIFO, output device and output buffer, compares it with the measured round trip, and shows <span class="ui">Render p99</span>.</li>
+      <li><b>Force ASIO</b> matches the clock output's Windows endpoint to its ASIO driver (for example <code>Speakers (Focusrite USB Audio)</code> to <code>Focusrite USB ASIO</code>), switches the clock and feeds matching inputs from the ASIO callback. If refused, your previous inputs come back unchanged.</li>
+      <li><b>Measure Round-Trip</b> sends a one-sample click out of the clock output and times its return through the input chosen in <span class="ui">Listen on</span>. It needs a physical cable from that output to that input.</li>
+      <li><b>Tap alignment.</b> Shorter mid-chain paths are delayed to match the longest at each output.</li>
+      <li><b>Meters.</b> Second readout switches between RMS and momentary LUFS (K-weighted, 400 ms). Strips also have a true-peak readout, a latched red clip marker (click the meter to clear it), and a phase-correlation gauge on stereo strips. Outputs and buses add integrated loudness and loudness range. The <span class="ui">Spec</span> button opens a floating spectrum analyzer.</li>
+    </ul>
+    <h3>Tuning switches (beta, opt-in)</h3>
+    <ul>
+      <li><span class="ui">Low-latency input</span> (one block of read delay) and <span class="ui">Low-latency outputs</span> (two-block FIFO) are on by default for new sessions.</li>
+      <li><span class="ui">Prefer exclusive mode</span>, <span class="ui">Minimal clock FIFO</span> and <span class="ui">Same-device input</span> trade stability for lower latency.</li>
+      <li><span class="ui">Cap WASAPI channel probe</span> (2 to 64, default 8) cuts slow USB driver startup.</li>
+      <li><span class="ui">Deadline-aware sliced rendering</span> means a stalling plugin drops at most one quarter-block slice, not the whole block.</li>
+      <li><span class="ui">Scrub non-finite samples</span> replaces NaN and Inf with silence after inserts and on the mix bus.</li>
+      <li><span class="ui">Reload streams that stay yellow/red</span> reopens unhealthy streams, with Relaxed, Default or Aggressive sensitivity.</li>
+    </ul>
+
+    <h2 id="saves">Saves, snapshots and crash recovery</h2>
+    <ul>
+      <li><b>A named save</b> stores your devices and inputs once, plus up to 32 mix snapshots (<span class="ui">Default</span> and yours).</li>
+      <li><b>Snapshot</b> captures levels, pan, mute and solo, layouts, routing, buses, EQ, built-in effects and VST3 plugin states, without touching devices, sample rate or buffer size.</li>
+      <li><b>Recalling</b> a snapshot changes only the mix. Changes to values alone keep plugins loaded so audio tails stay intact. Structural recalls reuse matching strips and crossfade outputs over 3 ms, with a <span class="ui">Cancel</span> button in the toolbar.</li>
+      <li><span class="ui">Default</span> can be replaced but not renamed, moved or deleted. Other snapshots support Rename, Dup, Up, Down and <span class="ui">DEF</span> (startup scene).</li>
+      <li><b>Autosave.</b> Edits are autosaved to <code>last.json</code> and written again on clean quit. After an abnormal exit, the next launch offers once to restore the interrupted session.</li>
+      <li><b>Compatibility.</b> Current builds write schema 20 and load schemas 1 to 20. Files from newer builds, or with invalid edits, are rejected before they reach the mixer.</li>
+    </ul>
+
+    <h2 id="recording">Recording and playback</h2>
+    <h3>Recording</h3>
+    <p>Arm channels and outputs in the <span class="ui">Record</span> view and click Record. You get one WAV per armed strip, written together so files line up sample for sample, in <code>&lt;record folder&gt;/&lt;yyyymmdd_hhmmss&gt;/&lt;name&gt;.wav</code>. Choose 24-bit or 32-bit float, and tap channels pre-fader or outputs post-fader. Each track shows its live level, elapsed time, bytes written and dropped frames. If the writer falls behind, the dropped frames are counted and filled with silence so alignment holds. Buses cannot be recorded. Past takes are listed newest first, where you can rename, open, delete or play them.</p>
+    <h3>Playing a recording</h3>
+    <p>In a channel's input menu choose <span class="ui">Recording</span>, then <span class="ui">Choose file...</span> or a track from a take. It plays through the strip's trim, EQ, effects, fader and sends like live audio, with play/pause, stop, loop and a position bar. Linked tracks start on the same block, so a multitrack take stays aligned. It reads 16 and 24-bit PCM and 32-bit float WAV, mono or stereo. A missing file loads as silence with a warning and never blocks loading a save.</p>
+
+    <h2 id="tips">Tips and shortcuts</h2>
+    <ul>
+      <li>Right-click a knob without a visible value box to type an exact value. Double-click a knob or fader to reset it.</li>
+      <li>On touchscreens and laptops, use the <span class="ui">TOUCH SLIDE</span> bar in Racks for long drags or the mouse wheel.</li>
+      <li>Closing the window keeps PluginRack running in the system tray so live audio isn't cut by an accidental click. Choose <span class="ui">Quit</span> from the tray icon, or turn off <span class="ui">Minimize to system tray when closed</span> in Settings.</li>
+      <li>Quitting ends the process immediately after saving, on purpose, so a buggy plugin's cleanup code cannot hang or crash the exit.</li>
+    </ul>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+    <table class="t wrap"><thead><tr><th>What you see</th><th>What to try</th></tr></thead><tbody>
+      <tr><td>The top bar says <code>Starting audio...</code> for a long time</td><td>Slow USB drivers can take 12 to 16 s to answer format checks. Every probe times out at 20 s so the rest of the rig opens. Turn on <span class="ui">Cap WASAPI channel probe</span> in Settings and click Apply.</td></tr>
+      <tr><td>A device is silent, red, or gone</td><td>Check the strip isn't muted and has a send to an active output. In Settings, check the device under <span class="ui">AUDIO DEVICES</span> and click <span class="ui">Reload All Audio Devices</span>, or enable <span class="ui">Auto-reload checked devices on error</span> (3 rounds, 5 s apart).</td></tr>
+      <tr><td>Audio crackles or feels delayed</td><td>Try <span class="ui">Find low-latency setting</span>, pick a different buffer and Apply, or use <span class="ui">Force ASIO</span> if your interface has an ASIO driver.</td></tr>
+      <tr><td>A new buffer size is rejected</td><td>The device keeps its previous stream and shows the driver's error. Shared WASAPI doesn't support very small buffers, so use Force ASIO or Prefer exclusive mode.</td></tr>
+      <tr><td>Exclusive mode fails or glitches</td><td>Turn off <span class="ui">Prefer exclusive mode</span> and click Apply. Shared WASAPI is the stable default.</td></tr>
+      <tr><td>A VST3 won't load or is missing</td><td>Click an empty slot, then <span class="ui">Rescan plugin folders</span> or <span class="ui">Add plugin folder...</span>.</td></tr>
+      <tr><td>A plugin is refused after a crash</td><td>Plugins that fault while scanning or loading are quarantined. Click <span class="ui">Clear Fault Quarantine</span> in Settings, delete its line from <code>blocked-plugin-loads.txt</code>, or run <code>PluginRack.exe --clear-blocked-plugins</code>.</td></tr>
+      <tr><td>Opening an editor pauses the UI briefly</td><td>An editor host has a 5 s startup timeout. If a plugin wedges, the host is killed and the bay shows the error while audio keeps playing.</td></tr>
+      <tr><td>Several PluginRack.exe processes appear</td><td>Normal. Scans, each active VST3 insert and each open editor run in their own short-lived or child processes.</td></tr>
+      <tr><td>Round-trip test says "No return"</td><td>Connect a physical cable from the clock output to the input chosen in <span class="ui">Listen on</span>.</td></tr>
+      <tr><td>Closing the window didn't quit</td><td>It minimized to the tray. Use Quit there, or change the setting.</td></tr>
+      <tr><td>The app crashed</td><td>See <code>PluginRack.log</code> and <code>crash-&lt;time&gt;.txt</code> in the logs folder: they include the fault address, the insert being rendered and the plugin being loaded. With <code>PluginRack.pdb</code> beside the exe, <code>llvm-symbolizer --obj=PluginRack.exe 0x&lt;address&gt;</code> resolves file and line.</td></tr>
+      <tr><td>A specific plugin crashes</td><td>With <code>PLUGINRACK_ENABLE_DIAGNOSTICS=1</code> set, run <code>PluginRack.exe --test-plugin "&lt;path to .vst3&gt;"</code> to test loading just that plugin.</td></tr>
+    </tbody></table>
+
+    <h2 id="data">Data folders and command line</h2>
+    <table class="t wrap"><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody>
+      <tr><td><code>%APPDATA%\PluginRack\scenes</code></td><td>Named saves, <code>last.json</code> autosave, <code>clean-exit.txt</code></td></tr>
+      <tr><td><code>%APPDATA%\PluginRack\plugins\plugin-library.xml</code></td><td>Cached VST3 scan and extra plugin folders</td></tr>
+      <tr><td><code>%APPDATA%\PluginRack\plugins\blocked-plugin-loads.txt</code></td><td>Plugins quarantined after a crash</td></tr>
+      <tr><td><code>%APPDATA%\PluginRack\presets</code></td><td>Your effect presets</td></tr>
+      <tr><td><code>%APPDATA%\PluginRack\logs</code></td><td>Session log and crash reports</td></tr>
+    </tbody></table>
+    <ul>
+      <li><code>--list-devices</code> prints input and output devices and exits.</li>
+      <li><code>--list-plugins</code> prints the plugin catalog by vendor and exits.</li>
+      <li><code>--clear-blocked-plugins</code> empties the quarantine list and exits.</li>
+      <li><code>--in-process-dsp</code> runs plugin audio and editors inside the main process for debugging. A plugin fault can then end the whole app.</li>
+      <li><code>--staged-recall</code> opts into per-strip staged snapshot recall.</li>
+      <li><code>--screenshot &lt;out.png&gt; [width height] [view] [effect]</code> captures a headless screenshot of a view (<code>rack</code>, <code>mixer</code>, <code>patches</code>, <code>io</code>, <code>saves</code>, <code>settings</code>) or effect window.</li>
+      <li><code>--recall-probe "&lt;saveName&gt;" &lt;sceneIndex&gt;</code> measures a scene recall headlessly.</li>
+      <li>The <code>--test-*</code> diagnostic switches need <code>PLUGINRACK_ENABLE_DIAGNOSTICS=1</code>, or the app prints an error and exits with code 2.</li>
+    </ul>
+
+    <h2 id="build">Building from source</h2>
+    <table class="t wrap"><thead><tr><th>You need</th><th>Notes</th></tr></thead><tbody>
+      <tr><td>Windows 10/11 x64</td><td>The only tested desktop target. The core also builds on Linux and macOS.</td></tr>
+      <tr><td>CMake 3.28 or newer and Ninja</td><td><code>CMakePresets.json</code> uses the Ninja generator.</td></tr>
+      <tr><td>MSVC, C++20</td><td>Visual Studio 2022 or newer, or Build Tools, from a Developer PowerShell.</td></tr>
+      <tr><td>JUCE 9.0.4</td><td>Commit <code>454fe891acc8204f99f4ef1e3a28c84b1a4da145</code>.</td></tr>
+      <tr><td>VST3 SDK 3.8.1</td><td>Used only for hosting, nothing is bundled. Commit <code>3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96</code>.</td></tr>
+      <tr><td>ASIO (optional)</td><td>Enabled automatically when JUCE's <code>iasiodrv.h</code> is present.</td></tr>
+    </tbody></table>
+    <p>CMake fetches <code>nlohmann/json</code> v3.11.3 and Catch2 v3.7.1 at pinned commits. Set <code>JUCE_DIR</code> and <code>VST3_SDK_DIR</code> as environment variables or CMake arguments. If either is missing, CMake warns and builds only the core, tools and tests.</p>
+<pre><code># Release build from a Visual Studio Developer PowerShell
+cmake -B build/dev -G Ninja `
+  -DCMAKE_BUILD_TYPE=Release `
+  -DJUCE_DIR="C:/path/to/JUCE" `
+  -DVST3_SDK_DIR="C:/path/to/vst3sdk"
+
+cmake --build build/dev --target pluginrack_app</code></pre>
+    <p>Or use the preset, which makes a Debug build:</p>
+<pre><code>cmake --preset dev
+cmake --build --preset dev --target pluginrack_app</code></pre>
+    <p>The binary lands in <code>build/dev/app/pluginrack_app_artefacts/Release/PluginRack.exe</code>. To build and copy <code>PluginRack.exe</code> and <code>PluginRack.pdb</code> to the repository root, stopping a running copy first:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File .\tools\build-and-copy.ps1</code></pre>
+    <h3>Headless rendering</h3>
+    <p><code>pluginrack-render</code> builds with the core, with no JUCE or VST3 SDK, and renders a scene to WAV files offline. It never loads plugins, so a scene with active inserts fails with an explicit error unless you pass <code>--ignore-inserts</code>.</p>
+<pre><code>pluginrack-render &lt;scene.json&gt; &lt;outDir&gt; [--scene &lt;name|index&gt;] [--tone &lt;hz&gt;]
+                  [--seconds &lt;n&gt;] [--require-signal] [--ignore-inserts]</code></pre>
+    <p><code>--tone</code> defaults to 440 Hz and <code>--seconds</code> to 2. <code>--require-signal</code> exits non-zero without writing files if any output is silent, non-finite or clips.</p>
+    <h3>WASAPI probe patch</h3>
+    <p>By default CMake applies two small patches to your JUCE tree at configure time: one adds the channel-probe cap, the other points JUCE's VST3 manifest helper at your external VST3 SDK. Turn this off with <code>PLUGINRACK_PATCH_JUCE_WASAPI_PROBE=OFF</code>, or reverse the first with <code>git -C "$JUCE_DIR" apply -R tools/juce-patches/0001-wasapi-probe-cap.patch</code>.</p>
+
+    <h2 id="tests">Running tests</h2>
+<pre><code># Core-only build, no JUCE or VST3 SDK needed
+cmake -B build/core -G Ninja -DCMAKE_BUILD_TYPE=Release -DPLUGINRACK_BUILD_APP=OFF
+cmake --build build/core --parallel
+build/core/tests/pluginrack_tests.exe
+
+# With an existing build/dev
+ctest --test-dir build/dev --output-on-failure</code></pre>
+    <p>App-level tests for plugin isolation and the UI host are off by default. Enable them with <code>-DPLUGINRACK_BUILD_APP_TESTS=ON</code>, build <code>pluginrack_app_tests</code>, then run <code>ctest -R "pluginrack_app_tests|pluginrack_child|pluginrack_ui_host"</code>. They cover crash and hang containment, parameter and side-chain IPC, and editor embedding. CI also runs the core suite under AddressSanitizer and UBSan on Linux, plus three 10 s render soak tests.</p>
+
+    <h2 id="layout">Project layout</h2>
+<pre><code>app/     JUCE GUI app: AudioEngine, DeviceStream, VST3 host and IPC, views
+core/    Platform-independent C++20 audio and routing core (no JUCE)
+tests/   Catch2 tests for DSP, scenes, routing and audio-path invariants
+tools/   pluginrack-render, build-and-copy.ps1, JUCE patches
+docs/    Design specs, plans, codebase reviews, status handoff</code></pre>
+    <h3>Rules for contributors</h3>
+    <ul>
+      <li>Never allocate or block for unbounded time in <code>render()</code>. Meter and analyzer taps are lock-free, and structural changes take <code>AudioEngine::stateLock</code>.</li>
+      <li>Device opens run asynchronously behind <code>openingDevices_</code>. Structural changes must respect it.</li>
+      <li>Read device names and errors through the locked getters (<code>getChannelDeviceState()</code> and friends), never the fields directly.</li>
+      <li>A device stream is swapped only after a successful open, so a failed open keeps the working stream.</li>
+      <li>Copy strip state under <code>stateLock</code>, release it, then ask plugins for their state, so a slow plugin never starves <code>render()</code>.</li>
+      <li>MSVC builds use <code>/W4 /WX</code> and emit <code>PluginRack.pdb</code>.</li>
+      <li>New UI uses <code>theme::ui</code>, <code>PageHeader</code> and <code>ConsoleLookAndFeel</code>, and <span class="ui">Reset to Defaults</span> must stay complete.</li>
+    </ul>
+    <p>Design notes and status live in the repo: <a href="https://github.com/PixelAxolotl/PluginRack/blob/main/PRODUCT.md">PRODUCT.md</a>, <a href="https://github.com/PixelAxolotl/PluginRack/blob/main/docs/superpowers/HANDOFF.md">docs/superpowers/HANDOFF.md</a> and the specs under <code>docs/superpowers/</code>.</p>
+
+    <h2 id="license">License</h2>
+    <p>PluginRack is free software under the <b>GNU Affero General Public License, version 3</b>. See <a href="https://github.com/PixelAxolotl/PluginRack/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/PixelAxolotl/PluginRack/blob/main/NOTICE">NOTICE</a> for third-party notices. There is no warranty. If you distribute a binary, the AGPL requires offering the matching source, and the public repository at the release tag serves as that offer. JUCE is used under its AGPL-3.0 option; the project holds no commercial JUCE license.</p>
+    <p>VST is a trademark of Steinberg Media Technologies GmbH.</p>
+  </main>
+  </div>
+</div>
+<footer><div class="wrap"><span>PluginRack</span><a href="https://github.com/PixelAxolotl/PluginRack">github.com/PixelAxolotl/PluginRack</a></div></footer>
+<script>
+const root=document.documentElement,tbs=[...document.querySelectorAll('.tt button')];
+function setT(t){
+  if(t==='system')delete root.dataset.theme;else root.dataset.theme=t;
+  try{t==='system'?localStorage.removeItem('pr-theme'):localStorage.setItem('pr-theme',t)}catch(e){}
+  tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+tbs.forEach(b=>b.onclick=()=>setT(b.dataset.t));
+setT(root.dataset.theme||'system');
+// highlight the section being read
+const links=[...document.querySelectorAll('.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('cur'));map.get(e.target.id)?.classList.add('cur')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('main.doc h2[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>
