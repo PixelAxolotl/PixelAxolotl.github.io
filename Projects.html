@@ -131,8 +131,16 @@
       return { key: "paused", label: "Paused" };
     }
 
+    /* Projects with their own page on this site link there; the repo stays one click away. */
+    var SITES = { "PluginRack": "pluginrack/" };
+
     function card(r) {
       var st = status(r.pushed_at);
+      var site = SITES[r.name];
+      var nameLink = site
+        ? '<a class="repo-name" href="' + esc(site) + '">' + esc(r.name) + "</a>"
+        : '<a class="repo-name" href="' + esc(r.html_url) + '" rel="noopener">' + esc(r.name) + "</a>";
+      var source = site ? '<a class="repo-flag" href="' + esc(r.html_url) + '" rel="noopener">GitHub</a>' : "";
       var lang = r.language
         ? '<span class="repo-lang"><i style="background:' + (COLORS[r.language] || "#a84554") + '"></i>' + esc(r.language) + "</span>"
         : "";
@@ -141,10 +149,10 @@
         : "";
       var fork = r.fork ? '<span class="repo-flag">fork</span>' : "";
       return '<article class="repo">'
-        + '<div class="repo-top"><a class="repo-name" href="' + esc(r.html_url) + '" rel="noopener">' + esc(r.name) + "</a>"
+        + '<div class="repo-top">' + nameLink
         + '<span class="repo-status ' + st.key + '"><i></i>' + st.label + "</span></div>"
         + (r.description ? '<p class="repo-desc">' + esc(r.description) + "</p>" : '<p class="repo-desc muted">No description yet.</p>')
-        + '<div class="repo-meta">' + lang + stars + fork
+        + '<div class="repo-meta">' + lang + stars + fork + source
         + '<span class="repo-pushed">updated ' + ago(r.pushed_at) + "</span></div>"
         + "</article>";
     }
