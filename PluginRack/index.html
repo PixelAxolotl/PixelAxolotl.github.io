@@ -276,6 +276,73 @@ select{font:inherit;font-size:14px;color:var(--text);background:var(--control);b
   .view.racks{grid-template-columns:1fr}.two{grid-template-columns:1fr}
   .view{height:560px}
 }
+
+.bar .tab.err{color:var(--red);font-weight:700;padding:4px 9px}
+.vh{display:flex;align-items:baseline;gap:14px;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid var(--border)}
+.vh b{font:600 22px var(--display)}.vh span{color:var(--dim);font-size:13.5px;margin-left:auto}.vh span.ok{color:var(--green);margin-left:0;font-weight:600}
+.view.saves2,.view.rec2,.view.set2{padding:14px 16px}
+/* racks, five columns as in the app */
+.view.racks5{display:grid;grid-template-columns:140px 230px minmax(0,1fr) 54px 120px;gap:12px;padding:10px;height:500px}
+.view.racks5>div{min-width:0;display:flex;flex-direction:column}
+.racks5 .c1 .strip{width:auto;flex:1;min-height:0}
+.racks5 #racksel{margin-bottom:6px;width:100%}
+.racks5 .addvst{margin-top:8px;font:inherit;font-size:14px;color:var(--violet);cursor:pointer;background:none;border:1px solid var(--violet);border-radius:3px;padding:6px}
+.racks5 .addvst:hover{background:color-mix(in srgb,var(--violet) 12%,transparent)}
+.racks5 .c3 .bay{margin:0;flex:1}
+.racks5 .empty{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--dim)}
+.racks5 .empty b{color:var(--text);font-weight:600}
+.racks5 .c4{align-items:center;gap:8px;font-size:11px;color:var(--dim)}
+.racks5 .c4 #tsv,.racks5 .c4 #tsn{font:11px var(--mono);max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.racks5 .c4 small{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:.12em}
+.tsl{flex:1;width:8px;border-radius:4px;background:var(--bg);border:1px solid var(--border);position:relative;cursor:ns-resize;touch-action:none;--v:0}
+.tsl i{position:absolute;left:-7px;width:20px;height:11px;border-radius:2px;border:1px solid var(--line);background:var(--control);bottom:calc(var(--v) * (100% - 11px))}
+.c5 .oh{font:600 15px var(--display);color:var(--orange);margin-bottom:8px}
+.c5 .chips2{flex-direction:column;align-items:stretch}
+.c5 .chip[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#000}
+.racks5 .rh{font:600 11px var(--display);letter-spacing:.08em}
+@media (max-width:900px){.view.racks5{grid-template-columns:1fr 1fr;height:auto}.racks5 .c4{display:none}.racks5 .c1 .strip{min-height:380px}}
+/* patches pills */
+.view.patches .node:hover rect{stroke-width:2.6}
+/* saves */
+.scard{border:1px solid var(--border);border-radius:6px;background:var(--strip);margin-bottom:8px}
+.scard.cur{border-color:var(--green)}.scard.isdef:not(.cur){border-color:var(--orange)}
+.scard.dim{background:var(--panel);color:var(--dim);border-style:dashed}
+.shead{display:flex;align-items:center;gap:12px;padding:10px 14px;flex-wrap:wrap}
+.shead b{font-size:16px}.shead .meta{color:var(--dim);font-size:13px}
+.shead .bt{margin-left:auto;display:flex;gap:6px}
+.chev{font:inherit;font-size:18px;line-height:1;background:none;border:0;color:var(--dim);cursor:pointer;width:22px}
+.mini.def.on{background:var(--green);border-color:var(--deep);color:var(--on-green);font-weight:600}
+.mini.del{color:var(--red)}
+.mini.on{background:var(--green);border-color:var(--deep);color:var(--on-green)}
+.snaps{padding:0 14px 12px 48px}
+.ren{font:inherit;font-size:15px;color:var(--text);background:var(--control);border:1px solid var(--cyan);border-radius:3px;padding:3px 8px}
+/* record */
+.rrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.clock{font:22px var(--mono)}
+.pbar{flex:1;min-width:120px;height:8px;border-radius:4px;background:var(--bg);border:1px solid var(--border);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--green)}
+.arms{margin-bottom:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 16px}
+/* settings */
+.sec{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}.sec:last-child{border:0}
+.sec .rh{font:600 11px var(--display);letter-spacing:.1em;color:var(--dim)}
+.beta{font:600 10px var(--display);color:var(--orange);border:1px solid var(--orange);border-radius:2px;padding:0 5px;margin-left:6px;letter-spacing:.06em}
+.stat4{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:10px 14px}
+.stat4 small{display:block;color:var(--dim);font-size:10.5px;letter-spacing:.08em;margin-bottom:2px}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.big{font:600 26px var(--mono);margin:4px 0}
+.warn{color:var(--orange);font-size:13.5px}
+.inl{display:flex;gap:8px;align-items:center;color:var(--dim);font-size:13px}
+.tuns{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.step{display:flex;align-items:center;gap:6px}.step output{font:13px var(--mono);min-width:48px;text-align:center}
+@media (max-width:900px){.stat4,.flds,.tuns{grid-template-columns:1fr}}
+.racks5 .card{padding:6px 8px;gap:6px;min-width:0}
+.racks5 .card b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.racks5 .card em{display:none}
+.racks5 .card .grip{font-size:12px}
+.bar{gap:4px}
+.bar button.tab,.bar select.tab{font-size:12.5px;padding:4px 8px}
+.bar select.tab{max-width:84px;padding:3px 3px}
+@media (max-width:1180px){.bar .st{display:none}}
 </style>
 <script>try{var t=localStorage.getItem('pr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -301,7 +368,7 @@ select{font:inherit;font-size:14px;color:var(--text);background:var(--control);b
   <div class="app" id="appwin">
     <div class="bar" role="tablist" aria-label="PluginRack views"><b><img class="logo-d" src="logo.svg" alt=""><img class="logo-l" src="logo-light.svg" alt="">PluginRack</b>
       <button class="tab" role="tab" data-v="racks">Racks</button><button class="tab on" role="tab" data-v="mixer">Mixer</button><button class="tab" role="tab" data-v="patches">Patches</button><button class="tab" role="tab" data-v="io">I/O</button><button class="tab" role="tab" data-v="saves">Saves</button><button class="tab" role="tab" data-v="record">Record</button><button class="tab" role="tab" data-v="settings">Settings</button>
-      <span class="sp"></span><span class="st" id="stat"></span><button class="tab" id="snapbtn">Snapshot</button><select class="tab scn" id="scenes" aria-label="Scenes"></select><button class="tab sv" id="save">Save*</button><button class="tab" id="menubtn">Menu</button></div>
+      <span class="sp"></span><span class="st" id="stat"></span><button class="tab err" id="errbtn" aria-label="Audio errors">!</button><button class="tab" id="snapbtn">Snapshot</button><select class="tab scn" id="scenes" aria-label="Scenes"></select><button class="tab sv" id="save">Save*</button><button class="tab" id="ctlbtn">Controller</button><button class="tab" id="menubtn">Menu</button></div>
     <div class="addrow" id="addrow"><button data-add>+ Ch</button><button data-add>+ Bus</button><button data-add>+ Out</button></div>
     <div class="view desk" id="view"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
