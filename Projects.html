@@ -137,9 +137,7 @@
     function card(r) {
       var st = status(r.pushed_at);
       var site = SITES[r.name];
-      var nameLink = site
-        ? '<a class="repo-name" href="' + esc(site) + '">' + esc(r.name) + "</a>"
-        : '<a class="repo-name" href="' + esc(r.html_url) + '" rel="noopener">' + esc(r.name) + "</a>";
+      var nameLink = '<a class="repo-name" href="' + esc(site || r.html_url) + '"' + (site ? "" : ' rel="noopener"') + ">" + esc(r.name) + "</a>";
       var source = site ? '<a class="repo-flag" href="' + esc(r.html_url) + '" rel="noopener">GitHub</a>' : "";
       var lang = r.language
         ? '<span class="repo-lang"><i style="background:' + (COLORS[r.language] || "#a84554") + '"></i>' + esc(r.language) + "</span>"
