@@ -63,9 +63,10 @@
       </div>
       <div class="actions">
         <a class="action" href="pluginrack/" data-aos="fade-up">PluginRack site <span aria-hidden="true">→</span></a>
-        <a class="action" href="https://github.com/PixelAxolotl" rel="noopener" data-aos="fade-up" data-aos-delay="70">GitHub profile <span aria-hidden="true">→</span></a>
-        <a class="action" href="AboutMe.html" data-aos="fade-up" data-aos-delay="140">About me <span aria-hidden="true">→</span></a>
-        <a class="action" href="Gallery.html" data-aos="fade-up" data-aos-delay="210">Gallery <span aria-hidden="true">→</span></a>
+        <a class="action" href="pixeltorrent/" data-aos="fade-up" data-aos-delay="60">PixelTorrent site <span aria-hidden="true">→</span></a>
+        <a class="action" href="https://github.com/PixelAxolotl" rel="noopener" data-aos="fade-up" data-aos-delay="120">GitHub profile <span aria-hidden="true">→</span></a>
+        <a class="action" href="AboutMe.html" data-aos="fade-up" data-aos-delay="180">About me <span aria-hidden="true">→</span></a>
+        <a class="action" href="Gallery.html" data-aos="fade-up" data-aos-delay="240">Gallery <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
@@ -93,6 +94,7 @@
 
     // Snapshot so the page still works when GitHub rate-limits or is offline.
     var SNAPSHOT = { at: "2026-11-09T06:50:00Z", repos: [
+      { name: "PixelTorrent", description: "PixelTorrent - Slint torrent client in Rust with RSS feeds, search, queue and multi-connection downloading", language: "Rust", stargazers_count: 0, pushed_at: "2026-12-30T04:01:05Z", fork: false, archived: false, html_url: "https://github.com/PixelAxolotl/PixelTorrent" },
       { name: "PluginRack", description: "A voicemeter inspiried audio mixer/router for livestreaming or device audio routing", language: "C++", stargazers_count: 0, pushed_at: "2026-11-09T06:23:29Z", fork: false, archived: false, html_url: "https://github.com/PixelAxolotl/PluginRack" },
       { name: "lrc-sync", description: "Uses Whisper to create synced lrc files", language: "Python", stargazers_count: 0, pushed_at: "2026-11-09T06:44:38Z", fork: false, archived: false, html_url: "https://github.com/PixelAxolotl/lrc-sync" },
       { name: "ivLyrics", description: "Brand-New Spicetify Lyrics Plugin with AI-Based translate and beautiful design", language: "JavaScript", stargazers_count: 2, pushed_at: "2026-11-08T14:02:17Z", fork: true, archived: false, html_url: "https://github.com/PixelAxolotl/ivLyrics" }
@@ -132,7 +134,7 @@
     }
 
     /* Projects with their own page on this site link there; the repo stays one click away. */
-    var SITES = { "PluginRack": "pluginrack/" };
+    var SITES = { "PluginRack": "pluginrack/", "PixelTorrent": "pixeltorrent/" };
 
     function card(r) {
       var st = status(r.pushed_at);

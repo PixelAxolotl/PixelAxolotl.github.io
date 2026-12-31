@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PixelTorrent is a desktop torrent client that follows your shows through your own RSS feeds and downloads new episodes for you.">
+<title>PixelTorrent – follow a show, get new episodes automatically</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<style>
+/* Tokens copied from the app's Theme global (app/ui/main.slint). */
+:root{
+  color-scheme:light;
+  --bg:#e7e9e4;--surface:#f4f5f2;--alt:#eceee9;--input:#fff;--border:#c9ccc4;--subtle:#dadcd5;
+  --text:#17191f;--muted:#50555d;--accent:#f0829c;--hover:#ea6b89;--on:#17191f;--atext:#9c2a48;--sel:#f6dde1;
+  --ok:#266b40;--okbg:#d9eddf;--info:#126f7f;--infobg:#d5ebee;--warn:#735a0c;--warnbg:#f3eacb;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#14161b;--surface:#1d2027;--alt:#191c22;--input:#252932;--border:#323640;--subtle:#2a2e37;
+  --text:#ece9e2;--muted:#9a9fa9;--atext:#f6a5b8;--sel:#3a2b35;
+  --ok:#5dbb7e;--okbg:#1b3426;--info:#43c6d8;--infobg:#17333b;--warn:#e8c84f;--warnbg:#3a3218;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#14161b;--surface:#1d2027;--alt:#191c22;--input:#252932;--border:#323640;--subtle:#2a2e37;
+    --text:#ece9e2;--muted:#9a9fa9;--atext:#f6a5b8;--sel:#3a2b35;
+    --ok:#5dbb7e;--okbg:#1b3426;--info:#43c6d8;--infobg:#17333b;--warn:#e8c84f;--warnbg:#3a3218;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--atext);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.brand{font-family:"DotGothic16",ui-monospace,monospace;font-weight:400}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-size:23px;text-decoration:none}
+.brand img{width:19px;height:22px}
+.logo-d{display:none}
+[data-theme=dark] .logo-l{display:none}[data-theme=dark] .logo-d{display:inline}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .logo-l{display:none}:root:not([data-theme]) .logo-d{display:inline}}
+.right{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.tt{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.tt button{border:0;background:var(--surface);padding:4px 11px;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.tt button+button{border-left:1px solid var(--border)}
+.tt button[aria-pressed=true]{background:var(--accent);color:var(--on);font-weight:700}
+
+.intro{padding:56px 0 40px;text-align:center}
+h1{font-size:clamp(29px,6.6vw,76px);line-height:1.12;margin:0 auto 20px}
+h1 span{display:block}
+.lede{font-size:19px;color:var(--muted);max-width:56ch;margin:0 auto 28px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--accent);color:var(--on);font-weight:700;padding:11px 24px;border-radius:6px;text-decoration:none;border:1px solid var(--hover)}
+.btn:hover{background:var(--hover)}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.ghost:hover{border-color:var(--muted)}
+.meta{color:var(--muted);font-size:14px;margin:18px 0 0}
+
+/* the demo window */
+.app{border:1px solid var(--border);border-radius:10px;background:var(--bg);overflow:hidden;box-shadow:0 24px 60px -34px rgba(0,0,0,.55);text-align:left;font-size:14px;line-height:1.45}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--alt)}
+.bar .brand{font-size:17px;gap:9px}.bar .brand img{width:13px;height:15px}
+.bar .sp{flex:1}
+.pill{border:1px solid var(--border);border-radius:20px;padding:2px 14px;background:var(--surface);color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.next{border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:4px 14px;cursor:pointer;font-weight:700}
+.next:hover{border-color:var(--atext)}
+.next:disabled{opacity:.45;cursor:default;border-color:var(--border)}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px}
+.pane{background:var(--surface);border:1px solid var(--subtle);border-radius:8px;height:420px;display:flex;flex-direction:column;min-width:0}
+.ph{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--subtle);font-weight:700}
+.ph span{color:var(--muted);font-weight:400;font-size:13px}
+.list{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.list li{padding:10px 14px;border-bottom:1px solid var(--subtle)}
+.line{display:flex;align-items:center;gap:10px}
+.line b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:11.5px;padding:0 9px;border-radius:12px;border:1px solid var(--border);color:var(--muted)}
+.chip.q{color:var(--ok);background:var(--okbg);border-color:transparent}
+.chip.c{color:var(--info);background:var(--infobg);border-color:transparent}
+.follow{border:1px solid var(--hover);background:var(--accent);color:var(--on);border-radius:6px;font-weight:700;font-size:13px;padding:3px 12px;cursor:pointer;white-space:nowrap}
+.follow[aria-pressed=true]{background:var(--sel);color:var(--atext)}
+.st{font-size:11.5px;border-radius:12px;padding:0 12px;border:1px solid currentColor;color:var(--warn);background:var(--warnbg);white-space:nowrap}
+.st.done{color:var(--ok);background:var(--okbg)}
+/* pieces, as in the app's Chunks tab */
+.chunks{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin-top:8px}
+.chunks i{height:8px;background:var(--subtle)}
+.chunks i.on{background:var(--accent)}
+li.fin .chunks i.on{background:var(--ok)}
+.empty{margin:auto;padding:24px;text-align:center;color:var(--muted);max-width:30ch}
+.say{margin:0;padding:10px 14px;border-top:1px solid var(--border);background:var(--alt);color:var(--muted);font-size:13.5px}
+.demo-note{color:var(--muted);font-size:14px;margin:12px 2px 0;text-align:center}
+
+section{padding:80px 0;border-top:1px solid var(--border);margin-top:64px}
+section~section{margin-top:0}
+h2{font-size:clamp(28px,3.8vw,44px);line-height:1.2;margin:0 0 14px}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 36px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+ol.steps li{counter-increment:s;color:var(--muted);font-size:15.5px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;background:var(--accent);color:var(--on);font:22px "DotGothic16",monospace;margin-bottom:14px}
+ol.steps b{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:36px;padding:26px 0;border-top:1px solid var(--border)}
+.row:last-child{border-bottom:1px solid var(--border)}
+.row h3{font-size:24px;line-height:1.25;margin:0}
+.row p{margin:0;color:var(--muted);max-width:62ch}
+.note{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:18px 22px;color:var(--muted);font-size:15.5px;max-width:74ch;margin:32px 0 0}
+.note b{color:var(--text)}
+footer{border-top:1px solid var(--border);padding:28px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  .panes,.row{grid-template-columns:1fr}.row{gap:8px}
+  .pane{height:320px}
+  ol.steps{grid-template-columns:1fr 1fr}
+  .bar{flex-wrap:wrap}.bar .brand{display:none}
+}
+@media (max-width:520px){ol.steps{grid-template-columns:1fr}.intro{padding-top:28px}}
+</style>
+<script>try{var t=localStorage.getItem('pt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img class="logo-l" src="logo.svg" alt=""><img class="logo-d" src="logo-dark.svg" alt="">PixelTorrent</a>
+    <div class="right">
+      <nav aria-label="Main"><a href="../index.html">PixelAxolotl</a><a href="#start">Quick start</a><a href="#features">Features</a><a href="https://github.com/PixelAxolotl/PixelTorrent/blob/main/DOCS.md">Docs</a><a href="https://github.com/PixelAxolotl/PixelTorrent">GitHub</a></nav>
+      <div class="tt" role="group" aria-label="Color theme"><button type="button" data-t="system">System</button><button type="button" data-t="dark">Dark</button><button type="button" data-t="light">Light</button></div>
+    </div>
+  </header>
+
+  <main>
+  <div class="intro">
+    <h1 data-aos="fade-up"><span>Follow a show once.</span> <span>Episodes arrive.</span></h1>
+    <p class="lede" data-aos="fade-up" data-aos-delay="70">PixelTorrent is a desktop torrent client that watches your own RSS feeds and downloads each new episode of the shows you pick.</p>
+    <div class="btns">
+      <a class="btn" data-aos="fade-up" data-aos-delay="140" href="https://github.com/PixelAxolotl/PixelTorrent">Get it on GitHub</a>
+      <a class="btn ghost" data-aos="fade-up" data-aos-delay="200" href="https://github.com/PixelAxolotl/PixelTorrent/blob/main/DOCS.md#building-and-running">Build from source</a>
+    </div>
+    <p class="meta" data-aos="fade-up" data-aos-delay="260">Windows 10 and 11, 64-bit. Linux and macOS builds are experimental. Early development.</p>
+  </div>
+
+  <div class="app" data-aos="fade-up" data-aos-delay="120">
+    <div class="bar">
+      <span class="brand" aria-hidden="true"><img class="logo-l" src="logo.svg" alt=""><img class="logo-d" src="logo-dark.svg" alt="">PixelTorrent</span>
+      <span class="sp"></span>
+      <button type="button" class="next" id="next">Skip to next week</button>
+      <span class="pill" id="speed">↓ 0 MB/s</span>
+    </div>
+    <div class="panes">
+      <div class="pane"><div class="ph">Following<span id="feedn"></span></div><ul class="list" id="feed"></ul></div>
+      <div class="pane"><div class="ph">Torrents<span id="torn"></span></div><ul class="list" id="torrents"></ul></div>
+    </div>
+    <p class="say" id="say" role="status" aria-live="polite">Press Follow series on a show and watch the Torrents list.</p>
+  </div>
+  <p class="demo-note">A demo with made-up shows. Nothing is downloaded.</p>
+
+  <section id="start" aria-labelledby="start-t">
+    <h2 id="start-t" data-aos="fade-up">Set up in four steps</h2>
+    <p class="sub" data-aos="fade-up" data-aos-delay="70">You bring the feeds. PixelTorrent does the checking every week after that.</p>
+    <ol class="steps">
+      <li data-aos="fade-up"><b>Add a feed</b>Open Following, click Add a feed and paste an RSS or Atom address.</li>
+      <li data-aos="fade-up" data-aos-delay="70"><b>Update</b>Click Update all. Items are sorted into shows and episodes.</li>
+      <li data-aos="fade-up" data-aos-delay="140"><b>Follow</b>Press Follow series and choose where to start: everything, a set episode, or only new ones.</li>
+      <li data-aos="fade-up" data-aos-delay="210"><b>Leave it</b>New episodes download on their own, into a folder per show if you like.</li>
+    </ol>
+  </section>
+
+  <section id="features" aria-labelledby="feat-t">
+    <h2 id="feat-t" data-aos="fade-up">More than a download list</h2>
+    <p class="sub" data-aos="fade-up" data-aos-delay="70">The automation sits on top of a full everyday torrent client.</p>
+    <div class="row" data-aos="fade-up"><h3>Picks the release you want</h3><p>Set a quality ceiling, rank release groups, catch up on old episodes a few per day and skip the ones already on disk. Rules can ask you before they download.</p></div>
+    <div class="row" data-aos="fade-up" data-aos-delay="70"><h3>Shows what airs when</h3><p>A weekly calendar of your followed and bookmarked shows. Air times and posters from AniList are optional and off until you turn them on.</p></div>
+    <div class="row" data-aos="fade-up" data-aos-delay="140"><h3>Handles everything else</h3><p>Magnet links and .torrent files, BitTorrent v2, file selection, a queue, speed limits and schedules, seeding goals, tags, a watch folder and torrent creation.</p></div>
+    <div class="row" data-aos="fade-up"><h3>Moves over from qBittorrent</h3><p>Preview the import, keep your files where they are and skip what you already have.</p></div>
+    <div class="row" data-aos="fade-up" data-aos-delay="70"><h3>Stays on your VPN</h3><p>Limit torrent traffic to your VPN adapter so downloads pause if it drops. Proxy and blocklist settings are there too, and you can lock the screen with a PIN.</p></div>
+    <p class="note" data-aos="fade-up"><b>Before you use it:</b> peers, trackers and the DHT can see your IP address. PixelTorrent does not include a VPN, and DNS lookups are not bound to yours. Download only what you have the right to download.</p>
+  </section>
+
+  <section aria-labelledby="get-t">
+    <h2 id="get-t" data-aos="fade-up">Try it on your own feeds</h2>
+    <p class="sub" data-aos="fade-up" data-aos-delay="70">Free software under GPL-3.0. Windows may warn you the first time you open it because it is not code-signed.</p>
+    <a class="btn" data-aos="fade-up" data-aos-delay="140" href="https://github.com/PixelAxolotl/PixelTorrent">Get it on GitHub</a>
+  </section>
+  </main>
+</div>
+<footer><div class="wrap"><span>PixelTorrent by PixelAxolotl</span><a href="https://github.com/PixelAxolotl/PixelTorrent">github.com/PixelAxolotl/PixelTorrent</a></div></footer>
+
+<script>
+// theme switch: System follows the OS, Dark/Light override and are remembered
+(function(){
+  var root=document.documentElement,tbs=[].slice.call(document.querySelectorAll('.tt button'));
+  function setT(t){
+    if(t==='system')delete root.dataset.theme;else root.dataset.theme=t;
+    try{t==='system'?localStorage.removeItem('pt-theme'):localStorage.setItem('pt-theme',t)}catch(e){}
+    tbs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});
+  }
+  tbs.forEach(function(b){b.onclick=function(){setT(b.dataset.t)}});
+  setT(root.dataset.theme||'system');
+})();
+
+// demo: following a show queues its episodes; a new week publishes the next ones
+(function(){
+  var shows=[
+    {n:'Moon Harbor',ep:3,g:'Lab',c:'HEVC'},
+    {n:'Paper Lighthouse',ep:7,g:'Tidal',c:'HEVC'},
+    {n:'Clockwork Garden',ep:2,g:'Lab',c:'H.264'}
+  ];
+  var torrents=[],week=1,timer=null;
+  var $=function(id){return document.getElementById(id)};
+  var feed=$('feed'),list=$('torrents'),say=$('say'),next=$('next');
+  var pad=function(n){return (n<10?'0':'')+n};
+
+  function queue(s,ep){torrents.unshift({n:s.n,ep:ep,p:0,rate:2+Math.random()*3});run()}
+
+  function drawFeed(){
+    feed.innerHTML=shows.map(function(s,i){
+      return '<li><div class="line"><b>'+s.n+'</b><button type="button" class="follow" data-i="'+i+'" aria-pressed="'+!!s.on+'" aria-label="'+(s.on?'Unfollow ':'Follow ')+s.n+'">'+(s.on?'Following':'Follow series')+'</button></div>'
+        +'<div class="chips"><span class="chip q">1080p</span><span class="chip c">'+s.c+'</span><span class="chip q">E'+pad(s.ep)+'</span><span class="chip">by '+s.g+'</span></div></li>';
+    }).join('');
+    $('feedn').textContent='Week '+week;
+  }
+
+  function drawTorrents(){
+    var active=0,speed=0;
+    if(!torrents.length){list.innerHTML='<li class="empty">Nothing here yet. Followed shows land in this list by themselves.</li>'}
+    else list.innerHTML=torrents.map(function(t){
+      var done=t.p>=100,on=Math.floor(t.p/100*32),cells='';
+      if(!done){active++;speed+=t.rate}
+      for(var i=0;i<32;i++)cells+=i<on?'<i class="on"></i>':'<i></i>';
+      return '<li class="'+(done?'fin':'')+'"><div class="line"><b>'+t.n+' E'+pad(t.ep)+'</b><span class="st'+(done?' done':'')+'">'+(done?'done':Math.floor(t.p)+'%')+'</span></div><div class="chunks" aria-hidden="true">'+cells+'</div></li>';
+    }).join('');
+    $('torn').textContent=torrents.length?active+' active':'';
+    $('speed').textContent='↓ '+speed.toFixed(1)+' MB/s';
+  }
+
+  function run(){
+    if(timer)return;
+    timer=setInterval(function(){
+      var busy=false;
+      torrents.forEach(function(t){if(t.p<100){t.p=Math.min(100,t.p+t.rate*1.1);busy=true}});
+      drawTorrents();
+      if(!busy){clearInterval(timer);timer=null}
+    },200);
+  }
+
+  feed.addEventListener('click',function(e){
+    var b=e.target.closest('.follow');if(!b)return;
+    var i=+b.dataset.i,s=shows[i];s.on=!s.on;
+    if(s.on){
+      if(!torrents.some(function(t){return t.n===s.n&&t.ep===s.ep}))queue(s,s.ep);
+      say.textContent='Following '+s.n+'. Episode '+s.ep+' is downloading. Now skip to next week.';
+    }else say.textContent='Unfollowed '+s.n+'. Later episodes will not download.';
+    drawFeed();drawTorrents();
+    feed.querySelector('[data-i="'+i+'"]').focus();
+  });
+
+  next.addEventListener('click',function(){
+    week++;var got=[];
+    shows.forEach(function(s){s.ep++;if(s.on){queue(s,s.ep);got.push(s.n+' E'+pad(s.ep))}});
+    say.textContent=got.length?'Week '+week+': '+got.join(', ')+' started without a click.':'Week '+week+': new episodes are out, but you follow none of these shows yet.';
+    drawFeed();drawTorrents();
+    if(week===8){next.disabled=true;say.textContent+=' That is the end of the demo.'}
+  });
+
+  drawFeed();drawTorrents();
+})();
+</script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/site.js?v=1"></script>
+</body>
+</html>
