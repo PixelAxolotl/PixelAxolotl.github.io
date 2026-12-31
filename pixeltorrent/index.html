@@ -114,13 +114,19 @@ ol.steps b{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
 .row:last-child{border-bottom:1px solid var(--border)}
 .row h3{font-size:24px;line-height:1.25;margin:0}
 .row p{margin:0;color:var(--muted);max-width:62ch}
+.beps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin:0;padding:0;list-style:none}
+.beps li{border-top:1px solid var(--border);padding:20px 0}
+.beps h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:21px;line-height:1.3;margin:0 0 6px}
+.beps h3 span{font:700 12px "Zen Kaku Gothic New",sans-serif;color:var(--info);background:var(--infobg);border-radius:12px;padding:1px 10px;white-space:nowrap}
+.beps p{margin:0;color:var(--muted);font-size:15.5px}
+.credit{color:var(--muted);font-size:14px;margin:18px 0 0;max-width:74ch}
 .note{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:18px 22px;color:var(--muted);font-size:15.5px;max-width:74ch;margin:32px 0 0}
 .note b{color:var(--text)}
 footer{border-top:1px solid var(--border);padding:28px 0 48px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media (max-width:860px){
-  .panes,.row{grid-template-columns:1fr}.row{gap:8px}
+  .panes,.row,.beps{grid-template-columns:1fr}.row{gap:8px}
   .pane{height:320px}
   ol.steps{grid-template-columns:1fr 1fr}
   .bar{flex-wrap:wrap}.bar .brand{display:none}
@@ -134,7 +140,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <header class="top">
     <a class="brand" href="#"><img class="logo-l" src="logo.svg" alt=""><img class="logo-d" src="logo-dark.svg" alt="">PixelTorrent</a>
     <div class="right">
-      <nav aria-label="Main"><a href="../index.html">PixelAxolotl</a><a href="#start">Quick start</a><a href="#features">Features</a><a href="https://github.com/PixelAxolotl/PixelTorrent/blob/main/DOCS.md">Docs</a><a href="https://github.com/PixelAxolotl/PixelTorrent">GitHub</a></nav>
+      <nav aria-label="Main"><a href="../index.html">PixelAxolotl</a><a href="#start">Quick start</a><a href="#features">Features</a><a href="#engine">BitTorrent</a><a href="https://github.com/PixelAxolotl/PixelTorrent/blob/main/DOCS.md">Docs</a><a href="https://github.com/PixelAxolotl/PixelTorrent">GitHub</a></nav>
       <div class="tt" role="group" aria-label="Color theme"><button type="button" data-t="system">System</button><button type="button" data-t="dark">Dark</button><button type="button" data-t="light">Light</button></div>
     </div>
   </header>
@@ -181,10 +187,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <p class="sub" data-aos="fade-up" data-aos-delay="70">The automation sits on top of a full everyday torrent client.</p>
     <div class="row" data-aos="fade-up"><h3>Picks the release you want</h3><p>Set a quality ceiling, rank release groups, catch up on old episodes a few per day and skip the ones already on disk. Rules can ask you before they download.</p></div>
     <div class="row" data-aos="fade-up" data-aos-delay="70"><h3>Shows what airs when</h3><p>A weekly calendar of your followed and bookmarked shows. Air times and posters from AniList are optional and off until you turn them on.</p></div>
-    <div class="row" data-aos="fade-up" data-aos-delay="140"><h3>Handles everything else</h3><p>Magnet links and .torrent files, BitTorrent v2, file selection, a queue, speed limits and schedules, seeding goals, tags, a watch folder and torrent creation.</p></div>
+    <div class="row" data-aos="fade-up" data-aos-delay="140"><h3>Handles everything else</h3><p>Magnet links and .torrent files, file selection, a queue, speed limits and schedules, seeding goals, tags, a watch folder and torrent creation.</p></div>
     <div class="row" data-aos="fade-up"><h3>Moves over from qBittorrent</h3><p>Preview the import, keep your files where they are and skip what you already have.</p></div>
     <div class="row" data-aos="fade-up" data-aos-delay="70"><h3>Stays on your VPN</h3><p>Limit torrent traffic to your VPN adapter so downloads pause if it drops. Proxy and blocklist settings are there too, and you can lock the screen with a PIN.</p></div>
     <p class="note" data-aos="fade-up"><b>Before you use it:</b> peers, trackers and the DHT can see your IP address. PixelTorrent does not include a VPN, and DNS lookups are not bound to yours. Download only what you have the right to download.</p>
+  </section>
+
+  <section id="engine" aria-labelledby="eng-t">
+    <h2 id="eng-t" data-aos="fade-up">Added to the torrent engine</h2>
+    <p class="sub" data-aos="fade-up" data-aos-delay="70">PixelTorrent runs on its own fork of the rqbit engine, which adds these BitTorrent features.</p>
+    <ul class="beps">
+      <li data-aos="fade-up"><h3>BitTorrent v2 and hybrid <span>BEP 52</span></h3><p>Download, seed and create v2 and hybrid torrents, from .torrent files or btmh magnet links. A hybrid joins both the v1 and v2 swarms.</p></li>
+      <li data-aos="fade-up" data-aos-delay="70"><h3>Protocol encryption <span>MSE</span></h3><p>Choose Disabled, Allow, Prefer or Require for peer connections.</p></li>
+      <li data-aos="fade-up"><h3>Fast extension <span>BEP 6</span></h3><p>Peers can say they have everything or nothing, turn down a request without disconnecting, and offer pieces while choking. Always on.</p></li>
+      <li data-aos="fade-up" data-aos-delay="70"><h3>Web seeds <span>BEP 19</span></h3><p>Fetch pieces from a web server alongside peers.</p></li>
+      <li data-aos="fade-up"><h3>Super-seeding <span>BEP 16</span></h3><p>When you are the first seed, hand out pieces so less has to be uploaded before others can share.</p></li>
+      <li data-aos="fade-up" data-aos-delay="70"><h3>Download in order <span>Per torrent</span></h3><p>Fetch pieces from the start of the file, for everything or for one torrent.</p></li>
+    </ul>
+    <p class="credit" data-aos="fade-up">BitTorrent v2 support is ported from zerx-lab's pull request to <a href="https://github.com/ikatson/rqbit/pull/748">rqbit</a>. <a href="https://github.com/PixelAxolotl/rqbit">See the fork</a>.</p>
   </section>
 
   <section aria-labelledby="get-t">
